@@ -1,0 +1,15 @@
+# Changelog
+
+## [1.0.0]
+
+First public version, development version B138. Supported device: Venta AH510, installation tested with the Venta Original Firmware 1.0.0.6.
+
+- Web interface in 11 languages, with history and log
+- Home Assistant through ESPHome, ha-venta keeps working
+- Display completely black, dimmed or bright for each state
+- Continues after refilling water (optional)
+- Switch-off timer, quiet Automatic, key lock, correction of the readings, fixed IP address
+- Running time of 30 minutes, 24 hours or permanent, with return to the Venta Original Firmware
+- Backup, technical report, locked controls on unknown devices
+
+What has been tested on a device is listed in the [test status](https://github.com/helgek/venta-esphome/blob/main/docs/TEST_STATUS.md).

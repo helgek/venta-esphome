@@ -1,0 +1,38 @@
+name: Report a device / Gerät melden
+description: You own a Venta device with Wi-Fi and want to help support it. / Du hast ein Venta-Gerät mit WLAN und möchtest helfen.
+title: "Device: Venta "
+labels: [device]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or German, both are welcome. / Deutsch oder Englisch, beides ist willkommen.
+        **Never upload a backup or the Venta Original Firmware.** It can contain your Wi-Fi password and belongs to Venta. Leave out serial number, MAC address and Wi-Fi names.
+        **Bitte nie eine Sicherung oder die Venta Original Firmware hochladen.** Sie kann dein WLAN-Passwort enthalten und gehört Venta. Seriennummer, MAC-Adresse und WLAN-Namen bitte weglassen.
+  - type: input
+    id: model
+    attributes: {label: 'Model on the label / Modell auf dem Typenschild', placeholder: AH530}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: 'Version of the Venta Original Firmware', description: 'Page of the device, "http://<address>/main.html", menu "Update", "Current Firmware".', placeholder: 1.0.0.6}
+  - type: textarea
+    id: differences
+    attributes: {label: 'Differences to the AH510 / Unterschiede zum AH510', description: 'Size, keys, symbols, number of fan speeds, additional functions such as an air purifier.'}
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes: {label: 'Technical report / Technischer Bericht', description: 'Only if you have already tried the Venta ESPHome Firmware: Settings, "Create a technical report". It contains no passwords.', render: markdown}
+  - type: dropdown
+    id: help
+    attributes:
+      label: How would you like to help? / Wie möchtest du helfen?
+      multiple: true
+      options: ['Information and photos / Informationen und Fotos', 'Try it for 30 minutes at my own risk / 30 Minuten auf eigene Gefahr ausprobieren', 'Programming / Programmieren']
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data / Private Daten
+      options:
+        - label: No firmware, backup, password, serial number, MAC address or Wi-Fi name is attached. / Nichts davon ist angehängt.
+          required: true

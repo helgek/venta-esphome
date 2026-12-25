@@ -1,0 +1,30 @@
+name: Problem / Fehler melden
+description: Something does not work as described. / Etwas funktioniert nicht wie beschrieben.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the device behaves dangerously (smell, smoke, fan does not stop): unplug it first.
+        Wenn sich das Gerät gefährlich verhält (Geruch, Rauch, Lüfter stoppt nicht): zuerst den Netzstecker ziehen.
+  - type: input
+    id: model
+    attributes: {label: 'Model on the label / Modell auf dem Typenschild', placeholder: AH510}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: 'Version of the Venta ESPHome Firmware', placeholder: 1.0.0}
+    validations: {required: true}
+  - type: dropdown
+    id: mode
+    attributes: {label: 'Running time / Laufzeit', options: [30 minutes, 24 hours, Permanent, 'I do not know / Weiß ich nicht']}
+  - type: textarea
+    id: what
+    attributes: {label: 'What happened, what did you expect? / Was ist passiert, was hast du erwartet?'}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: 'How can it be repeated? / Wie lässt es sich wiederholen?'}
+  - type: textarea
+    id: log
+    attributes: {label: 'Log and technical report / Protokoll und technischer Bericht', description: 'Both are under Settings on the page of the device. Please remove names and addresses you do not want to share.', render: text}

@@ -1,0 +1,40 @@
+name: Check and build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'site/firmware/**', 'site/release.json']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Logic, web files, project page
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0
+      - run: tools/test.sh
+      - run: tools/site.sh
+      - name: No backups or firmware of the manufacturer
+        run: "! git ls-files | grep -iE '\\.(bin|elf|zip|hash)$'"
+  build:
+    name: Firmware for the AH510
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: tools/build.sh --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: venta-ah510-program
+          path: build/venta-ah510.bin
+          retention-days: 14

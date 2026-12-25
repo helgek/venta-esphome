@@ -1,0 +1,6 @@
+# Free issues stay possible: the web page of the device opens one with the technical report filled in.
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/helgek/venta-esphome/security/advisories/new
+    about: Please report it privately, not as an issue.

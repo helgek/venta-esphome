@@ -1,0 +1,377 @@
+# Shared, non-optimistic template entities. The fan follows them only after the release on the page.
+# Both Native API and Web Server dispatch these exact same actions.
+interval:
+  - interval: 250ms
+    then:
+      - lambda: esphome::venta_panel::entity_b108::shared().refresh(millis());
+select:
+  - platform: logger
+    name: "Log level"
+  - platform: template
+    name: "Mode"
+    id: b108_mode
+    options: ["Off", "Manual", "Automatic", "Sleep"]
+    update_interval: 1s
+    optimistic: false
+    lambda: return std::string(esphome::venta_panel::entity_b108::mode_name(esphome::venta_panel::entity_b108::shared().state().view.settings.mode));
+    set_action:
+      - lambda: |-
+          if (std::string(x) == "Off") venta_b136::cancel_request();
+          else venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().mode(std::string(x), millis());});
+          id(b108_mode).publish_state(esphome::venta_panel::entity_b108::mode_name(esphome::venta_panel::entity_b108::shared().state().view.settings.mode));
+  - platform: template
+    name: "Display in sleep mode"
+    id: b136_sleep_display
+    entity_category: config
+    options: ["Bright", "Dimmed", "Black"]
+    update_interval: 1s
+    optimistic: false
+    lambda: |-
+      const auto v = esphome::venta_panel::entity_b108::shared().state().view.sleep_display;
+      return std::string(!v || uint8_t(*v) == 1 ? "Dimmed" : uint8_t(*v) == 0 ? "Bright" : "Black");
+    set_action:
+      - lambda: |-
+          const std::string v(x);
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().sleep_display(v == "Bright" ? 0 : v == "Dimmed" ? 1 : 2, millis());});
+number:
+  - platform: template
+    name: "Target humidity"
+    id: b108_target
+    min_value: 30
+    max_value: 70
+    step: 1
+    unit_of_measurement: "%"
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(esphome::venta_panel::entity_b108::shared().state().view.settings.target);
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().target(x, millis());});
+          id(b108_target).publish_state(float(esphome::venta_panel::entity_b108::shared().state().view.settings.target));
+  - platform: template
+    name: "Fan speed"
+    id: b108_stage
+    min_value: 1
+    max_value: 3
+    step: 1
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(esphome::venta_panel::entity_b108::shared().state().view.settings.stage);
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().manual_stage(x, millis());});
+          id(b108_stage).publish_state(float(esphome::venta_panel::entity_b108::shared().state().view.settings.stage));
+  - platform: template
+    name: "Display brightness when dimmed"
+    id: b108_brightness
+    min_value: 0
+    max_value: 10
+    step: 1
+    entity_category: config
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(esphome::venta_panel::entity_b108::shared().state().view.settings.brightness);
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().sleep_brightness(x, millis());});
+          id(b108_brightness).publish_state(float(esphome::venta_panel::entity_b108::shared().state().view.settings.brightness));
+  - platform: template
+    name: "Refill check interval"
+    id: b137_restart_minutes
+    min_value: 1
+    max_value: 60
+    step: 1
+    unit_of_measurement: "min"
+    entity_category: config
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(esphome::venta_panel::entity_b108::shared().state().view.restart_minutes);
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().restart_minutes(x, millis());});
+          id(b137_restart_minutes).publish_state(float(esphome::venta_panel::entity_b108::shared().state().view.restart_minutes));
+  - platform: template
+    name: "Highest fan speed in Automatic"
+    id: b138_auto_limit
+    min_value: 1
+    max_value: 3
+    step: 1
+    entity_category: config
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(esphome::venta_panel::entity_b108::shared().state().view.auto_limit);
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().auto_limit(x, millis());});
+          id(b138_auto_limit).publish_state(float(esphome::venta_panel::entity_b108::shared().state().view.auto_limit));
+  - platform: template
+    name: "Switch-off timer"
+    id: b138_timer
+    min_value: 0
+    max_value: 12
+    step: 0.5
+    unit_of_measurement: "h"
+    update_interval: 1s
+    optimistic: false
+    lambda: return venta_b136::off_timer.hours();
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return venta_b136::timer_set(x);});
+          id(b138_timer).publish_state(venta_b136::off_timer.hours());
+  - platform: template
+    name: "Humidity correction"
+    id: b138_fix_humidity
+    min_value: -10
+    max_value: 10
+    step: 1
+    unit_of_measurement: "%"
+    entity_category: config
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(venta_b136::correction.humidity);
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return venta_b136::fix_set(x, venta_b136::correction.temperature);});
+          id(b138_fix_humidity).publish_state(float(venta_b136::correction.humidity));
+  - platform: template
+    name: "Temperature correction"
+    id: b138_fix_temperature
+    min_value: -5
+    max_value: 5
+    step: 0.5
+    unit_of_measurement: "°C"
+    entity_category: config
+    update_interval: 1s
+    optimistic: false
+    lambda: return float(venta_b136::correction.temperature) * 0.5f;
+    set_action:
+      - lambda: |-
+          venta_b136::command([&](){return venta_b136::fix_set(venta_b136::correction.humidity, x * 2);});
+          id(b138_fix_temperature).publish_state(float(venta_b136::correction.temperature) * 0.5f);
+switch:
+  - platform: template
+    name: "Lock keys on the device"
+    id: b138_lock
+    entity_category: config
+    optimistic: false
+    restore_mode: DISABLED
+    lambda: return venta_b136::keys_locked;
+    turn_on_action:
+      - lambda: |-
+          venta_b136::command([](){venta_b136::keys_locked = true; return true;});
+          id(b138_lock).publish_state(venta_b136::keys_locked);
+    turn_off_action:
+      - lambda: |-
+          venta_b136::command([](){venta_b136::keys_locked = false; return true;});
+          id(b138_lock).publish_state(venta_b136::keys_locked);
+  - platform: template
+    name: "Display black when switched off"
+    id: b108_dim
+    entity_category: config
+    optimistic: false
+    restore_mode: DISABLED
+    lambda: return esphome::venta_panel::entity_b108::shared().state().view.auto_dim;
+    turn_on_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().auto_dim(true, millis());});
+          id(b108_dim).publish_state(esphome::venta_panel::entity_b108::shared().state().view.auto_dim);
+    turn_off_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().auto_dim(false, millis());});
+          id(b108_dim).publish_state(esphome::venta_panel::entity_b108::shared().state().view.auto_dim);
+  - platform: template
+    name: "Display black while running"
+    id: b138_running_black
+    entity_category: config
+    optimistic: false
+    restore_mode: DISABLED
+    lambda: return esphome::venta_panel::entity_b108::shared().state().view.running_black;
+    turn_on_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().running_black(true, millis());});
+          id(b138_running_black).publish_state(esphome::venta_panel::entity_b108::shared().state().view.running_black);
+    turn_off_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().running_black(false, millis());});
+          id(b138_running_black).publish_state(esphome::venta_panel::entity_b108::shared().state().view.running_black);
+  - platform: template
+    name: "Continue after refilling"
+    id: b137_restart
+    entity_category: config
+    optimistic: false
+    restore_mode: DISABLED
+    lambda: return esphome::venta_panel::entity_b108::shared().state().view.auto_restart;
+    turn_on_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().auto_restart(true, millis());});
+          id(b137_restart).publish_state(esphome::venta_panel::entity_b108::shared().state().view.auto_restart);
+    turn_off_action:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().auto_restart(false, millis());});
+          id(b137_restart).publish_state(esphome::venta_panel::entity_b108::shared().state().view.auto_restart);
+  - platform: template
+    name: "Continue after power failure"
+    id: b138_resume
+    entity_category: config
+    optimistic: false
+    restore_mode: DISABLED
+    lambda: return venta_b136::resume_wish.load();
+    turn_on_action:
+      - lambda: |-
+          venta_b136::command([](){venta_b136::resume_wish.store(true);return true;});
+          id(b138_resume).publish_state(venta_b136::resume_wish.load());
+    turn_off_action:
+      - lambda: |-
+          venta_b136::command([](){venta_b136::resume_wish.store(false);return true;});
+          id(b138_resume).publish_state(venta_b136::resume_wish.load());
+button:
+  - platform: template
+    name: "Restart"
+    device_class: restart
+    entity_category: config
+    # Only in permanent operation and while the device is off; otherwise nothing happens.
+    on_press:
+      - lambda: 'int none = 0; venta_b136::restart_request.compare_exchange_strong(none, 1);'
+  - platform: template
+    name: "Switch off"
+    on_press:
+      - lambda: |-
+          venta_b136::cancel_request();
+          id(b108_mode).publish_state(esphome::venta_panel::entity_b108::mode_name(esphome::venta_panel::entity_b108::shared().state().view.settings.mode));
+  - platform: template
+    name: "Restart cleaning reminder"
+    on_press:
+      - lambda: |-
+          venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().service_reset(millis());});
+sensor:
+  - platform: template
+    name: "Temperature"
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: 1s
+    lambda: return esphome::venta_panel::entity_b108::shared().state().temperature();
+  - platform: template
+    name: "Humidity"
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+    update_interval: 1s
+    lambda: return esphome::venta_panel::entity_b108::shared().state().humidity();
+  - platform: template
+    name: "Actual fan speed"
+    accuracy_decimals: 0
+    update_interval: 1s
+    lambda: return esphome::venta_panel::entity_b108::shared().state().observed_stage();
+  - platform: template
+    name: "Calculated fan speed"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 1s
+    lambda: return esphome::venta_panel::entity_b108::shared().state().hypothetical_stage();
+  - platform: template
+    name: "Operating time"
+    device_class: duration
+    state_class: total_increasing
+    unit_of_measurement: "h"
+    entity_category: diagnostic
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: 'return venta_b136::settings_applied ? float(venta_b136::operation_blocks()) / 6.0f : NAN;'
+  - platform: template
+    name: "Time until cleaning"
+    device_class: duration
+    unit_of_measurement: "d"
+    accuracy_decimals: 2
+    update_interval: 1s
+    lambda: return esphome::venta_panel::entity_b108::shared().state().service_days();
+  - platform: template
+    name: "Time until switch-off"
+    device_class: duration
+    unit_of_measurement: "min"
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: return float(venta_b136::off_timer.left_minutes(millis()));
+  - platform: template
+    name: "Wi-Fi signal"
+    device_class: signal_strength
+    state_class: measurement
+    unit_of_measurement: "dBm"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: 'return venta_b136::link.valid && venta_b136::link.rssi ? float(venta_b136::link.rssi) : NAN;'
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+    update_interval: 60s
+binary_sensor:
+  - platform: template
+    name: "Refill water"
+    device_class: problem
+    lambda: return esphome::venta_panel::entity_b108::shared().state().view.water_latched;
+  - platform: template
+    name: "Cleaning due"
+    device_class: problem
+    lambda: return esphome::venta_panel::entity_b108::shared().state().view.service_due;
+  - platform: template
+    name: "Display on"
+    lambda: return !esphome::venta_panel::entity_b108::shared().state().view.display.dark;
+  - platform: template
+    name: "Sensor data available"
+    entity_category: diagnostic
+    lambda: return esphome::venta_panel::entity_b108::shared().state().view.climate.has_value();
+  - platform: template
+    name: "Fan ready"
+    entity_category: diagnostic
+    lambda: return venta_b136::fan_free();
+text_sensor:
+  - platform: template
+    name: "Running time"
+    entity_category: diagnostic
+    update_interval: 2s
+    lambda: return std::string(venta_b136::word_stay());
+  - platform: template
+    name: "IP address"
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: 'return venta_b136::link.valid ? esphome::venta_panel::client_b136::dotted(venta_b136::link.ip) : std::string("none");'
+  - platform: template
+    name: "Reason of the last restart"
+    entity_category: diagnostic
+    update_interval: 60s
+    lambda: return std::string(venta_b136::word_reset());
+  - platform: template
+    name: "Model"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(esphome::venta_panel::entity_b108::model_name(esphome::venta_panel::entity_b108::shared().state().view.model));
+  - platform: template
+    name: "Water status"
+    update_interval: 1s
+    lambda: return std::string(venta_b136::word_water());
+  - platform: template
+    name: "Error"
+    update_interval: 1s
+    lambda: return std::string(esphome::venta_panel::entity_b108::shared().state().error_status());
+  - platform: template
+    name: "Last control request"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(esphome::venta_panel::entity_b108::result_name(esphome::venta_panel::entity_b108::shared().state().result));
+  - platform: template
+    name: "Network status"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(esphome::venta_panel::entity_b108::network_name(esphome::venta_panel::entity_b108::shared().state().view.network));
+  - platform: template
+    name: "Display data"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return esphome::venta_panel::entity_b108::shared().state().payload_hex();
+  - platform: template
+    name: "Fan status"
+    update_interval: 1s
+    lambda: return std::string(venta_b136::word_fan());

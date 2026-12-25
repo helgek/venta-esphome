@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+*.update binary
+esphome/components/venta_panel/web_assets_b136.h linguist-generated
+site/tr/*.json linguist-generated

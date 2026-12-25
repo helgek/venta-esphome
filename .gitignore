@@ -1,0 +1,10 @@
+build/
+__pycache__/
+.esphome/
+site/index.html
+site/setup.html
+# Backups and firmware of the manufacturer must never get into this repository.
+*.bin
+*.elf
+*.zip
+secrets.yaml

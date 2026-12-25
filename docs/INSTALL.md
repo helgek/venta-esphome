@@ -1,0 +1,59 @@
+# Installation
+
+The easiest way is the [installation page](https://helgek.github.io/venta-esphome/setup.html). It checks the requirements, shows the two values to copy and links to your device. This page explains what happens and how to do it without the installation page.
+
+## Before you start
+
+- Read [Risks and way back](SAFETY.md).
+- Your device is a Venta AH510, or you accept the additional risk of an [untested device](DEVICES.md).
+- The device is connected to your Wi-Fi, assembled, filled with water, **switched off** and shows no warning.
+- The device can reach the internet. It loads the file itself.
+
+## Transfer
+
+1. Look up the IP address of the device in your router ("Venta" or "LWx5-device") and open `http://<address>/main.html`.
+2. Choose **Update** in the menu. "Current Firmware" shows the installed version. The installation was tested with 1.0.0.6.
+3. Enter the internet address and the md5 value from [`release.json`](https://helgek.github.io/venta-esphome/release.json).
+4. Press **Download & Install** exactly once and wait about one minute. Do not unplug the device.
+
+The Venta Original Firmware loads the file, verifies the checksum and writes it to the second firmware partition. It does not replace itself.
+
+The same from a command line:
+
+```sh
+curl -X POST "http://<address>/api/upd" -H "Content-Type: application/json" \
+  -d '{"url":"<url from release.json>","md5":"<md5 from release.json>"}'
+```
+
+The answer can time out although the transfer works. Check the device before you try again.
+
+## First start
+
+1. Connect your phone or PC to the hotspot of the device. The password is `venta-esphome`.
+2. The page opens by itself, otherwise open `http://4.3.2.1`. Sign in under Settings with the same password.
+3. Confirm the model on the label. Until then fan and display stay locked.
+4. Choose the Wi-Fi. The network used by the Venta Original Firmware can be taken over with one tap; nothing is taken over without your choice.
+5. Change the password and download a **complete backup**. Keep it private: with settings it contains your Wi-Fi password.
+
+## How long does it stay?
+
+Settings > Running time of this firmware:
+
+| Choice | What happens |
+|---|---|
+| **30 minutes** (default) | The device returns to the Venta Original Firmware by itself, also after a crash or a power failure. |
+| **24 hours** | The same, but after 24 hours. |
+| **Permanent** | Stays after a power failure too. Starts to apply after 60 seconds without faults with the fan standing. After three crashes in short succession the Venta Original Firmware starts. |
+
+Start with 30 minutes, then 24 hours. Choose Permanent only after both ran without faults and you have a complete backup.
+
+## Way back
+
+- Web interface: Settings > Return to the Venta Original Firmware
+- On the device: hold **Power for 10 seconds**. The display blinks from about 5 seconds on.
+
+Wi-Fi and settings of the Venta Original Firmware are still there afterwards.
+
+## New versions
+
+Return to the Venta Original Firmware and transfer the new version in the same way. Your settings are kept in an area of their own. There is deliberately no update function in the firmware: ESPHome always writes an update into the partition that is not running, and that is where the Venta Original Firmware is stored.

@@ -1,0 +1,75 @@
+name: Release
+# Started by hand. In a private repository it only rehearses: it builds and checks, but publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, for example 1.0.0 (needs a section in CHANGELOG.md)'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      VENTA_CHECK_DATA: ${{ secrets.VENTA_CHECK_DATA }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Version is new and described
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Version must look like 1.0.0"; exit 1; }
+          if git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then echo "::error::v$VERSION already exists"; exit 1; fi
+          awk -v h="## [$VERSION]" 'index($0,h)==1{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md has no section [$VERSION]"; exit 1; }
+      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0
+      - run: tools/test.sh
+      - run: tools/build.sh --check
+      - name: Make the installation file
+        id: pack
+        run: |
+          if [ -z "$VENTA_CHECK_DATA" ]; then
+            echo "::warning::The secret VENTA_CHECK_DATA is missing, see docs/RELEASING.md. No installation file."; exit 0
+          fi
+          f="venta-ah510-$VERSION.update"
+          python3 tools/package.py build/venta-ah510.bin "site/firmware/$f"
+          F="$f" python3 - <<'PY'
+          import hashlib,json,os
+          b=open('site/firmware/'+os.environ['F'],'rb').read()
+          r={'version':os.environ['VERSION'],'url':'https://helgek.github.io/venta-esphome/firmware/'+os.environ['F'],'md5':hashlib.md5(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}
+          open('site/release.json','w').write(json.dumps(r,indent=1)+'\n')
+          PY
+          tools/site.sh
+          (cd site/firmware && sha256sum "$f" > ../../build/SHA256SUMS)
+          echo "file=site/firmware/$f" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        id: publish
+        if: ${{ !github.event.repository.private }}
+        run: |
+          [ -n "${{ steps.pack.outputs.file }}" ] || { echo "::error::Nothing to publish"; exit 1; }
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.pack.outputs.file }}" site/release.json
+          git commit -m "Release $VERSION"; git push origin HEAD:main
+          gh release create "v$VERSION" --target "$(git rev-parse HEAD)" --title "Venta ESPHome Firmware $VERSION" --notes-file notes.md \
+            "${{ steps.pack.outputs.file }}" build/SHA256SUMS
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - if: ${{ github.event.repository.private }}
+        run: echo "::notice::Rehearsal passed. Nothing was published, because this repository is private."
+  pages:
+    needs: build
+    if: needs.build.outputs.published == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

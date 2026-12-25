@@ -1,0 +1,21 @@
+# Publish a version
+
+## Once
+
+Add the repository secret `VENTA_CHECK_DATA` under Settings > Secrets and variables > Actions. The value comes from a backup of an AH510 with 1.0.0.6 (why: [Make an installation file](DEVELOPMENT.md#make-an-installation-file)):
+
+```sh
+tools/package.py --original my-backup.bin --print-check-data
+```
+
+## Each version
+
+1. The version ran on a device: 30 minutes, 24 hours, then several days permanently.
+2. Update [`TEST_STATUS.md`](TEST_STATUS.md), the device chapter in `site/build.py` and [`CHANGELOG.md`](../CHANGELOG.md). The changelog needs a section `## [1.2.3]`.
+3. Start **Actions > Release** with the version number.
+
+The workflow tests, builds, makes the installation file, adds it to `site/firmware`, writes `site/release.json`, creates the release and updates the project page. The installation page then offers the new file. In a private repository it only rehearses and publishes nothing.
+
+4. Install the published file on a device through the installation page, before you announce it.
+
+To withdraw a version, set `site/release.json` back to the previous content, or to `null`.
