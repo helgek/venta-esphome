@@ -34,7 +34,7 @@ What the Venta Original Firmware does better, for example its app and support by
 | Same type in another size, or another version of the Venta Original Firmware | not tested, possible at your own risk; the controls stay locked until you unlock them |
 | Devices with additional functions, such as an air purifier | not suitable |
 
-What exactly has been tested on the device and what only in the simulation: [Test status](docs/TEST_STATUS.md). You have another device? [Please report it](https://github.com/helgek/venta-esphome/issues/new/choose), you do not need to be able to program. More in [Devices](docs/DEVICES.md).
+What exactly has been tested on the device and what only in the simulation: [Test status](docs/TEST_STATUS.md). You have another device? [Please report it](https://github.com/helgek/venta-esphome/issues/new/choose), you do not need to be able to program. More in [Devices](docs/DEVICES.md) and [Your model is not supported yet?](docs/ANALYSIS.md).
 
 ## Installation
 

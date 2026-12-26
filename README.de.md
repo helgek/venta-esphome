@@ -34,7 +34,7 @@ Was die Venta Original Firmware besser kann, zum Beispiel die App und die Unters
 | Typgleiches Gerät in anderer Größe oder andere Version der Venta Original Firmware | nicht getestet, auf eigene Gefahr möglich; die Bedienung bleibt gesperrt, bis du sie freischaltest |
 | Geräte mit Zusatzfunktionen, zum Beispiel einem Luftreiniger | nicht geeignet |
 
-Was am Gerät und was nur in der Simulation geprüft ist, steht im [Teststand](docs/TEST_STATUS.md). Du hast ein anderes Gerät? [Melde es bitte](https://github.com/helgek/venta-esphome/issues/new/choose), gern auf Deutsch. Programmieren musst du dafür nicht können.
+Was am Gerät und was nur in der Simulation geprüft ist, steht im [Teststand](docs/TEST_STATUS.md). Du hast ein anderes Gerät? [Melde es bitte](https://github.com/helgek/venta-esphome/issues/new/choose), gern auf Deutsch. Programmieren musst du dafür nicht können. Mehr dazu: [Dein Modell wird noch nicht unterstützt?](docs/ANALYSIS.de.md)
 
 ## Installation
 

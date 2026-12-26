@@ -28,7 +28,7 @@ body:
     attributes:
       label: How would you like to help? / Wie möchtest du helfen?
       multiple: true
-      options: ['Information and photos / Informationen und Fotos', 'Try it for 30 minutes at my own risk / 30 Minuten auf eigene Gefahr ausprobieren', 'Programming / Programmieren']
+      options: ['Information and photos / Informationen und Fotos', 'Try it for 30 minutes at my own risk / 30 Minuten auf eigene Gefahr ausprobieren', 'Programming / Programmieren', 'I created a private analysis copy and invited helgek / Ich habe eine private Analyse-Kopie angelegt und helgek eingeladen']
   - type: checkboxes
     id: private
     attributes:

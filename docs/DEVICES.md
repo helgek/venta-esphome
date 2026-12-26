@@ -10,15 +10,16 @@ The firmware compares the Venta Original Firmware on the device with the known v
 
 If you understand the risk, you can unlock the controls. The protection of the fan has **not been verified** for your device then. Check the two lines in [Risks and way back](SAFETY.md#what-protects-you) first.
 
-Devices with additional functions, such as an air purifier, are not suitable. The firmware does not know these parts and cannot control them safely.
+Devices with additional functions, such as an air purifier, cannot be operated: the firmware does not know these parts and cannot control them safely. **Leave the controls locked.** The backup and the technical report work there too, and are the basis for an [analysis](ANALYSIS.md).
 
 ## Help to support your device
 
 1. **Report it** with the [form](https://github.com/helgek/venta-esphome/issues/new/choose): model on the label, version, keys and symbols, number of fan speeds. English or German.
 2. **Contribute information.** Photos of the display help. Photos of the circuit board only if the device is open anyway; unplug it first.
-3. **Test together.** Only when fan, protective signals and way back are understood for your model does a short trial follow. You decide whether you take part.
+3. **Analyse the program**, yourself with Claude or with private help: [Your model is not supported yet?](ANALYSIS.md)
+4. **Test together.** Only when fan, protective signals and way back are understood for your model does a short trial follow. You decide whether you take part.
 
-Please never upload firmware or backups, and cover serial number, MAC address and Wi-Fi names.
+Please never upload firmware or backups to a public place, and cover serial number, MAC address and Wi-Fi names.
 
 ## What has to be known before a device is added
 

@@ -19,3 +19,9 @@ The workflow tests, builds, makes the installation file, adds it to `site/firmwa
 4. Install the published file on a device through the installation page, before you announce it.
 
 To withdraw a version, set `site/release.json` back to the previous content, or to `null`.
+
+## Analysis template
+
+`analysis-template/` is the content of the repository [`venta-esphome-analysis`](https://github.com/helgek/venta-esphome-analysis), which is marked as a template there (Settings > General > Template repository). Change it here first, then copy it over.
+
+When somebody invites you to a private copy, treat its files as foreign: use the tools of your own checkout with `--file`, run nothing from the copy, and read its `CLAUDE.md` before you start Claude in it. Keep the program of Venta out of this repository.
