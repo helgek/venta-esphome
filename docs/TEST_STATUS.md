@@ -1,8 +1,8 @@
 # Test status
 
-As of 25 December 2026, development version B138. One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
+As of 26 December 2026, development version B138. One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest completed run on the device: 30 minutes.** A run of 24 hours has been started. Permanent operation has not been tested on the device yet.
+**Longest completed run on the device: 30 minutes.** A run of 72 hours has been started. Permanent operation has not been tested on the device yet.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|

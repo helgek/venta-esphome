@@ -14,7 +14,7 @@ Unplug the device immediately if it smells, smokes, makes unusual noises or the 
 
 ## What protects you
 
-- The installation writes only to the second firmware partition. The Venta Original Firmware in the first one and its settings are not changed.
+- The installation writes only to the second firmware partition. If that still holds an older version from Venta, that one is lost. The Venta Original Firmware in the first one and its settings are not changed.
 - The first runs are limited: 30 minutes or 24 hours. The Venta Original Firmware is already selected for the next start during this time, so unplugging is enough.
 - Before every return the firmware verifies the image of the Venta Original Firmware.
 - Unknown device or version: fan and display stay locked, nothing connected to the chip is touched.
@@ -24,7 +24,7 @@ The way back was confirmed on one AH510. On other devices the memory can be divi
 
 ```
 Memory layout: same as AH510
-Way back to the original firmware: available
+Way back to the Venta Original Firmware: available
 ```
 
 If it says "not available", do not unplug and [ask for help](https://github.com/helgek/venta-esphome/issues/new/choose) first.

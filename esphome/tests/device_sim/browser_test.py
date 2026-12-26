@@ -114,7 +114,7 @@ with sync_playwright() as p:
     g.click('#notice form button');W(g,2500);ck('locked after '+n,g.is_visible('#start'))
   s.end()
   # --- unknown layout / damaged original
-  s=Sim('sim_wifi.bin','layout');g=page(H);g.fill('#start [name=password]','venta-esphome');g.click('form[action="/login"] button');W(g,3500);ck('layout listed','different from AH510' in g.input_value('#report') and re.search('storage +type 1/130',g.input_value('#report')),g.input_value('#report'))
+  s=Sim('sim_wifi.bin','layout');g=page(H);g.fill('#start [name=password]','venta-esphome');g.click('form[action="/login"] button');W(g,3500);ck('layout listed','different from AH510' in g.input_value('#report') and re.search(r'storage +type 1/130, data, SPIFFS',g.input_value('#report')),g.input_value('#report'))
   g.click('form[action="/setup/recovery-reset"] button');W(g,2500);ck('unsafe file refused, page stays','konnte nicht erstellt' in g.inner_text('#msg') and g.is_visible('#start'),g.url+g.inner_text('#msg'))
   g.check('form[action="/setup/recovery-private"] input[type=checkbox]');z=zipfile.ZipFile(io.BytesIO(dl(g,'form[action="/setup/recovery-private"] button')));i=z.read('original-recovery.bin');ck('raw copy complete',len(i)==4194304 and i[:0x10000]==flash[:0x10000]);s.end()
   s=Sim('sim_wifi.bin','damaged');ck('damaged original never selected',s.boot.startswith('boot=3 page=1 writes=0'),s.boot);g=page(H);g.fill('#start [name=password]','venta-esphome');g.click('form[action="/login"] button');W(g,3500);ck('return disabled',g.is_disabled('form[action="/setup/return"] button') and 'not available' in g.input_value('#report'));s.end()

@@ -105,3 +105,18 @@ h2 .nm,h3 .nm,h4 .nm{font-weight:inherit}
 .flash .o .us{--f:#5c6b79}.flash .n .us{--f:#1f6fae}
 .flash .n .blk{padding-bottom:6.2rem}.flash .n .us{bottom:2.8rem}.flash .own{position:absolute;left:0;right:0;bottom:0;height:2.8rem;display:flex;gap:.8rem;align-items:center;padding:.2rem .8rem;font-size:.88rem;border-top:1px solid #4aa3ea;background:#0d2c47}.flash .own code{color:#9fb0c0}.flash .own>span{flex:1;line-height:1.2}.flash .own b{font:600 .85rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
 @media(max-width:600px){.flash{padding:.8rem .6rem}.flash li{grid-template-columns:4.4rem minmax(0,1fr)}.flash code{font-size:.72rem}.flash .blk{padding-inline:.55rem}.flash .own,.flash .us{padding-inline:.55rem}.flash .own{gap:.5rem;font-size:.8rem;height:3.6rem}.flash .n .us{bottom:3.6rem}.flash .n .blk{padding-bottom:7rem}}
+
+/* Header: the device display behind the web interface, four entries below in the chapter colours. */
+.hero{background:radial-gradient(60rem 34rem at 82% 30%,#24506e 0,transparent 70%),linear-gradient(160deg,#15202b,#1c2f3f)}.hero .two{align-items:center;grid-template-columns:1.05fr 1fr}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4rem)}.hero h1 em{font-style:normal;color:#7cc4ff}.hero .lead{max-width:34rem;color:#dbe6ef}.hero .acts{align-items:center;margin-bottom:clamp(20px,3vw,40px)}.hero .lk{padding:.65rem .4rem;text-underline-offset:.25em}.hero .btn{border-color:#7f95a6}
+.stage{position:relative;align-self:center;padding-bottom:6%}.stage .lcd{max-width:none;width:92%;margin:0;filter:drop-shadow(0 18px 40px #0009)}.stage .lcd .glass{stroke:#6f8797;stroke-width:1.5}.stage .phone{position:absolute;right:0;bottom:0;width:min(37%,190px);height:74%;border:6px solid #05090c;border-radius:1.4rem;box-shadow:0 14px 44px #000a}
+.kcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:1.4rem clamp(24px,3vw,38px);position:relative;z-index:2}
+.kc{display:grid;align-content:start;gap:.7rem;padding:1rem;border-radius:.9rem;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35;box-shadow:0 8px 24px #0005}.kc i{width:2.8rem;height:2.8rem;border-radius:.7rem;display:grid;place-items:center;background:var(--g);color:#fff}.kc:hover span{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:900px){.kcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:759px){.hero .two{grid-template-columns:minmax(0,1fr);gap:8px}.stage{max-width:460px}}
+@media(max-width:480px){.kc{padding:.8rem;font-size:.95rem;hyphens:auto;overflow-wrap:anywhere}.kcs{gap:10px}}
+/* Parts that open on demand. */
+.group>.more{border-top:1px solid var(--line)}.more>summary::marker{color:var(--dim)}.more .in>.cols{margin-inline:calc(-1*clamp(16px,2.4vw,26px))}.more .in{padding-bottom:1rem}.pic2 .part+.more{border-top:1px solid var(--line)}
+details.device>summary{display:grid;gap:.8rem;padding:1rem 1.1rem;background:var(--soft);min-height:0;font-weight:400;list-style-position:inside}.device>summary::-webkit-details-marker{display:none}.device>summary{list-style:none;position:relative;padding-right:3.4rem!important}.device>summary::after{content:"";position:absolute;right:1.4rem;top:1.7rem;width:.7rem;height:.7rem;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}.device[open]>summary::after{transform:rotate(225deg);top:2rem}
+.device .sum{margin:0;display:flex;flex-wrap:wrap;gap:.3rem .5rem}.device .sum .tag{margin:0}
+.mem span{hyphens:none}

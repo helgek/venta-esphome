@@ -34,15 +34,15 @@ inline std::string draft(const Facts &f){
   o+="\n- Article number on the label (not the serial number): please add"
      "\n- Differences to the AH510 (size, keys, symbols, additional functions such as an air purifier): please add"
      "\n- Number of fan speeds: please add"
-     "\n- DeviceType and HwIndexMB, shown by the original firmware at /api/telemetry (leave out MacAdress): please add";
-  o+="\n\n## Original firmware\n\n- Original firmware: ";o+=f.recognized?"1.0.0.6 (recognised)":clean(f.version)+" (not recognised)";
+     "\n- DeviceType and HwIndexMB, shown by the Venta Original Firmware at /api/telemetry (leave out MacAdress): please add";
+  o+="\n\n## Venta Original Firmware\n\n- Version: ";o+=f.recognized?"1.0.0.6 (recognised)":clean(f.version)+" (not recognised)";
   if(!f.recognized)o+="\n- Program name: "+clean(f.project)+"\n- Built with ESP-IDF: "+clean(f.idf)+"\n- Built on: "+clean(f.built);
   std::snprintf(b,sizeof(b),"\n- Program size: %lu bytes\n- Program check sum (SHA-256): ",(unsigned long)f.image_bytes);
   o+=b;o+=f.sha256.empty()?"not available":f.sha256;
   std::snprintf(b,sizeof(b),"\n\n## Chip\n\n- Chip: %s, revision %u.%u, %u cores, %lu MB flash",f.chip_model==1?"ESP32":("other, number "+std::to_string(f.chip_model)).c_str(),f.chip_revision/100,f.chip_revision%100,f.cores,(unsigned long)(f.flash_bytes>>20));
   o+=b;std::snprintf(b,sizeof(b),"\n- Chip features: 0x%x\n- Flash chip: 0x%06lx\n- Flash encryption: %s\n- Secure boot: %s",f.features,(unsigned long)f.flash_id,yes(f.flash_encrypted),yes(f.secure_boot));
   o+=b;o+="\n\n## Memory\n\n- Memory layout: ";o+=f.reference_layout?"same as AH510":"different from AH510";
-  o+="\n- Way back to the original firmware: ";o+=f.can_return?"available":"not available";
+  o+="\n- Way back to the Venta Original Firmware: ";o+=f.can_return?"available":"not available";
   std::snprintf(b,sizeof(b),"\n- Running from: 0x%lx, next start from: 0x%lx",(unsigned long)f.running_at,(unsigned long)f.next_at);o+=b;
   // Always complete, also for the known layout: the basis for adding a device.
   o+="\n\n```\nstart     end       size       name             kind\n";
@@ -62,7 +62,7 @@ inline std::string draft(const Facts &f){
   o+="\n- Controls: ";o+=f.confirmed?"in use":f.own_risk?"unlocked at own risk":"locked";
   o+="\n\n## What works\n\nPlease write yes, no or not tried:\n"
      "\n- Display shows the right values: \n- Every key does what its label says: \n- Fan starts, stops and reaches every speed: "
-     "\n- Fan stops when the upper part is removed: \n- Fan stops when water is missing: \n- Humidity and temperature are plausible: \n- Return to the original firmware: ";
+     "\n- Fan stops when the upper part is removed: \n- Fan stops when water is missing: \n- Humidity and temperature are plausible: \n- Return to the Venta Original Firmware: ";
   o+="\n\n## Venta ESPHome Firmware\n\n- Version: "+clean(f.own,60)+"\n- Reason of the last restart: "+clean(f.reset);
   // Counters and signal levels only; made by this program, so nothing foreign is in it.
   o+="\n\n```\n"+f.technical+"\n```\n\nPlease do not attach firmware files, backups or passwords.\n";
