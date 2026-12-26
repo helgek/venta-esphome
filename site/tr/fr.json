@@ -392,7 +392,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Utilisation à vos risques et périls. La garantie peut être perdue.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Attendez environ une minute. Ne débranchez pas l'appareil pendant ce temps.",
 "You want to return to the Venta Original Firmware.": "Vous voulez revenir à {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Connectez le téléphone ou le PC au point d'accès de l'appareil. Le mot de passe est <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "La page s'ouvre toute seule, sinon saisissez <code>http://4.3.2.1</code>. Connectez-vous dans Réglages avec le même mot de passe.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Confirmez le modèle et choisissez le Wi-Fi. Celui utilisé jusqu'ici se reprend d'une simple touche.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Revenez sur votre Wi-Fi et ouvrez l'interface web. Si elle ne répond pas, la box a peut-être attribué une nouvelle adresse.",
@@ -477,5 +476,12 @@
 "the partition of the running Venta Original Firmware": "la partition du {M} en marche",
 "the start selection": "le choix du démarrage",
 "through the Venta Original Firmware*": "par le {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Si les deux figurent ainsi dans le rapport, vous pouvez déverrouiller les commandes à vos risques. Sinon, laissez-les verrouillées et revenez au {M}. S’il est écrit « not available », le {M} ne redémarre pas tout seul : signalez-le sur GitHub avec le rapport."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Si les deux figurent ainsi dans le rapport, vous pouvez déverrouiller les commandes à vos risques. Sinon, laissez-les verrouillées et revenez au {M}. S’il est écrit « not available », le {M} ne redémarre pas tout seul : signalez-le sur GitHub avec le rapport.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Connectez le téléphone ou le PC au point d'accès « Venta AH510 Setup » de l'appareil. Le mot de passe est <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Laissez cette page ouverte ou notez les étapes : le point d'accès ne donne pas accès à Internet.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Choisissez la durée d'utilisation : sans choix, l'appareil revient de lui-même à {M} après 30 minutes. Dans Réglages, « Durée d'utilisation de ce firmware », vous pouvez choisir 24 heures ou permanent.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Au bout d'une demi-heure environ ou après une coupure de courant, l'appareil affiche de nouveau {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "C'est prévu et ce n'est pas une panne. Transférez de nouveau le firmware à partir de l'étape 2, puis choisissez une durée plus longue dans les réglages. Vos réglages sont conservés.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Vous voulez installer une version plus récente de {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Revenez d'abord à {M}, puis commencez à l'étape 2. Vos réglages sont conservés."
 }

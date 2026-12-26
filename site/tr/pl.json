@@ -392,7 +392,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Używasz na własne ryzyko. Gwarancja może przepaść.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Poczekaj około minuty. W tym czasie nie odłączaj zasilania.",
 "You want to return to the Venta Original Firmware.": "Chcesz wrócić do {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Połącz telefon lub komputer z hotspotem urządzenia. Hasło to <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "Strona otworzy się sama, w przeciwnym razie wpisz <code>http://4.3.2.1</code>. Zaloguj się w Ustawieniach tym samym hasłem.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Potwierdź model i wybierz sieć Wi-Fi. Dotychczasową można przejąć jednym dotknięciem.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Wróć do własnej sieci Wi-Fi i otwórz stronę urządzenia. Jeśli nie odpowiada, router mógł przydzielić nowy adres.",
@@ -477,5 +476,12 @@
 "the partition of the running Venta Original Firmware": "partycja działającego {M}",
 "the start selection": "wybór uruchamiania",
 "through the Venta Original Firmware*": "przez {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Jeśli obie linie tak wyglądają w raporcie, możesz odblokować sterowanie na własne ryzyko. W przeciwnym razie zostaw je zablokowane i wróć do {M}. Jeśli jest tam „not available”, {M} nie uruchomi się samo: zgłoś to na GitHubie wraz z raportem."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Jeśli obie linie tak wyglądają w raporcie, możesz odblokować sterowanie na własne ryzyko. W przeciwnym razie zostaw je zablokowane i wróć do {M}. Jeśli jest tam „not available”, {M} nie uruchomi się samo: zgłoś to na GitHubie wraz z raportem.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Połącz telefon lub komputer z hotspotem urządzenia „Venta AH510 Setup”. Hasło to <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Zostaw tę stronę otwartą albo zapisz kroki: przez hotspot nie ma internetu.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Wybierz czas działania: bez wyboru urządzenie po 30 minutach samo wraca do {M}. W Ustawieniach, „Czas działania tego firmware'u”, możesz wybrać 24 godziny lub pracę na stałe.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Po około pół godzinie lub po zaniku prądu urządzenie znów pokazuje {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "Tak ma być, to nie usterka. Prześlij firmware ponownie od kroku 2, a potem wybierz w ustawieniach dłuższy czas działania. Twoje ustawienia zostają zachowane.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Chcesz zainstalować nowszą wersję {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Najpierw wróć do {M}, a potem zacznij od kroku 2. Twoje ustawienia zostają zachowane."
 }

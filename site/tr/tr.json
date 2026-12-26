@@ -391,7 +391,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Kullanım riski size aittir. Garanti hakkı kaybolabilir.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Yaklaşık bir dakika bekleyin. Bu sırada fişi çekmeyin.",
 "You want to return to the Venta Original Firmware.": "{M} sürümüne dönmek istiyorsunuz.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Telefonu veya bilgisayarı cihazın erişim noktasına bağlayın. Parola: <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "Sayfa kendiliğinden açılır, açılmazsa <code>http://4.3.2.1</code> girin. Ayarlar'da aynı parolayla oturum açın.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Modeli onaylayın ve Wi-Fi ağını seçin. Şimdiye kadar kullanılan ağ tek dokunuşla alınabilir.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Kendi Wi-Fi ağınıza dönüp web arayüzünü açın. Yanıt vermezse yönlendirici yeni bir adres atamış olabilir.",
@@ -476,5 +475,12 @@
 "the partition of the running Venta Original Firmware": "çalışan {M} bölümü",
 "the start selection": "başlatma seçimi",
 "through the Venta Original Firmware*": "{M} üzerinden*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Raporda ikisi de böyle görünüyorsa riski üstlenerek kumandanın kilidini açabilirsiniz. Aksi halde kilitli bırakın ve {M} yazılımına dönün. “not available” yazıyorsa {M} kendiliğinden başlamaz: raporla birlikte GitHub’da bildirin."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Raporda ikisi de böyle görünüyorsa riski üstlenerek kumandanın kilidini açabilirsiniz. Aksi halde kilitli bırakın ve {M} yazılımına dönün. “not available” yazıyorsa {M} kendiliğinden başlamaz: raporla birlikte GitHub’da bildirin.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Telefonu veya bilgisayarı cihazın “Venta AH510 Setup” erişim noktasına bağlayın. Parola: <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Bu sayfayı açık bırakın veya adımları not edin: erişim noktasında internet yoktur.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Çalışma süresini seçin: seçim yapılmazsa cihaz 30 dakika sonra kendiliğinden {M} sürümüne döner. Ayarlar bölümünde, “Bu bellenimin çalışma süresi” altında 24 saat veya sürekli kullanımı seçebilirsiniz.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Yaklaşık yarım saat sonra veya elektrik kesintisinden sonra cihaz yeniden {M} gösteriyor.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "Bu öngörülen davranıştır, arıza değildir. Bellenimi 2. adımdan itibaren yeniden aktarın, ardından ayarlarda daha uzun bir süre seçin. Ayarlarınız korunur.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "{E} için daha yeni bir sürüm yüklemek istiyorsunuz.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Önce {M} sürümüne dönün, sonra 2. adımdan başlayın. Ayarlarınız korunur."
 }

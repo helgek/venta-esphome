@@ -391,7 +391,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Uso bajo tu propia responsabilidad. Se puede perder la garantía.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Espera alrededor de un minuto. No desenchufes el dispositivo mientras tanto.",
 "You want to return to the Venta Original Firmware.": "Quieres volver a {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Conecta el móvil o PC al punto de acceso del dispositivo. La contraseña es <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "La página se abre sola; si no, escribe <code>http://4.3.2.1</code>. Inicia sesión en Ajustes con la misma contraseña.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Confirma el modelo y elige el Wi-Fi. El usado hasta ahora se adopta con un toque.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Vuelve a tu propia red Wi-Fi y abre la interfaz web. Si no responde, quizá el router haya asignado otra dirección.",
@@ -476,5 +475,12 @@
 "the partition of the running Venta Original Firmware": "la partición del {M} en marcha",
 "the start selection": "la selección de arranque",
 "through the Venta Original Firmware*": "a través del {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Si ambas aparecen así en el informe, puedes desbloquear el control por tu cuenta y riesgo. Si no, déjalo bloqueado y vuelve al {M}. Si pone «not available», el {M} no vuelve a arrancar por sí solo: avisa en GitHub y adjunta el informe."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Si ambas aparecen así en el informe, puedes desbloquear el control por tu cuenta y riesgo. Si no, déjalo bloqueado y vuelve al {M}. Si pone «not available», el {M} no vuelve a arrancar por sí solo: avisa en GitHub y adjunta el informe.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Conecta el móvil o PC al punto de acceso «Venta AH510 Setup» del dispositivo. La contraseña es <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Deja esta página abierta o anota los pasos: el punto de acceso no ofrece internet.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Elige el tiempo de uso: si no eliges nada, el dispositivo vuelve por sí solo a {M} después de 30 minutos. En Ajustes, «Tiempo de uso de este firmware», puedes elegir 24 horas o permanente.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Al cabo de media hora o tras un corte de luz, el dispositivo vuelve a mostrar {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "Está previsto así y no es un fallo. Transfiere el firmware de nuevo desde el paso 2 y elige después un tiempo de uso más largo en los ajustes. Tus ajustes se conservan.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Quieres instalar una versión más reciente de {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Vuelve primero a {M} y empieza después en el paso 2. Tus ajustes se conservan."
 }

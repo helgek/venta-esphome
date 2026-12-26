@@ -391,7 +391,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Використання на власний ризик. Гарантію можна втратити.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Зачекайте близько хвилини. Не вимикайте пристрій з розетки.",
 "You want to return to the Venta Original Firmware.": "Ви хочете повернутися до {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Підключіть телефон або комп’ютер до точки доступу пристрою. Пароль: <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "Сторінка відкриється сама, інакше введіть <code>http://4.3.2.1</code>. Увійдіть у налаштування з тим самим паролем.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Підтвердьте модель і виберіть Wi-Fi. Попередню мережу можна взяти одним натисканням.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Поверніться до своєї мережі Wi-Fi та відкрийте вебінтерфейс. Якщо він не відповідає, роутер міг видати нову адресу.",
@@ -476,5 +475,12 @@
 "the partition of the running Venta Original Firmware": "розділ працюючої {M}",
 "the start selection": "вибір запуску",
 "through the Venta Original Firmware*": "через {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Якщо обидва рядки у звіті мають такий вигляд, ви можете розблокувати керування на власний ризик. Інакше залиште його заблокованим і поверніться до {M}. Якщо вказано «not available», {M} сама не запуститься: повідомте про це на GitHub, додавши звіт."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Якщо обидва рядки у звіті мають такий вигляд, ви можете розблокувати керування на власний ризик. Інакше залиште його заблокованим і поверніться до {M}. Якщо вказано «not available», {M} сама не запуститься: повідомте про це на GitHub, додавши звіт.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Підключіть телефон або комп’ютер до точки доступу пристрою «Venta AH510 Setup». Пароль: <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Залиште цю сторінку відкритою або запишіть кроки: через точку доступу інтернету немає.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Виберіть час роботи: без вибору пристрій через 30 хвилин сам повертається до {M}. У розділі «Налаштування», «Час роботи цієї прошивки», можна вибрати 24 години або постійну роботу.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Приблизно за пів години або після зникнення струму пристрій знову показує {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "Так і задумано, це не помилка. Передайте прошивку ще раз із кроку 2, а потім виберіть у налаштуваннях довший час роботи. Ваші налаштування зберігаються.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Ви хочете встановити новішу версію {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Спочатку поверніться до {M}, потім почніть із кроку 2. Ваші налаштування зберігаються."
 }

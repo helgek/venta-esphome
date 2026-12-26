@@ -391,7 +391,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Использование на свой страх и риск. Гарантия может быть утрачена.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Подождите около минуты. Не отключайте устройство от сети.",
 "You want to return to the Venta Original Firmware.": "Вы хотите вернуться к {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Подключите телефон или компьютер к точке доступа устройства. Пароль: <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "Страница откроется сама, иначе введите <code>http://4.3.2.1</code>. Войдите в настройки с тем же паролем.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Подтвердите модель и выберите Wi-Fi. Прежнюю сеть можно взять одним нажатием.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Вернитесь в свою сеть Wi-Fi и откройте веб-интерфейс. Если он не отвечает, роутер мог выдать новый адрес.",
@@ -476,5 +475,12 @@
 "the partition of the running Venta Original Firmware": "раздел работающей {M}",
 "the start selection": "выбор запуска",
 "through the Venta Original Firmware*": "через {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Если обе строки в отчёте выглядят так, вы можете разблокировать управление на свой риск. Иначе оставьте его заблокированным и вернитесь к {M}. Если указано «not available», {M} сама не запустится: сообщите об этом на GitHub, приложив отчёт."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Если обе строки в отчёте выглядят так, вы можете разблокировать управление на свой риск. Иначе оставьте его заблокированным и вернитесь к {M}. Если указано «not available», {M} сама не запустится: сообщите об этом на GitHub, приложив отчёт.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Подключите телефон или компьютер к точке доступа устройства «Venta AH510 Setup». Пароль: <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Оставьте эту страницу открытой или запишите шаги: через точку доступа интернета нет.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Выберите время работы: без выбора устройство через 30 минут само возвращается к {M}. В разделе «Настройки», «Время работы этой прошивки», можно выбрать 24 часа или постоянную работу.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Примерно через полчаса или после отключения электричества устройство снова показывает {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "Так и задумано, это не ошибка. Передайте прошивку ещё раз с шага 2, а затем выберите в настройках более долгое время работы. Ваши настройки сохраняются.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Вы хотите установить более новую версию {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Сначала вернитесь к {M}, затем начните с шага 2. Ваши настройки сохраняются."
 }

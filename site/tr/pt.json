@@ -391,7 +391,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Utilização por sua conta e risco. A garantia pode perder-se.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Aguarde cerca de um minuto. Não desligue o dispositivo da tomada entretanto.",
 "You want to return to the Venta Original Firmware.": "Quer voltar a {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Ligue o telemóvel ou PC ao hotspot do dispositivo. A palavra-passe é <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "A página abre sozinha; caso contrário, introduza <code>http://4.3.2.1</code>. Inicie sessão nas Definições com a mesma palavra-passe.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Confirme o modelo e escolha o Wi-Fi. O usado até agora pode ser adotado com um toque.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Volte ao seu Wi-Fi e abra a interface web. Se não responder, o router pode ter atribuído um novo endereço.",
@@ -476,5 +475,12 @@
 "the partition of the running Venta Original Firmware": "a partição do {M} em execução",
 "the start selection": "a seleção de arranque",
 "through the Venta Original Firmware*": "através do {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Se ambas aparecerem assim no relatório, pode desbloquear os comandos por sua conta e risco. Caso contrário, deixe-os bloqueados e regresse ao {M}. Se indicar «not available», o {M} não volta a arrancar sozinho: comunique-o no GitHub com o relatório."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Se ambas aparecerem assim no relatório, pode desbloquear os comandos por sua conta e risco. Caso contrário, deixe-os bloqueados e regresse ao {M}. Se indicar «not available», o {M} não volta a arrancar sozinho: comunique-o no GitHub com o relatório.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Ligue o telemóvel ou PC ao hotspot «Venta AH510 Setup» do dispositivo. A palavra-passe é <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Deixe esta página aberta ou anote os passos: o hotspot não tem internet.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Escolha o tempo de utilização: sem escolha, o dispositivo volta sozinho a {M} após 30 minutos. Em Definições, «Tempo de utilização deste firmware», pode escolher 24 horas ou permanente.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Passada cerca de meia hora ou após uma falha de energia, o dispositivo mostra novamente {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "É o comportamento previsto e não uma avaria. Transfira o firmware outra vez a partir do passo 2 e escolha depois um tempo mais longo nas definições. As suas definições são mantidas.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Quer instalar uma versão mais recente de {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Volte primeiro a {M} e comece depois no passo 2. As suas definições são mantidas."
 }

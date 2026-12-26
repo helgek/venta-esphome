@@ -391,7 +391,6 @@
 "Use at your own risk. Warranty claims may be lost.": "Uso a proprio rischio. La garanzia può decadere.",
 "Wait about one minute. Do not unplug the device meanwhile.": "Attendi circa un minuto. Nel frattempo non staccare la spina.",
 "You want to return to the Venta Original Firmware.": "Vuoi tornare a {M}.",
-"Connect the phone or PC to the hotspot of the device. The password is <code>venta-esphome</code>.": "Collega il telefono o il PC all'hotspot del dispositivo. La password è <code>venta-esphome</code>.",
 "The page opens by itself, otherwise enter <code>http://4.3.2.1</code>. Sign in under Settings with the same password.": "La pagina si apre da sola, altrimenti inserisci <code>http://4.3.2.1</code>. Accedi in Impostazioni con la stessa password.",
 "Confirm the model and choose the Wi-Fi. The one used so far can be taken over with one tap.": "Conferma il modello e scegli il Wi-Fi. Quello usato finora si riprende con un tocco.",
 "Switch back to your own Wi-Fi and open the web interface. If it does not answer, the router may have assigned a new address.": "Torna alla tua rete Wi-Fi e apri l'interfaccia web. Se non risponde, il router potrebbe aver assegnato un nuovo indirizzo.",
@@ -476,5 +475,12 @@
 "the partition of the running Venta Original Firmware": "la partizione del {M} in esecuzione",
 "the start selection": "la selezione di avvio",
 "through the Venta Original Firmware*": "tramite il {M}*",
-"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Se entrambe compaiono così nel rapporto, puoi sbloccare i comandi a tuo rischio. Altrimenti lasciali bloccati e torna al {M}. Se c’è scritto «not available», il {M} non si riavvia da solo: segnalalo su GitHub allegando il rapporto."
+"If both appear like this in the report, you can unlock the controls at your own risk. Otherwise leave them locked and return to the Venta Original Firmware. If it says “not available”, the Venta Original Firmware does not start again by itself: please report it on GitHub with the report.": "Se entrambe compaiono così nel rapporto, puoi sbloccare i comandi a tuo rischio. Altrimenti lasciali bloccati e torna al {M}. Se c’è scritto «not available», il {M} non si riavvia da solo: segnalalo su GitHub allegando il rapporto.",
+"Connect the phone or PC to the hotspot “Venta AH510 Setup” of the device. The password is <code>venta-esphome</code>.": "Collega il telefono o il PC all'hotspot «Venta AH510 Setup» del dispositivo. La password è <code>venta-esphome</code>.",
+"Leave this page open or note the steps: there is no internet through the hotspot.": "Lascia aperta questa pagina o annota i passaggi: tramite l’hotspot non c’è internet.",
+"Choose the running time: without a choice, the device returns to the Venta Original Firmware by itself after 30 minutes. You can choose 24 hours or permanent under Settings, “Running time of this firmware”.": "Scegli la durata: senza una scelta, l’apparecchio torna da solo a {M} dopo 30 minuti. In Impostazioni, «Durata di questo firmware», puoi scegliere 24 ore o permanente.",
+"After about half an hour or a power failure, the device shows the Venta Original Firmware again.": "Dopo circa mezz’ora o dopo un’interruzione di corrente l’apparecchio mostra di nuovo {M}.",
+"This is intended and not a fault. Transfer the firmware again from step 2, then choose a longer running time in the settings. Your settings are kept.": "È previsto e non è un guasto. Trasferisci di nuovo il firmware dal passaggio 2 e poi scegli una durata maggiore nelle impostazioni. Le tue impostazioni restano salvate.",
+"You want to install a newer version of the Venta ESPHome Firmware.": "Vuoi installare una versione più recente di {E}.",
+"First return to the Venta Original Firmware, then start at step 2. Your settings are kept.": "Torna prima a {M}, poi inizia dal passaggio 2. Le tue impostazioni restano salvate."
 }
