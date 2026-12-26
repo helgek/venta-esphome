@@ -61,18 +61,20 @@ class History {
   std::array<Point,points> ring_{};uint32_t next_=0,count_=0,at_=0,sample_=0;bool started_=false,n_any_=false;
   float h_=0,t_=0;uint32_t n_=0;uint8_t stage_=0;
 };
-// Locked keys: only switching off still works. Holding Power for 10 s is read elsewhere and always works.
+// Locked keys, chosen by the owner: Power still switches on and off, or no key does anything.
+// Holding Power for 10 s is read elsewhere and works in every case.
+enum class Lock:uint8_t {Free,PowerOnly,All};
 template<class Bridge> class Keys {
  public:
-  Keys(Bridge &b,bool locked,bool running,uint8_t power):b_(b),locked_(locked),running_(running),power_(power){}
+  Keys(Bridge &b,Lock lock,uint8_t power):b_(b),lock_(lock),power_(power){}
   void panel_begin(uint32_t t){b_.panel_begin(t);}
   void panel_cancel(uint32_t t){b_.panel_cancel(t);}
   template<class G> void panel_end(uint8_t code,G gesture,uint32_t t){
-    if(locked_&&!(running_&&code==power_))b_.panel_cancel(t);else b_.panel_end(code,gesture,t);
+    if(lock_==Lock::All||(lock_==Lock::PowerOnly&&code!=power_))b_.panel_cancel(t);else b_.panel_end(code,gesture,t);
   }
   void refresh(uint32_t t){b_.refresh(t);}
   auto &state(){return b_.state();}
  private:
-  Bridge &b_;bool locked_,running_;uint8_t power_;
+  Bridge &b_;Lock lock_;uint8_t power_;
 };
 }

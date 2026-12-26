@@ -28,7 +28,7 @@ using S_=Store<Flash>;
 static bool ready(S_ &t){for(int i=0;i<6;++i){const auto r=t.prepare();if(r!=S_::Prepare::Again)return r==S_::Prepare::Done;}return false;}
 static Settings make(unsigned i){
   Settings s;s.stage=uint8_t(1+i%3);s.target=uint8_t(30+i%41);s.remembered=uint8_t(1+i/3%3);s.brightness=uint8_t(i%11);s.sleep_display=uint8_t(i%3);s.restart_minutes=uint8_t(1+i%60);
-  s.dim=i&1;s.restart=i&2;s.resume_power=i&4;s.was_on=i&8;s.model_confirmed=i&16;s.overwrite=uint8_t(i%3);s.running_black=i&32;s.service=0x5653010e00000000ull+i;s.good_build=i*977;s.operation=i*31;s.seen=i*7;s.wifi_chosen=i%7==0;s.auto_limit=uint8_t(1+i%3);s.keys_locked=i%5==0;s.stay=uint8_t(i%3);s.gave_up=i%7==3;if(i%4)s.api_key.fill(uint8_t(i));s.fix_humidity=int8_t(i%21-10);s.fix_temperature=int8_t(10-i%21);if(i%3==0&&!s.ssid.empty())s.address={0xc0a80002u+i%200,0xffffff00u,0xc0a80001u,0x08080808u};
+  s.dim=i&1;s.restart=i&2;s.resume_power=i&4;s.was_on=i&8;s.model_confirmed=i&16;s.overwrite=uint8_t(i%3);s.running_black=i&32;s.service=0x5653010e00000000ull+i;s.good_build=i*977;s.operation=i*31;s.seen=i*7;s.wifi_chosen=i%7==0;s.auto_limit=uint8_t(1+i%3);s.key_lock=uint8_t(i%5%3);s.stay=uint8_t(i%3);s.gave_up=i%7==3;if(i%4)s.api_key.fill(uint8_t(i));s.fix_humidity=int8_t(i%21-10);s.fix_temperature=int8_t(10-i%21);if(i%3==0&&!s.ssid.empty())s.address={0xc0a80002u+i%200,0xffffff00u,0xc0a80001u,0x08080808u};
   if(i%4)s.access=std::string(8+i%56,char('a'+i%26));
   if(i%5){s.ssid=std::string(1+i%32,char('A'+i%26));s.key=std::string(i%65,'k');}
   return s;

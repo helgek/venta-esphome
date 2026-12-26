@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 exe=next(iter(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')),None)
 O='http://192.168.77.10';N='http://192.168.77.20';ok=[];bad=[]
 def ck(n,c,x=''):(ok if c else bad).append(n);print('ok  ' if c else 'FAIL',n,x if not c else '',flush=True)
-def start():
-    p=subprocess.Popen(['./sim','sim_wifi.bin','known','addr_keep.bin'],stdout=subprocess.PIPE,stderr=open('sim.err','a'),text=True);p.stdout.readline();time.sleep(3);return p
+def start(**env):
+    p=subprocess.Popen(['./sim','sim_wifi.bin','known','addr_keep.bin'],env={**os.environ,**env},stdout=subprocess.PIPE,stderr=open('sim.err','a'),text=True);p.stdout.readline();time.sleep(3);return p
 def state(h):
     try:return json.load(urllib.request.urlopen(h+'/state',timeout=3))
     except OSError:return {}
@@ -60,6 +60,10 @@ with sync_playwright() as w:
   ck('log needs login',x==403)
   # restart: saved address is used again without a question
   time.sleep(22);ck('stored',state(N)['kept']=='Saved',state(N).get('kept'));p.kill();p.wait();p=start();time.sleep(3);z=state(N);ck('after restart',z.get('link',{}).get('ip')=='192.168.77.20' and z['address_fixed'] and not z['address_trial'],z.get('link'))
+  # saved address really taken by another device: router address, and the page says which one is saved
+  p.kill();p.wait();p=start(SIM_TAKEN='192.168.77.20');time.sleep(3);z=state(O);ck('taken after restart',z.get('link',{}).get('ip')=='192.168.77.10' and z['address_fixed'] and z['address_result']=='Taken' and z['address_saved']=='192.168.77.20',z.get('link'))
+  g.goto(O+'/#settings');login();fold('wifi');t=g.inner_text('#settings');ck('saved address shown','192.168.77.20 · nicht benutzt' in t and 'Automatisch vom Router (DHCP)' in t);fold('log');g.wait_for_timeout(3000);ck('log names the other device','192.168.77.20 already used by another device (02:00:00:00:00:09)' in g.inner_text('#log'))
+  p.kill();p.wait();p=start();time.sleep(3);ck('own echo is no other device',state(N).get('link',{}).get('ip')=='192.168.77.20')
   g.goto(N+'/#settings');login();fold('wifi');g.locator('form:has(input[value=router]) button').click();g.wait_for_timeout(3000);z=state(O);ck('back to the router',z['link']['ip']=='192.168.77.10' and not z['address_fixed'])
   # not confirmed: returns by itself
   g.goto(O+'/#settings');login();fill('192.168.77.20');g.wait_for_url(N+'/**',timeout=15000);t0=time.time()

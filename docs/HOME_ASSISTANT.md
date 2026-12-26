@@ -10,9 +10,9 @@ If the ESPHome Device Builder offers to adopt the device: do not install from th
 
 | Kind | Entities |
 |---|---|
-| Selection | Mode, Display in sleep mode, Log level |
+| Selection | Mode, Display in sleep mode, Lock keys on the device (free, only Power works, no key works), Log level |
 | Number | Target humidity, Fan speed, Highest fan speed in Automatic, Display brightness when dimmed, Refill check interval, Switch-off timer, Humidity correction, Temperature correction |
-| Switch | Display black while running, Display black when switched off, Continue after refilling, Continue after power failure, Lock keys on the device |
+| Switch | Display black while running, Display black when switched off, Continue after refilling, Continue after power failure |
 | Button | Switch off, Restart cleaning reminder, Restart (permanent operation only), Return to Venta Original Firmware (press twice) |
 | Sensor | Humidity, Temperature, Actual fan speed, Calculated fan speed, Operating time, Time until cleaning, Time until switch-off, Wi-Fi signal, Uptime |
 | Binary sensor | Refill water, Cleaning due, Display on, Sensor data available, Fan ready |

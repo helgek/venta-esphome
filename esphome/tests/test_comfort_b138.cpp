@@ -23,9 +23,9 @@ int main(){
     t+=History::step_ms*3;h.tick(50.f,-3.f,0,t);CHECK(h.size()==6); // gap without samples stays a gap
     for(uint32_t i=0;i<400*300;++i){t+=1000;h.tick(float(i/300%100),20.f,0,t);}CHECK(h.size()==288);CHECK(std::fabs(h.get(287).rh()-99)<2&&h.age_ms(t)<History::step_ms);}
   {Fake f;const uint8_t P=0x17;
-   {Keys k(f,false,true,P);k.panel_begin(1);k.panel_end(0x22,0,2);CHECK(f.begin==1&&f.end==1&&!f.cancel);}
-   {Keys k(f,true,true,P);k.panel_begin(1);k.panel_end(0x22,0,2);CHECK(f.end==1&&f.cancel==1);k.panel_end(P,0,3);CHECK(f.end==2);}
-   {Keys k(f,true,false,P);k.panel_end(P,0,3);CHECK(f.end==2&&f.cancel==2);}}
+   {Keys k(f,Lock::Free,P);k.panel_begin(1);k.panel_end(0x22,0,2);CHECK(f.begin==1&&f.end==1&&!f.cancel);}
+   {Keys k(f,Lock::PowerOnly,P);k.panel_begin(1);k.panel_end(0x22,0,2);CHECK(f.end==1&&f.cancel==1);k.panel_end(P,0,3);CHECK(f.end==2);}
+   {Keys k(f,Lock::All,P);k.panel_end(P,0,3);k.panel_end(0x22,0,4);CHECK(f.end==2&&f.cancel==3);}}
   {using namespace esphome::venta_panel::integrated_b107;Runtime r;uint32_t t=1000;r.model(Model::Confirmed,t);CHECK(r.command(Command::AutoLimit,1,t)&&!r.command(Command::AutoLimit,0,t)&&!r.command(Command::AutoLimit,4,t));
    CHECK(r.command(Command::Target,70,t)&&r.command(Command::Automatic,0,t));unsigned top=0;
    auto run=[&](int n){unsigned m=0;for(int i=0;i<n;++i){t+=1000;r.temperature(22,t);r.humidity(30,t);r.tick(t);m=std::max(m,r.demand(t));}return m;};

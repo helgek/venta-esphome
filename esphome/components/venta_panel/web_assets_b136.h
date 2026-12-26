@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <string_view>
 namespace venta_b136_web {
-inline constexpr char etag[]="\"585f19e4be7b9b2a\"";
+inline constexpr char etag[]="\"592b7f6a00a3d40f\"";
 struct File {std::string_view path;const char *type;const std::string_view *parts;size_t count;};
 inline constexpr std::string_view part0[]={R"~~(<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta AH510</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"></head><body>
 <header><div class="bar"><h1>Venta AH510</h1><span id="conn" class="pill">…</span><select id="lang" aria-label="Language"></select></div>
@@ -212,15 +212,17 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-unpick]')){pick
 const over=m=>{const h=Math.floor(m/60),x=m%60;return [h?h+' h':'',x||!h?x+' min':''].filter(Boolean).join(' ')};
 const timer=()=>part(t('Switch-off timer'),s.mode=='Off'?t('Switch the device on first.'):s.timer_left?t('Switches off in')+' <b>'+over(s.timer_left)+'</b>':t('The device switches off by itself after this time.'),s.mode=='Off'?'':seg('timer',[[0,t('Off')],...[1,2,4,8].map(x=>[x,x+' h'])],s.timer),'moon');
 const quiet=()=>part(t('Highest speed in Auto'),t('Auto mode never goes above this speed. Lower is quieter but takes longer.'),seg('auto_limit',[[1,bars(1)+t('Low')],[2,bars(2)+t('Medium')],[3,bars(3)+t('High')]],s.auto_limit),'fan');
-const lock=()=>`<div class="part row"><div><h3>${ic('lock')}${t('Lock the keys on the device')}</h3><p class="dim">${t('Only switching off with Power still works. Holding Power for 10 seconds always works too.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.keys_locked}" aria-label="${t('Lock the keys on the device')}" data-k="keys_locked" data-v="${s.keys_locked?0:1}"></button></div>`;
+const lock=()=>part(t('Lock the keys on the device'),t('Holding Power for 10 seconds always works, even with all keys locked. It returns to the Venta Original Firmware.'),seg('keys_locked',[[0,t('Off')],[1,t('Only Power works')],[2,t('No key works')]],s.keys_locked),'lock');
 const fix=()=>view=='advanced'?`<div class="advx">`+part(adv()+t('Correct the readings'),t('If a more accurate instrument shows other values, enter the difference here. Auto mode uses the corrected values.'),'')+`<div class="part">${stepper('fix_humidity',t('Humidity'),'')}</div><div class="part">${stepper('fix_temperature',t('Temperature'),'')}</div></div>`:'';
 // Address in the home network: from the router, or fixed. The device tests a new one before it keeps it.
 function addr(){const k=s.link||{},bad={Taken:'Another device already uses this address.',WrongNet:'This address does not fit your network.',NoAnswer:'The new address was not confirmed. The device uses the previous one again.'}[s.address_result],
  f=(n,l,v)=>`<label>${l}<input name="${n}" value="${esc(v||'')}" inputmode="decimal" maxlength="15" pattern="${DOT}" autocomplete="off" required></label>`;
- return part(t('Network address'),t('The address under which you open this page in your home network.'),(bad?`<p class="need">${t(bad)}</p>`:'')+rows([[t('IP address'),k.ip||'–'],[t('Assignment'),s.address_fixed||s.address_trial?t('Fixed address'):t('Automatic, by the router (DHCP)')]])+
+ 
+ const off=s.address_fixed&&!s.address_trial&&s.address_saved&&s.address_saved!=k.ip;
+ return part(t('Network address'),t('The address under which you open this page in your home network.'),(bad?`<p class="need">${t(bad)}</p>`:'')+rows([[t('IP address'),k.ip||'–'],[t('Assignment'),(s.address_fixed||s.address_trial)&&!off?t('Fixed address'):t('Automatic, by the router (DHCP)')],...(off?[[t('Fixed address'),s.address_saved+' · '+t('not in use')]]:[])])+
  (s.address_fixed?form('/setup/address',t('Let the router assign it (DHCP)'),hid('mode','router'),{wait:t('Please wait…')}):'')+
  `<details><summary>${s.address_fixed?t('Change the fixed address'):t('Use a fixed address')}</summary><p class="dim">${t('Choose an address that your router does not give to other devices. The Venta Original Firmware keeps getting its address from the router.')}</p>`+
- form('/setup/address',t('Check and use'),hid('mode','fixed')+f('ip',t('IP address'),k.ip)+f('mask',t('Network mask'),k.mask)+f('gateway','Router (Gateway)',k.gateway)+f('dns',t('DNS server'),k.dns)+`<p class="dim">${t('The device checks the address and then uses it on trial. If you do not confirm it on the new page within 2 minutes, the previous address is used again.')}</p>`,{cls:'main',wait:t('Checking…')})+'</details>','pin')}
+ form('/setup/address',t('Check and use'),hid('mode','fixed')+f('ip',t('IP address'),off?s.address_saved:k.ip)+f('mask',t('Network mask'),k.mask)+f('gateway','Router (Gateway)',k.gateway)+f('dns',t('DNS server'),k.dns)+`<p class="dim">${t('The device checks the address and then uses it on trial. If you do not confirm it on the new page within 2 minutes, the previous address is used again.')}</p>`,{cls:'main',wait:t('Checking…')})+'</details>','pin')}
 // Log: only read while it is open. The newest lines are kept in this page too.
 let L=[],Ln=0,Lt=0,Lb=false;const LV={1:'E',2:'W',3:'I',4:'C',5:'D'},lim=()=>s.log_level==4?3:s.log_level,
  clock=x=>new Date(Lt+x*1000).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'}),
@@ -286,7 +288,7 @@ function draw(force){const q=(x,l)=>{const b=document.querySelector(x);b.textCon
  const e=view=='esphome';$('controls').hidden=e;$('esphome').hidden=!e;
  if(!bad)put('controls',controls());
  if(e)put('esphome',group('info','ESPHome Dashboard','',part('',t('The original ESPHome page with all entities, their technical names and the log.'),`<a class="btn main" id="esp" target="_blank" rel="noopener" href="http://${esc(location.hostname)}:8080/">${t('Open ESPHome dashboard')}</a>`)));
- const key=[lang,bad,s.risk,s.unlocked,s.hotspot,s.mode=='Off',s.fan,s.confirm_model,s.default_password,s.form,s.wifi_choice,s.join_failed,s.can_return,s.overwrite,s.checked,s.kept=='Error',s.known,s.hotspot_manual,s.original_network,s.link&&s.link.ssid,s.link&&s.link.ip,s.address_fixed,s.address_trial,s.address_result,s.log_level,s.ha_key,s.stay,s.stay_state,s.gave_up,s.can_restart,s.stay_state=='On'?0:s.return_minutes,(s.clients||[]).length].join();
+ const key=[lang,bad,s.risk,s.unlocked,s.hotspot,s.mode=='Off',s.fan,s.confirm_model,s.default_password,s.form,s.wifi_choice,s.join_failed,s.can_return,s.overwrite,s.checked,s.kept=='Error',s.known,s.hotspot_manual,s.original_network,s.link&&s.link.ssid,s.link&&s.link.ip,s.address_fixed,s.address_saved,s.address_trial,s.address_result,s.log_level,s.ha_key,s.stay,s.stay_state,s.gave_up,s.can_restart,s.stay_state=='On'?0:s.return_minutes,(s.clients||[]).length].join();
  const typing=[...document.querySelectorAll('#settings input,#start input')].some(i=>i==document.activeElement||(i.type=='checkbox'?i.checked:i.type!='hidden'&&i.value!=i.defaultValue))||!!document.querySelector('#settings details[open],#start details[open]');
  if(force||(key!=drawn&&!typing)){drawn=key;$('settings').innerHTML=bad?'':settings();$('start').innerHTML=bad?start():'';showLog();readLog()}
  const dv=devices();document.querySelectorAll('.devs').forEach(e=>{if(e.shown!==dv){e.innerHTML=dv;e.shown=dv}})}
@@ -303,7 +305,7 @@ document.addEventListener('click',async e=>{const fo=e.target.closest('[data-fol
  if('d' in b.dataset){const[a,z,st]=RANGE[k];v=Math.min(z,Math.max(a,s[k]+st*b.dataset.d))}
  b.classList.add('busy');b.disabled=true;say('');let ok=true;
  try{const r=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`k=${k}&v=${v}`});if(!r.ok)throw 0;s=await r.json();
-  const now={mode:MK.indexOf(s.mode),stage:s.stage,target:s.target,brightness:s.brightness,dim:+!!s.dim,running_black:+!!s.running_black,restart:+!!s.restart,restart_every:s.restart_every,resume:+!!s.resume,sleep_display:s.sleep_display,log_level:s.log_level,timer:s.timer,auto_limit:s.auto_limit,keys_locked:+!!s.keys_locked,fix_humidity:s.fix_humidity,fix_temperature:s.fix_temperature};ok=!(k in now)||now[k]==v;if(k=='service'&&ok)say(t('Cleaning reminder restarted.'))}catch(x){ok=false}
+  const now={mode:MK.indexOf(s.mode),stage:s.stage,target:s.target,brightness:s.brightness,dim:+!!s.dim,running_black:+!!s.running_black,restart:+!!s.restart,restart_every:s.restart_every,resume:+!!s.resume,sleep_display:s.sleep_display,log_level:s.log_level,timer:s.timer,auto_limit:s.auto_limit,keys_locked:s.keys_locked,fix_humidity:s.fix_humidity,fix_temperature:s.fix_temperature};ok=!(k in now)||now[k]==v;if(k=='service'&&ok)say(t('Cleaning reminder restarted.'))}catch(x){ok=false}
  b.classList.remove('busy');b.disabled=false;if(!ok&&!locked())say(t('The device did not accept this. Please try again.'));draw();
  const again=document.querySelector(`[data-k="${k}"]`+('d' in b.dataset?`[data-d="${b.dataset.d}"]`:`[data-v="${b.dataset.v}"]`));if(again)again.focus({preventScroll:true})});
 // Raw file upload with progress. The device answers with the result of its comparison.
@@ -666,6 +668,7 @@ R"~~("Die Sicherung ist vollständig und passt zu diesem Gerät.",
 "Unter dieser Adresse öffnest du diese Seite in deinem Heimnetz.",
 "Vergabe",
 "Feste Adresse",
+"nicht benutzt",
 "Automatisch vom Router (DHCP)",
 "Wieder vom Router vergeben lassen (DHCP)",
 "Feste Adresse ändern",
@@ -702,7 +705,9 @@ R"~~("Die Sicherung ist vollständig und passt zu diesem Gerät.",
 "Höchste Stufe in Auto",
 "Auto geht nie über diese Stufe. Niedriger ist leiser, dauert aber länger.",
 "Tasten am Gerät sperren",
-"Nur das Ausschalten mit Power geht dann noch. Power 10 Sekunden halten funktioniert ebenfalls immer.",
+"Power 10 Sekunden halten funktioniert immer, auch wenn alle Tasten gesperrt sind. Das führt zurück zur Venta Original Firmware.",
+"Nur Power geht",
+"Keine Taste geht",
 "Messwerte korrigieren",
 "Zeigt ein genaueres Messgerät andere Werte, trage hier den Unterschied ein. Auto rechnet mit den korrigierten Werten.",
 "Luftfeuchte",
@@ -1088,6 +1093,7 @@ R"~~("The original ESPHome page with all entities, their technical names and the
 "The address under which you open this page in your home network.",
 "Assignment",
 "Fixed address",
+"not in use",
 "Automatic, by the router (DHCP)",
 "Let the router assign it (DHCP)",
 "Change the fixed address",
@@ -1124,7 +1130,9 @@ R"~~("The original ESPHome page with all entities, their technical names and the
 "Highest speed in Auto",
 "Auto mode never goes above this speed. Lower is quieter but takes longer.",
 "Lock the keys on the device",
-"Only switching off with Power still works. Holding Power for 10 seconds always works too.",
+"Holding Power for 10 seconds always works, even with all keys locked. It returns to the Venta Original Firmware.",
+"Only Power works",
+"No key works",
 "Correct the readings",
 "If a more accurate instrument shows other values, enter the difference here. Auto mode uses the corrected values.",
 "Humidity",
@@ -1510,6 +1518,7 @@ R"~~("El archivo está dañado. Vuelve a descargar la copia.",
 "La dirección con la que abres esta página en tu red doméstica.",
 "Asignación",
 "Dirección fija",
+"sin usar",
 "Automática, por el router (DHCP)",
 "Dejar que la asigne el router (DHCP)",
 "Cambiar la dirección fija",
@@ -1546,7 +1555,9 @@ R"~~("El archivo está dañado. Vuelve a descargar la copia.",
 "Velocidad máxima en Auto",
 "El modo Auto nunca supera esta velocidad. Más baja es más silenciosa, pero tarda más.",
 "Bloquear las teclas del dispositivo",
-"Solo sigue funcionando apagar con Power. Mantener Power 10 segundos también funciona siempre.",
+"Mantener pulsado Power 10 segundos funciona siempre, incluso con todas las teclas bloqueadas. Así se vuelve al Venta Original Firmware.",
+"Solo Power",
+"Ninguna tecla",
 "Corregir los valores medidos",
 "Si un instrumento más preciso muestra otros valores, indica aquí la diferencia. El modo Auto usa los valores corregidos.",
 "Humedad",
@@ -1932,6 +1943,7 @@ R"~~("Oui, effacer tous mes réglages.",
 "L'adresse avec laquelle vous ouvrez cette page dans votre réseau domestique.",
 "Attribution",
 "Adresse fixe",
+"non utilisée",
 "Automatique, par la box (DHCP)",
 "Laisser la box l'attribuer (DHCP)",
 "Modifier l'adresse fixe",
@@ -1968,7 +1980,9 @@ R"~~("Oui, effacer tous mes réglages.",
 "Vitesse maximale en Auto",
 "Le mode Auto ne dépasse jamais cette vitesse. Plus bas, c'est plus silencieux mais plus long.",
 "Verrouiller les touches de l'appareil",
-"Seul l'arrêt avec Power fonctionne encore. Maintenir Power 10 secondes fonctionne aussi toujours.",
+"Maintenir Power 10 secondes fonctionne toujours, même si toutes les touches sont verrouillées. Cela ramène à la Venta Original Firmware.",
+"Power seul",
+"Aucune touche",
 "Corriger les mesures",
 "Si un instrument plus précis affiche d'autres valeurs, saisissez la différence ici. Le mode Auto utilise les valeurs corrigées.",
 "Humidité",
@@ -2354,6 +2368,7 @@ R"~~("Non è chiaro a quale apparecchio appartengano le impostazioni di questo b
 "L'indirizzo con cui apri questa pagina nella tua rete di casa.",
 "Assegnazione",
 "Indirizzo fisso",
+"non in uso",
 "Automatica, dal router (DHCP)",
 "Lascia che la assegni il router (DHCP)",
 "Cambia l'indirizzo fisso",
@@ -2390,7 +2405,9 @@ R"~~("Non è chiaro a quale apparecchio appartengano le impostazioni di questo b
 "Velocità massima in Auto",
 "La modalità Auto non supera mai questa velocità. Più bassa è più silenziosa, ma richiede più tempo.",
 "Blocca i tasti del dispositivo",
-"Funziona solo lo spegnimento con Power. Anche tenere premuto Power per 10 secondi funziona sempre.",
+"Tenere premuto Power per 10 secondi funziona sempre, anche con tutti i tasti bloccati. Così si torna al Venta Original Firmware.",
+"Solo Power",
+"Nessun tasto",
 "Correggi i valori misurati",
 "Se uno strumento più preciso mostra altri valori, inserisci qui la differenza. La modalità Auto usa i valori corretti.",
 "Umidità",
@@ -2776,6 +2793,7 @@ R"~~("W trybie ręcznym i automatycznym wyświetlacz gaśnie po 15 sekundach. Do
 "Adres, pod którym otwierasz tę stronę w sieci domowej.",
 "Przydzielanie",
 "Stały adres",
+"nieużywany",
 "Automatycznie przez router (DHCP)",
 "Pozwól routerowi przydzielać adres (DHCP)",
 "Zmień stały adres",
@@ -2812,7 +2830,9 @@ R"~~("W trybie ręcznym i automatycznym wyświetlacz gaśnie po 15 sekundach. Do
 "Najwyższy bieg w trybie Auto",
 "Tryb Auto nigdy nie przekracza tego biegu. Niższy jest cichszy, ale trwa dłużej.",
 "Zablokuj przyciski na urządzeniu",
-"Działa wtedy tylko wyłączanie przyciskiem Power. Przytrzymanie Power przez 10 sekund też zawsze działa.",
+"Przytrzymanie Power przez 10 sekund działa zawsze, nawet gdy wszystkie przyciski są zablokowane. Przywraca Venta Original Firmware.",
+"Tylko Power",
+"Żaden przycisk",
 "Koryguj pomiary",
 "Jeśli dokładniejszy miernik pokazuje inne wartości, wpisz tu różnicę. Tryb Auto używa skorygowanych wartości.",
 "Wilgotność",
@@ -3198,6 +3218,7 @@ R"~~("Todas as definições apagadas. Aplica-se no próximo arranque.",
 "O endereço com que abre esta página na sua rede doméstica.",
 "Atribuição",
 "Endereço fixo",
+"não utilizado",
 "Automática, pelo router (DHCP)",
 "Deixar o router atribuí-lo (DHCP)",
 "Alterar o endereço fixo",
@@ -3234,7 +3255,9 @@ R"~~("Todas as definições apagadas. Aplica-se no próximo arranque.",
 "Velocidade máxima em Auto",
 "O modo Auto nunca ultrapassa esta velocidade. Mais baixa é mais silenciosa, mas demora mais.",
 "Bloquear as teclas do aparelho",
-"Só continua a funcionar desligar com Power. Manter Power premido 10 segundos também funciona sempre.",
+"Manter Power premido 10 segundos funciona sempre, mesmo com todas as teclas bloqueadas. Assim regressa ao Venta Original Firmware.",
+"Só Power",
+"Nenhuma tecla",
 "Corrigir os valores medidos",
 "Se um instrumento mais preciso mostrar outros valores, indique aqui a diferença. O modo Auto usa os valores corrigidos.",
 "Humidade",
@@ -3620,6 +3643,7 @@ R"~~("În modurile manual și automat afișajul se stinge după 15 secunde. O at
 "Adresa la care deschizi această pagină în rețeaua de acasă.",
 "Alocare",
 "Adresă fixă",
+"nefolosită",
 "Automat, de către router (DHCP)",
 "Lasă routerul să o aloce (DHCP)",
 "Schimbă adresa fixă",
@@ -3656,7 +3680,9 @@ R"~~("În modurile manual și automat afișajul se stinge după 15 secunde. O at
 "Viteza maximă în Auto",
 "Modul Auto nu depășește niciodată această viteză. Mai mică înseamnă mai silențios, dar durează mai mult.",
 "Blochează tastele aparatului",
-"Funcționează doar oprirea cu Power. Și apăsarea lungă pe Power timp de 10 secunde funcționează mereu.",
+"Apăsarea Power timp de 10 secunde funcționează mereu, chiar și cu toate tastele blocate. Astfel se revine la Venta Original Firmware.",
+"Doar Power",
+"Nicio tastă",
 "Corectează valorile măsurate",
 "Dacă un instrument mai precis arată alte valori, introdu aici diferența. Modul Auto folosește valorile corectate.",
 "Umiditate",
@@ -4042,6 +4068,7 @@ R"~~("Все настройки удалены. Это вступит в сил�
 "Адрес, по которому эта страница открывается в домашней сети.",
 "Назначение",
 "Постоянный адрес",
+"не используется",
 "Автоматически, роутером (DHCP)",
 "Получать адрес от роутера (DHCP)",
 "Изменить постоянный адрес",
@@ -4078,7 +4105,9 @@ R"~~("Все настройки удалены. Это вступит в сил�
 "Наибольшая скорость в Auto",
 "Режим Auto не превышает эту скорость. Ниже — тише, но дольше.",
 "Заблокировать кнопки на устройстве",
-"Работает только выключение кнопкой Power. Удержание Power 10 секунд тоже всегда работает.",
+"Удержание Power 10 секунд работает всегда, даже если все кнопки заблокированы. Это возвращает Venta Original Firmware.",
+"Только Power",
+"Ни одна кнопка",
 "Коррекция показаний",
 "Если более точный прибор показывает другие значения, укажите разницу здесь. Auto использует исправленные значения.",
 "Влажность",
@@ -4463,6 +4492,7 @@ inline constexpr std::string_view part13[]={R"~~([
 "Ev ağınızda bu sayfayı açtığınız adres.",
 "Atama",
 "Sabit adres",
+"kullanılmıyor",
 "Otomatik, yönlendirici tarafından (DHCP)",
 "Yönlendiricinin atamasına izin ver (DHCP)",
 "Sabit adresi değiştir",
@@ -4500,7 +4530,9 @@ R"~~("Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Ori
 "Auto'da en yüksek hız",
 "Auto modu bu hızı hiç aşmaz. Daha düşük olan daha sessizdir ama daha uzun sürer.",
 "Cihazdaki tuşları kilitle",
-"Yalnızca Power ile kapatma çalışır. Power'ı 10 saniye basılı tutmak da her zaman çalışır.",
+"Power 10 saniye basılı tutulduğunda her zaman çalışır, tüm tuşlar kilitli olsa bile. Venta Original Firmware geri gelir.",
+"Yalnızca Power",
+"Hiçbir tuş",
 "Ölçümleri düzelt",
 "Daha hassas bir ölçüm cihazı başka değerler gösteriyorsa farkı buraya girin. Auto modu düzeltilmiş değerleri kullanır.",
 "Nem",
@@ -4886,6 +4918,7 @@ R"~~("У ручному й автоматичному режимі диспле�
 "Адреса, за якою ця сторінка відкривається в домашній мережі.",
 "Призначення",
 "Постійна адреса",
+"не використовується",
 "Автоматично, роутером (DHCP)",
 "Отримувати адресу від роутера (DHCP)",
 "Змінити постійну адресу",
@@ -4922,7 +4955,9 @@ R"~~("У ручному й автоматичному режимі диспле�
 "Найвища швидкість в Auto",
 "Режим Auto ніколи не перевищує цю швидкість. Нижча — тихіша, але довша.",
 "Заблокувати кнопки на пристрої",
-"Працює лише вимкнення кнопкою Power. Утримання Power 10 секунд теж завжди працює.",
+"Утримання Power 10 секунд працює завжди, навіть якщо всі кнопки заблоковано. Це повертає Venta Original Firmware.",
+"Лише Power",
+"Жодна кнопка",
 "Корекція показників",
 "Якщо точніший прилад показує інші значення, вкажіть різницю тут. Auto використовує виправлені значення.",
 "Вологість",

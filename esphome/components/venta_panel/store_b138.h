@@ -25,7 +25,7 @@ struct Settings {
   bool wifi_chosen=false;          // the owner has decided which Wi-Fi to use, or to use none
   address_b138::Plan address;      // fixed network address, belongs to the network below
   uint8_t auto_limit=3;            // highest fan speed in Automatic
-  bool keys_locked=false;
+  uint8_t key_lock=0;              // keys on the device: 0 free, 1 only Power works, 2 none
   int8_t fix_humidity=0,fix_temperature=0; // percent, half degrees
   ApiKey api_key{};                // connection to Home Assistant; all zero: not set
   uint8_t stay=0;                  // running time: 0 trial, 1 one day, 2 permanent
@@ -35,13 +35,13 @@ struct Settings {
   bool operator==(const Settings &o)const{
     return stage==o.stage&&target==o.target&&remembered==o.remembered&&brightness==o.brightness&&sleep_display==o.sleep_display&&
       restart_minutes==o.restart_minutes&&dim==o.dim&&restart==o.restart&&resume_power==o.resume_power&&was_on==o.was_on&&
-      model_confirmed==o.model_confirmed&&overwrite==o.overwrite&&running_black==o.running_black&&service==o.service&&operation==o.operation&&wifi_chosen==o.wifi_chosen&&address==o.address&&auto_limit==o.auto_limit&&keys_locked==o.keys_locked&&fix_humidity==o.fix_humidity&&fix_temperature==o.fix_temperature&&api_key==o.api_key&&stay==o.stay&&gave_up==o.gave_up&&seen==o.seen&&good_build==o.good_build&&access==o.access&&ssid==o.ssid&&key==o.key;
+      model_confirmed==o.model_confirmed&&overwrite==o.overwrite&&running_black==o.running_black&&service==o.service&&operation==o.operation&&wifi_chosen==o.wifi_chosen&&address==o.address&&auto_limit==o.auto_limit&&key_lock==o.key_lock&&fix_humidity==o.fix_humidity&&fix_temperature==o.fix_temperature&&api_key==o.api_key&&stay==o.stay&&gave_up==o.gave_up&&seen==o.seen&&good_build==o.good_build&&access==o.access&&ssid==o.ssid&&key==o.key;
   }
 };
 inline bool valid(const Settings &s){
   return s.stage>=1&&s.stage<=3&&s.target>=30&&s.target<=70&&s.remembered>=1&&s.remembered<=3&&s.brightness<=10&&
     s.sleep_display<=2&&s.overwrite<=2&&s.restart_minutes>=1&&s.restart_minutes<=60&&(s.access.empty()||(s.access.size()>=8&&s.access.size()<=63))&&
-    s.ssid.size()<=32&&s.key.size()<=64&&(!s.ssid.empty()||s.key.empty())&&address_b138::valid(s.address)&&(!s.address.set()||!s.ssid.empty())&&s.auto_limit>=1&&s.auto_limit<=3&&s.stay<=2&&comfort_b138::Correction::valid(s.fix_humidity,s.fix_temperature);
+    s.ssid.size()<=32&&s.key.size()<=64&&(!s.ssid.empty()||s.key.empty())&&address_b138::valid(s.address)&&(!s.address.set()||!s.ssid.empty())&&s.auto_limit>=1&&s.auto_limit<=3&&s.key_lock<=2&&s.stay<=2&&comfort_b138::Correction::valid(s.fix_humidity,s.fix_temperature);
 }
 inline constexpr uint32_t block_size=4096,record_size=256,per_block=block_size/record_size,blocks=4,area_size=blocks*block_size;
 using Record=std::array<uint8_t,record_size>;
@@ -56,7 +56,7 @@ inline Record encode(const Settings &s,uint32_t generation){
   u8(uint8_t(s.dim|s.restart<<1|s.resume_power<<2|s.was_on<<3|s.model_confirmed<<4|s.overwrite<<5|s.running_black<<7));
   num(s.service,8);num(s.good_build,4);text(s.access,63);text(s.ssid,32);text(s.key,64);num(s.operation,4);num(s.seen,4);u8(s.wifi_chosen);
   for(uint32_t v:{s.address.ip,s.address.mask,s.address.gateway,s.address.dns})num(v,4);
-  u8(uint8_t(s.keys_locked|(3-s.auto_limit)<<1|s.stay<<3|s.gave_up<<5));u8(uint8_t(s.fix_humidity));u8(uint8_t(s.fix_temperature)); // zero: as before
+  u8(uint8_t((s.key_lock>0)|(3-s.auto_limit)<<1|s.stay<<3|s.gave_up<<5|(s.key_lock==2)<<6));u8(uint8_t(s.fix_humidity));u8(uint8_t(s.fix_temperature)); // zero: as before
   for(uint8_t v:s.api_key)u8(v); // 249 of 252 bytes used
   n=record_size-4;num(crc(r.data(),record_size-4),4);return r;
 }
@@ -69,7 +69,7 @@ inline std::optional<Entry> decode(const Record &r){
   s.dim=f&1;s.restart=f&2;s.resume_power=f&4;s.was_on=f&8;s.model_confirmed=f&16;s.overwrite=uint8_t(f>>5&3);s.running_black=f&128;s.service=num(8);s.good_build=uint32_t(num(4));
   bool ok=true;auto text=[&](std::string &t,size_t room){const size_t l=r[n++];if(l>room){ok=false;return;}t.assign(reinterpret_cast<const char*>(&r[n]),l);n+=room;};
   text(s.access,63);if(ok)text(s.ssid,32);if(ok)text(s.key,64);
-  if(ok){s.operation=uint32_t(num(4));s.seen=uint32_t(num(4));s.wifi_chosen=r[n++]&1;for(uint32_t *v:{&s.address.ip,&s.address.mask,&s.address.gateway,&s.address.dns})*v=uint32_t(num(4));const uint8_t c=r[n++];s.keys_locked=c&1;s.stay=uint8_t(c>>3&3);s.gave_up=c&32;s.auto_limit=uint8_t(3-std::min(c>>1&3,3));s.fix_humidity=int8_t(r[n++]);s.fix_temperature=int8_t(r[n++]);for(uint8_t &v:s.api_key)v=r[n++];} // zero in older records
+  if(ok){s.operation=uint32_t(num(4));s.seen=uint32_t(num(4));s.wifi_chosen=r[n++]&1;for(uint32_t *v:{&s.address.ip,&s.address.mask,&s.address.gateway,&s.address.dns})*v=uint32_t(num(4));const uint8_t c=r[n++];s.key_lock=uint8_t(c&1?(c&64?2:1):0);s.stay=uint8_t(c>>3&3);s.gave_up=c&32;s.auto_limit=uint8_t(3-std::min(c>>1&3,3));s.fix_humidity=int8_t(r[n++]);s.fix_temperature=int8_t(r[n++]);for(uint8_t &v:s.api_key)v=r[n++];} // zero in older records
   return ok&&valid(s)?std::optional<Entry>{e}:std::nullopt;
 }
 enum class Save:uint8_t {Saved,Unchanged,Invalid,NeedsErase,Failed};

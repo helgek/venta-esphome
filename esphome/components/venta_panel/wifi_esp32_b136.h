@@ -13,6 +13,7 @@
 #include "esphome/components/wifi/wifi_component.h"
 
 namespace esphome::venta_panel::wifi_b136 {
+inline address_b138::Rival rival; // main loop only
 // Fixed address for the current home network. The router has always been asked before.
 class AddressPort {
  public:
@@ -27,7 +28,9 @@ class AddressPort {
   void probe(uint32_t ip){esphome::LwIPLock lock;if(auto *n=raw()){ip4_addr_t a{htonl(ip)};etharp_request(n,&a);}}
   bool answered(uint32_t ip){
     esphome::LwIPLock lock;auto *n=raw();if(!n)return false;
-    ip4_addr_t a{htonl(ip)};eth_addr *mac=nullptr;const ip4_addr_t *found=nullptr;return etharp_find_addr(n,&a,&mac,&found)>=0;
+    ip4_addr_t a{htonl(ip)};eth_addr *mac=nullptr;const ip4_addr_t *found=nullptr;
+    if(etharp_find_addr(n,&a,&mac,&found)<0||!mac||!address_b138::stranger(mac->addr,n->hwaddr))return false;
+    rival.ip=ip;std::memcpy(rival.mac.data(),mac->addr,6);return true;
   }
   bool apply(const address_b138::Plan &p){
     auto *n=sta();if(!n)return false;

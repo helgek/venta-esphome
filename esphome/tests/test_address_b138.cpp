@@ -43,5 +43,6 @@ int main(){
     {Net n;Control c;Plan same=good;same.ip=n.lease.ip;CHECK(c.request(same,n,t));run(c,n,t,1000);CHECK(c.on_trial()&&n.applied==1);}
     {Net n;n.now=Plan{};Control c;CHECK(!c.request(good,n,t));}
   }
+  {const uint8_t own[6]={2,0,0,0,0,1},other[6]={2,0,0,0,0,9};CHECK(!stranger(own,own)&&stranger(other,own));} // an echo of ourselves is nobody else
   std::puts("address_b138 PASS");
 }

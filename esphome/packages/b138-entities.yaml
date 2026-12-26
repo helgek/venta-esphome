@@ -33,6 +33,20 @@ select:
       - lambda: |-
           const std::string v(x);
           venta_b136::command([&](){return esphome::venta_panel::entity_b108::shared().sleep_display(v == "Bright" ? 0 : v == "Dimmed" ? 1 : 2, millis());});
+  - platform: template
+    name: "Lock keys on the device"
+    id: b138_lock
+    entity_category: config
+    icon: mdi:lock-outline
+    options: ["Free", "Only Power works", "No key works"]
+    update_interval: 1s
+    optimistic: false
+    lambda: return std::string(venta_b136::word_lock());
+    set_action:
+      - lambda: |-
+          const std::string v(x);
+          venta_b136::command([&](){venta_b136::key_lock = v == "No key works" ? 2 : v == "Only Power works" ? 1 : 0; return true;});
+          id(b138_lock).publish_state(venta_b136::word_lock());
 number:
   - platform: template
     name: "Target humidity"
@@ -149,21 +163,6 @@ number:
           venta_b136::command([&](){return venta_b136::fix_set(venta_b136::correction.humidity, x * 2);});
           id(b138_fix_temperature).publish_state(float(venta_b136::correction.temperature) * 0.5f);
 switch:
-  - platform: template
-    name: "Lock keys on the device"
-    id: b138_lock
-    entity_category: config
-    optimistic: false
-    restore_mode: DISABLED
-    lambda: return venta_b136::keys_locked;
-    turn_on_action:
-      - lambda: |-
-          venta_b136::command([](){venta_b136::keys_locked = true; return true;});
-          id(b138_lock).publish_state(venta_b136::keys_locked);
-    turn_off_action:
-      - lambda: |-
-          venta_b136::command([](){venta_b136::keys_locked = false; return true;});
-          id(b138_lock).publish_state(venta_b136::keys_locked);
   - platform: template
     name: "Display black when switched off"
     id: b108_dim

@@ -26,7 +26,7 @@ def boot(f='sim_wifi.bin',mode='known'):
 if os.path.exists(K):os.remove(K)
 open('keep.err','w').close()
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--no-proxy-server']);er=[]
+    b=p.chromium.launch(executable_path=next(iter(__import__('glob').glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')),None),args=['--no-proxy-server']);er=[]
     def page(u=H):
         g=b.new_context(locale='de-DE',viewport={'width':420,'height':1300},accept_downloads=True).new_page();g.on('pageerror',lambda e:er.append(str(e)));g.goto(u);g.wait_for_timeout(900);return g
     js=lambda g:g.evaluate("fetch('/state').then(r=>r.json())")

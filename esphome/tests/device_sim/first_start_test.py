@@ -24,7 +24,7 @@ def boot(new=False,mode='known'):
     P=subprocess.Popen(['./sim','sim_wifi.bin',mode,K],env={**os.environ,'SIM_FIRST':'1'},stdout=subprocess.DEVNULL,stderr=open('first.err','a'));time.sleep(3)
 open('first.err','w').close()
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--no-proxy-server']);er=[]
+    b=p.chromium.launch(executable_path=next(iter(__import__('glob').glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')),None),args=['--no-proxy-server']);er=[]
     def page(u=A):
         g=b.new_page(viewport={'width':390,'height':1200},locale='de-DE');g.on('pageerror',lambda e:er.append(str(e)));g.goto(u);g.wait_for_timeout(1500);return g
     js=lambda g:g.evaluate("fetch('/state').then(r=>r.json())")

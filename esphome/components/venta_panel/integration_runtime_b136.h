@@ -235,7 +235,7 @@ inline std::string link_json(){
 // Comfort functions of 2026-12-25. Only the main loop changes them; the history is also read by the page.
 inline comfort_b138::OffTimer off_timer;
 inline comfort_b138::Correction correction;
-inline bool keys_locked=false;
+inline uint8_t key_lock=0; // 0 free, 1 only Power works, 2 none
 inline std::mutex history_mutex;inline comfort_b138::History history;
 // Fixed network address. The page only leaves a wish here, the main loop does the rest.
 inline address_b138::Control address;
@@ -254,7 +254,7 @@ inline void address_tick(esphome::wifi::WiFiComponent *w){
 }
 inline std::string address_json(){
   using R=address_b138::Result;static constexpr const char *word[]={"","Kept","Taken","NoAnswer","WrongNet","Router"};
-  return ",\"address_fixed\":"+std::string(address.saved().set()?"true":"false")+",\"address_trial\":"+(address.on_trial()?"true":"false")+",\"address_result\":\""+word[std::min(unsigned(address.result()),unsigned(R::Router))]+"\"";
+  return ",\"address_fixed\":"+std::string(address.saved().set()?"true":"false")+",\"address_trial\":"+(address.on_trial()?"true":"false")+",\"address_result\":\""+word[std::min(unsigned(address.result()),unsigned(R::Router))]+"\",\"address_saved\":\""+(address.saved().set()?client_b136::dotted(address.saved().ip):"")+"\"";
 }
 inline std::atomic<int> stay_wish{0};
 inline std::atomic<int> restart_request{0}; // 1 asked, 2 accepted, 3 refused
@@ -324,7 +324,7 @@ inline void settings_tick(){
   if(!settings_applied){
     if(chosen.model_confirmed){
       if(!b.restore_standby(chosen.stage,chosen.target,M(chosen.remembered),chosen.brightness,chosen.dim,t))return;
-      b.sleep_display(float(chosen.sleep_display),t);b.running_black(chosen.running_black,t);b.auto_limit(float(chosen.auto_limit),t);keys_locked=chosen.keys_locked;correction={chosen.fix_humidity,chosen.fix_temperature};b.auto_restart(chosen.restart,t);b.restart_minutes(float(chosen.restart_minutes),t);
+      b.sleep_display(float(chosen.sleep_display),t);b.running_black(chosen.running_black,t);b.auto_limit(float(chosen.auto_limit),t);key_lock=chosen.key_lock;correction={chosen.fix_humidity,chosen.fix_temperature};b.auto_restart(chosen.restart,t);b.restart_minutes(float(chosen.restart_minutes),t);
       if(chosen.service)b.restore_service(chosen.service,t);
       if(chosen.resume_power&&chosen.was_on&&reset_kind()!=venta_b138::Reset::Crash)resume_since=t; // never by itself after a crash
     }
@@ -346,7 +346,7 @@ inline void settings_tick(){
   if(return_pending.load()||returning||exit_since||resume_since||remaining()<20000)return;
   auto &c=chosen;const bool on=v.settings.mode!=M::Off;
   c.stage=uint8_t(v.settings.stage);c.target=uint8_t(v.settings.target);c.remembered=uint8_t(on?v.settings.mode:v.settings.standby_mode);
-  c.brightness=uint8_t(v.settings.brightness);c.dim=v.auto_dim;c.running_black=v.running_black;c.auto_limit=uint8_t(v.auto_limit);c.keys_locked=keys_locked;c.stay=uint8_t(stay_wish.load());if(c.stay==2)c.gave_up=false;c.fix_humidity=correction.humidity;c.fix_temperature=correction.temperature;if(v.sleep_display)c.sleep_display=uint8_t(*v.sleep_display);
+  c.brightness=uint8_t(v.settings.brightness);c.dim=v.auto_dim;c.running_black=v.running_black;c.auto_limit=uint8_t(v.auto_limit);c.key_lock=key_lock;c.stay=uint8_t(stay_wish.load());if(c.stay==2)c.gave_up=false;c.fix_humidity=correction.humidity;c.fix_temperature=correction.temperature;if(v.sleep_display)c.sleep_display=uint8_t(*v.sleep_display);
   c.restart=v.auto_restart;c.restart_minutes=uint8_t(v.restart_minutes);c.service=b.service_checkpoint();c.operation=operation_blocks();c.wifi_chosen=wifi_chosen.load();
   c.resume_power=resume_wish.load();c.was_on=c.resume_power&&on;
   if(!venta_b138::valid(c)){c=k;return;}
@@ -427,11 +427,12 @@ inline void web_publish(){
     text("panel",panel_session.state()==PanelState::Active?"Active":"Not active")+text("trial","B138")+text("token",settings_b136::export_token(bridge()))+
     num("operation_hours",(unsigned long)(operation_blocks()/6))+num("return_minutes",(unsigned long)(remaining()/60000))+yes("can_return",can_return())+yes("hotspot",hotspot_on.load())+
     text("identity",is_unknown()?"unknown":"known")+yes("risk",risk.load())+yes("confirm_model",model==model_b111::State::AwaitingLabel)+
-    yes("wifi_choice",!wifi_chosen.load())+address_json()+text("ha_key",word_key())+num("stay",(unsigned long)stay_wish.load())+text("stay_state",word_stay())+yes("gave_up",chosen.gave_up)+yes("can_restart",lasting.on())+",\"timer\":"+number(off_timer.hours())+num("timer_left",off_timer.left_minutes(ms()))+num("auto_limit",v.auto_limit)+yes("keys_locked",keys_locked)+",\"fix_humidity\":"+std::to_string(correction.humidity)+",\"fix_temperature\":"+number(float(correction.temperature)*0.5f)+num("log_level",esphome::logger::global_logger->get_log_level())+
+    yes("wifi_choice",!wifi_chosen.load())+address_json()+text("ha_key",word_key())+num("stay",(unsigned long)stay_wish.load())+text("stay_state",word_stay())+yes("gave_up",chosen.gave_up)+yes("can_restart",lasting.on())+",\"timer\":"+number(off_timer.hours())+num("timer_left",off_timer.left_minutes(ms()))+num("auto_limit",v.auto_limit)+num("keys_locked",key_lock)+",\"fix_humidity\":"+std::to_string(correction.humidity)+",\"fix_temperature\":"+number(float(correction.temperature)*0.5f)+num("log_level",esphome::logger::global_logger->get_log_level())+
     yes("joining",wifi_setup_b115::setup().busy())+yes("join_failed",join_result.load()==2);
   std::lock_guard<std::mutex> l(web_mutex);web_state=std::move(j);
 }
 // Every change of these values becomes one line in the log.
+inline const char *word_lock(){return key_lock==2?"No key works":key_lock==1?"Only Power works":"Free";}
 inline void log_tick(){
   static constexpr const char *tag="venta";
   static std::array<std::string,40> last;size_t at=0; // room for more lines; one slot each
@@ -451,11 +452,11 @@ inline void log_tick(){
   alarm("Message",word_error(v),"None");
   note("Network",word_network(v.network));
   note("Address",link.valid?client_b136::dotted(link.ip)+(address.on_trial()?" (on trial)":address.phase()==address_b138::Phase::Fixed?" (fixed)":""):"none");
-  alarm("Fixed address",r==R::Taken?"already used by another device":r==R::WrongNet?"does not fit this network":r==R::NoAnswer?"not confirmed, previous address in use":"No problem","No problem");
+  alarm("Fixed address",r==R::Taken?client_b136::dotted(wifi_b136::rival.ip)+" already used by another device ("+client_b136::mac_text(wifi_b136::rival.mac)+")":r==R::WrongNet?"does not fit this network":r==R::NoAnswer?"not confirmed, previous address in use":"No problem","No problem");
   note("Model",word_model(model_b111::gate().state()));
   note("Highest speed in Automatic",std::to_string(v.auto_limit));
   note("Switch-off timer",off_timer.hours()>0?std::to_string(int(off_timer.hours()*60+0.5f))+" min":"Off");
-  note("Keys",keys_locked?"Locked":"Free");
+  note("Keys",word_lock());
   note("Correction",[]{char b[32];std::snprintf(b,sizeof(b),"%d %%, %.1f C",int(correction.humidity),double(correction.temperature)*0.5);return std::string(b);}());
   alarm("Settings",keeper.failed()?"could not be saved":"Saved","Saved");
   note("Running time",word_stay());
@@ -533,7 +534,7 @@ inline void web_execute(){
       case Web::RunningBlack:return (x==0||x==1)&&b.running_black(x==1,t);
       case Web::Timer:return timer_set(x);
       case Web::AutoLimit:return b.auto_limit(x,t);
-      case Web::Lock:if(x!=0&&x!=1)return false;keys_locked=x==1;return true;
+      case Web::Lock:if(x!=0&&x!=1&&x!=2)return false;key_lock=uint8_t(x);return true;
       case Web::FixHumidity:return fix_set(x,correction.temperature);
       case Web::FixTemperature:return fix_set(correction.humidity,x*2);
       case Web::Resume:if(x!=0&&x!=1)return false;resume_wish.store(x==1);return true;
@@ -628,7 +629,7 @@ inline void tick(esphome::wifi::WiFiComponent* wifi){
   // Do not decode during credential trial, but keep the link state. A skipped
   // window will discard the pending gesture and require quiet requalification.
   if(!wifi_setup_b115::setup().busy())
-    {comfort_b138::Keys keys(bridge(),keys_locked,bridge().state().view.settings.mode!=integrated_b107::Mode::Off,uint8_t(0x17));
+    {comfort_b138::Keys keys(bridge(),comfort_b138::Lock(key_lock),uint8_t(0x17));
     panel_session.tick(keys,bus,panel_allowed,irq_b110::capture().snapshot(),ms());}
   const bool setup_allowed=unk||wifi_b135::setup_permitted(running,true,model_b111::reference_verified(model)); // radio only
   wifi_setup_b115::setup().tick(radio,setup_allowed,ms());

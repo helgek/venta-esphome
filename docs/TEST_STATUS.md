@@ -2,7 +2,7 @@
 
 As of 26 December 2026, development version B138. One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. The current build has been running on the device since 26 December 2026. A run of several days has not been completed yet.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. The current build has not run on the device yet. A run of several days has not been completed.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -23,9 +23,10 @@ As of 26 December 2026, development version B138. One device: Venta AH510, hardw
 | Permanent operation switches itself on | ✓ | |
 | Crash protection, restart in permanent operation | | ✓ |
 | Button in Home Assistant for the return to the Venta Original Firmware | | ✓ |
+| Key lock with two variants, check of a fixed address without a false alarm | | ✓ |
 | Unknown device or version: locks and report | | ✓ |
 | Comparing an uploaded backup with the device | | ✓ |
 
-Reported by the owner as working, without a separate record for each function: switch-off timer, key lock, quiet Automatic, correction of the readings.
+Reported by the owner as working, without a separate record for each function: switch-off timer, key lock (earlier form), quiet Automatic, correction of the readings.
 
 Open: continuing after the water really ran out and was refilled, the transfer from an `https` address, restoring a backup by cable, any other device.

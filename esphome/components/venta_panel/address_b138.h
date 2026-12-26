@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <string_view>
@@ -33,6 +34,13 @@ inline bool valid(const Plan &p){
   return !(rest&(rest+1))&&rest>=3&&rest<=0xffff&&private_net(p.ip)&&private_net(p.gateway)&&host(p.dns)&&p.ip!=p.gateway&&
     in_net(p.ip,p.gateway,p.mask)&&in_net(p.gateway,p.ip,p.mask);
 }
+// An answer that names our own hardware address is no other device: after a change of address some
+// routers and repeaters answer for a while with what they remember about this device.
+inline bool stranger(const uint8_t *mac,const uint8_t *own){
+  for(int i=0;i<6;++i)if(mac[i]!=own[i])return true;
+  return false;
+}
+struct Rival {uint32_t ip=0;std::array<uint8_t,6> mac{};}; // who answered under the wanted address
 enum class Phase:uint8_t {Router,Probe,Ready,Trial,Fixed,Blocked};
 enum class Result:uint8_t {None,Kept,Taken,NoAnswer,WrongNet,Router};
 // Port: Plan current() (ip 0 while not connected), void probe(ip), bool answered(ip),
