@@ -7,7 +7,7 @@ using namespace address_b138;
 #define CHECK(x) do{if(!(x)){std::printf("FAIL line %d: %s\n",__LINE__,#x);std::exit(1);}}while(0)
 static uint32_t A(const char *s){const auto v=parse(s);CHECK(v);return *v;}
 struct Net {
-  Plan lease{A("192.168.0.112"),A("255.255.255.0"),A("192.168.0.1"),A("192.168.0.1")},now=lease;uint32_t taken=0,asked=0;int applied=0,routed=0;bool ok=true;
+  Plan lease{A("192.168.0.20"),A("255.255.255.0"),A("192.168.0.1"),A("192.168.0.1")},now=lease;uint32_t taken=0,asked=0;int applied=0,routed=0;bool ok=true;
   Plan current(){return now;}void probe(uint32_t ip){asked=ip;}bool answered(uint32_t ip){return asked==ip&&taken==ip;}
   bool apply(const Plan &p){++applied;if(ok)now=p;return ok;}void router(){++routed;now=lease;}
 };
