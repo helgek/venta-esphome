@@ -91,9 +91,11 @@
 "Test version": "Versiune de test",
 "Original firmware returns in": "Firmware-ul original revine în",
 "Settings code": "Codul setărilor",
-"Diagnostics": "Diagnosticare",
-"Raw technical data for troubleshooting.": "Date tehnice brute pentru depanare.",
-"Open diagnostics": "Deschide diagnosticarea",
+"Live raw data": "Date brute în timp real",
+"Only limited information about the current state of the device, for troubleshooting.": "Doar informații limitate despre starea actuală a aparatului, pentru depanare.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Pentru a evalua dacă un alt aparat este potrivit pentru acest firmware este necesar raportul tehnic.",
+"Go to the technical report": "La raportul tehnic",
+"Open live raw data": "Deschide datele brute",
 "Please wait…": "Așteaptă…",
 "Download": "Descarcă",
 "Preparing…": "Se pregătește…",
@@ -420,5 +422,5 @@
 "Close": "Închide",
 "Up to 24 hours are kept. A restart clears them.": "Se păstrează până la 24 de ore. O repornire le șterge.",
 "Parts with this mark appear only in the Advanced view.": "Părțile cu acest semn apar doar în vizualizarea avansată.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Ajută la adăugarea altor aparate. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Este necesar pentru a evalua dacă un alt aparat este potrivit pentru acest firmware. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri."
 }

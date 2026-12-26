@@ -8,9 +8,25 @@
 
 The firmware compares the Venta Original Firmware on the device with the known version. If it does not match, fan and display stay locked and no pin is touched. You can then download a copy, create a technical report and return.
 
+24 hours and permanent operation exist only with the recognised version 1.0.0.6. Every other device runs for at most 30 minutes per transfer.
+
 If you understand the risk, you can unlock the controls. The protection of the fan has **not been verified** for your device then. Check the two lines in [Risks and way back](SAFETY.md#what-protects-you) first.
 
 Devices with additional functions, such as an air purifier, cannot be operated: the firmware does not know these parts and cannot control them safely. **Leave the controls locked.** The backup and the technical report work there too, and are the basis for an [analysis](ANALYSIS.md).
+
+## What can go wrong on another device
+
+Derived from the source and from the Venta Original Firmware 1.0.0.6. **Not tested on any device other than the AH510.** The update function of other models can behave differently.
+
+| Case | Expected result |
+|---|---|
+| Other ESP32 variant (S3, C3) | The file is rejected, nothing changes |
+| ESP8266 | Theoretical worst case: the file is accepted and overwrites the Venta Original Firmware at the restart. Unknown whether any Venta device uses this chip |
+| Chip of another maker | The update page with the two fields is probably missing: stop there |
+| No second firmware partition, or smaller than about 1.3 MB | The file is rejected, nothing changes |
+| Other addresses, enough space | The firmware starts, the way back is normally available, the controls stay locked |
+| Memory larger than 4 MB with the Venta Original Firmware beyond 4 MB | The firmware starts, but there is no way back and no complete backup |
+| Crash before the way back is secured | The device restarts again and again; only opening it and a cable help |
 
 ## Help to support your device
 

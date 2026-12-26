@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <string_view>
 namespace venta_b136_web {
-inline constexpr char etag[]="\"592b7f6a00a3d40f\"";
+inline constexpr char etag[]="\"d9b29961b3e6baf8\"";
 struct File {std::string_view path;const char *type;const std::string_view *parts;size_t count;};
 inline constexpr std::string_view part0[]={R"~~(<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta AH510</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"></head><body>
 <header><div class="bar"><h1>Venta AH510</h1><span id="conn" class="pill">…</span><select id="lang" aria-label="Language"></select></div>
@@ -168,7 +168,7 @@ function controls(){const m=MK.indexOf(s.mode),M=MODES(),SD=[t('Bright'),t('Dimm
  group('disp','Display',t('How bright the display is, and when'),`<div class="part"><h3>${ic('moon')}${t('In Sleep mode')}</h3>${seg('sleep_display',SD.map((x,i)=>[i,x]),s.sleep_display)}<p class="dim">${sd[s.sleep_display]}</p>${s.sleep_display==1?`<div class="sub">${stepper('brightness',t('Brightness when dimmed'),t('0 is very dark but still visible.'))}</div>`:''}</div><div class="part row"><div><h3>${ic('fan')}${t('Black while running')}</h3><p class="dim">${t('In Manual and Auto mode the display goes dark after 15 seconds. A touch wakes it. Messages always appear.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.running_black}" aria-label="${t('Black while running')}" data-k="running_black" data-v="${s.running_black?0:1}"></button></div><div class="part row"><div><h3>${ic('power')}${t('Black when switched off')}</h3><p class="dim">${t('While the device is off, the display is dark. A touch wakes it for 15 seconds.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.dim}" aria-label="${t('Black when switched off')}" data-k="dim" data-v="${s.dim?0:1}"></button></div>${lock()}`+more([[t('Brightness when dimmed'),s.brightness],[t('Display right now'),s.visible?t('On'):t('Dark')],[t('Touch panel'),w(s.panel)],[t('Display data'),s.payload,t('For troubleshooting')]]),'','disp',[[t('In Sleep mode'),SD[s.sleep_display]+(s.sleep_display==1?' · '+s.brightness:'')],[t('Black while running'),yes(s.running_black)],[t('Black when switched off'),yes(s.dim)]])+
  group('water',t('Water'),'',`<div class="part"><p class="${s.water?'need':'dim'}">${s.water?t('Please refill water.'):t('No refill warning.')}</p></div><div class="part row"><div><h3>${ic('refill')}${t('Restart by itself after refilling')}</h3><p class="dim">${t('The device starts the fan briefly at intervals to check whether there is water again. If there is, it continues in your chosen mode.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.restart}" aria-label="${t('Restart by itself after refilling')}" data-k="restart" data-v="${s.restart?0:1}"></button></div><div class="part"><p class="need">${t("Note: This differs from the Venta Original Firmware and may therefore involve risks.")}</p>${s.restart?`<h3>${t('Check every (minutes)')}</h3>${seg('restart_every',[...new Set([1,5,10,15,30,60,s.restart_every])].sort((a,b)=>a-b).map(x=>[x,x]),s.restart_every)}`:''}</div>`+more([[t('Water check'),w(s.refill)],[t('Refill warning'),yes(s.water)]]),'','water',[[t('Status'),s.water?t('Refill water'):t('No warning'),s.water],[t('Restart by itself after refilling'),yes(s.restart)]])+
  group('care',t('Cleaning'),'',`<div class="part"><p class="${s.service_due?'need':'dim'}">${s.service_due?t('The device needs cleaning now.'):t('Time until the next cleaning:')+' <b>'+left()+'</b>'}</p><div class="meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,s.service_days/14*100))}%"></i></div><p class="dim">${t('Have you just cleaned the device? Then restart the 14-day reminder.')}</p><button data-k="service" data-v="1">${t('Restart reminder')}</button></div>`+more([[t('Cleaning due'),yes(s.service_due)],[t('Time until cleaning'),left()]]),'','care',[[t('Time until cleaning'),s.service_due?t('Cleaning due'):left(),s.service_due]])+
- (view=='advanced'?wlan()+group('info',t('Device and software')+adv(),'',part('','',rows([[t('Model'),w(s.model)],[t('Network'),w(s.network)],[t('Last command'),w(s.last)],[t('Operating time'),unit(s.operation_hours,'hour')],[t('Test version'),s.trial],[t('Original firmware returns in'),s.stay_state=='On'?t('Permanent operation'):unit(s.return_minutes,'minute')]]))+part(t('Settings code'),t('Your chosen settings as a code: fan speed, target humidity, mode and display. Home Assistant can save it and restore the settings with it. It contains no password.'),`<code id="code">${esc(s.token)}</code><div class="acts"><button data-copy="code">${t('Copy code')}</button></div>`,'doc')+part(t('Diagnostics'),t('Raw technical data for troubleshooting.'),`<a class="btn" href="/venta/diagnostics">${t('Open diagnostics')}</a>`),'only','dev',[[t('Model'),w(s.model)],[t('Network'),w(s.network)],[t('Operating time'),unit(s.operation_hours,'hour')],[t('Test version'),s.trial]]):'')}
+ (view=='advanced'?wlan()+group('info',t('Device and software')+adv(),'',part('','',rows([[t('Model'),w(s.model)],[t('Network'),w(s.network)],[t('Last command'),w(s.last)],[t('Operating time'),unit(s.operation_hours,'hour')],[t('Test version'),s.trial],[t('Original firmware returns in'),s.stay_state=='On'?t('Permanent operation'):unit(s.return_minutes,'minute')]]))+part(t('Settings code'),t('Your chosen settings as a code: fan speed, target humidity, mode and display. Home Assistant can save it and restore the settings with it. It contains no password.'),`<code id="code">${esc(s.token)}</code><div class="acts"><button data-copy="code">${t('Copy code')}</button></div>`,'doc')+part(t('Live raw data'),t('Only limited information about the current state of the device, for troubleshooting.'),`<p>${t('To evaluate whether another device is suitable for this firmware, the technical report is required.')}</p><div class="acts"><a class="btn" href="/venta/diagnostics">${t('Open live raw data')}</a><button data-go="settings" data-open="help">${t('Go to the technical report')}</button></div>`),'only','dev',[[t('Model'),w(s.model)],[t('Network'),w(s.network)],[t('Operating time'),unit(s.operation_hours,'hour')],[t('Test version'),s.trial]]):'')}
 const form=(a,b,inner,o={})=>`<form method="post" action="${a}" ${o.file?'data-file':''} data-wait="${o.wait||t('Please wait…')}"><input type="hidden" name="token" value="${esc(s.form||'')}">${inner||''}<button class="${o.cls||''}" ${o.off?'disabled':''}>${b}</button></form>`;
 const check=(name,value,x)=>`<label class="check"><input type="checkbox" name="${name}" value="${value}" required><span>${x}</span></label>`;
 const hid=(k,v)=>`<input type="hidden" name="${k}" value="${v}">`,dl=()=>t('Download'),prep=()=>t('Preparing…');
@@ -179,11 +179,11 @@ let H=null,Ht=0,Hb=false;
 // Fetched again as soon as the device has stored the next point, otherwise once a minute at most.
 let picked=null;
 const stepMs=()=>H.step*1000,lastAt=()=>Ht-H.age*1000,nextAt=()=>lastAt()+stepMs(),tm=(x,o)=>new Date(x).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',...o});
-async function readHistory(){if(tab!='home'||document.hidden||Hb)return;const now=Date.now();if(H&&now<nextAt()+3000&&now-Ht<240000||now-Ht<5000)return;Hb=true;try{const r=await fetch('/history',{cache:'no-store'});if(r.ok){H=await r.json();Ht=Date.now();draw()}else Ht=now}catch(z){}Hb=false}
+)~~",
+R"~~(async function readHistory(){if(tab!='home'||document.hidden||Hb)return;const now=Date.now();if(H&&now<nextAt()+3000&&now-Ht<240000||now-Ht<5000)return;Hb=true;try{const r=await fetch('/history',{cache:'no-store'});if(r.ok){H=await r.json();Ht=Date.now();draw()}else Ht=now}catch(z){}Hb=false}
 // The shown period grows with the stored points: 1, 3, 6, 12, then 24 hours.
 const span=()=>[1,3,6,12,24].find(x=>x*3600000/stepMs()>=H.h.length-1)||24;
-)~~",
-R"~~(function curve(v,name,unit,min,digits,c){const a=v.filter(x=>x!==null),W=span()*3600000,N=v.length,end=lastAt(),at=i=>end-(N-1-i)*stepMs(),X=x=>(100-(end-x)/W*100),f=x=>x.toLocaleString(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits});if(a.length<2)return '';
+function curve(v,name,unit,min,digits,c){const a=v.filter(x=>x!==null),W=span()*3600000,N=v.length,end=lastAt(),at=i=>end-(N-1-i)*stepMs(),X=x=>(100-(end-x)/W*100),f=x=>x.toLocaleString(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits});if(a.length<2)return '';
  let lo=Math.min(...a),hi=Math.max(...a);const range=Math.max(min,hi-lo),st=[.5,1,2,5,10,20,50].find(x=>range/x<=4)||50;lo=Math.floor(((hi+lo-range)/2)/st)*st;hi=Math.ceil(Math.max(hi,lo+range)/st)*st;
  const Y=x=>(100-(x-lo)/(hi-lo)*100),ys=[];for(let y=lo;y<=hi+.01;y+=st)ys.push(y);
  // time marks at full local hours or their parts
@@ -266,7 +266,7 @@ function settings(){if(!s.unlocked)return login();const off=s.mode!='Off',c=hid(
  part(t('Backup: program only'),t('About 1.3 MB, no personal data.'),form('/setup/backup',dl(),c,{file:1,off,wait:prep()}),'prog')+
  part(t('Backup: complete, without your settings'),t('For an erased device. 4 MB. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),c,{file:1,off,wait:prep()}),'shield')+
  part(t('Backup: complete, with your settings'),t('Also contains calibration and saved Wi-Fi data. Keep it private.'),priv(off),'lock')+guard(off)+back(off||s.can_return===false)+part('',t('Without this page: hold Power on the device for 10 seconds. After 5 seconds the display blinks. Letting go before the end cancels.')),'','orig',[[t('Status'),t('Stored on the device')],[t('Protection of the original firmware'),s.overwrite==2?t('Allowed without a backup'):s.overwrite?t('Overwriting allowed'):t('Protected'),s.overwrite]])+
- stay()+logs()+group('info',t('Help and support'),'',part(t('Technical report'),t('A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.'),form('/setup/report',dl(),c,{file:1}),'doc'),'','help',[[t('Technical report'),t('Available')]])}
+ stay()+logs()+group('info',t('Help and support'),'',part(t('Technical report'),t('A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.'),form('/setup/report',dl(),c,{file:1}),'doc'),'','help',[[t('Technical report'),t('Available')]])}
 // First and only screen while the original firmware is not recognised.
 const done={};
 const risky=()=>s.identity=='unknown'&&s.risk;
@@ -299,7 +299,7 @@ document.addEventListener('click',async e=>{const fo=e.target.closest('[data-fol
  if(b.dataset.first){first=b.dataset.first=='1';tab='home';say('');draw(true);scrollTo(0,0);return}
  if('copy' in b.dataset){const g=b.dataset.copy,c=g=='code'||g=='log',r=c?document.createElement('textarea'):$('report');if(c){r.value=g=='log'?logText():s.token;r.style.cssText='position:fixed;opacity:0';document.body.append(r)}r.focus({preventScroll:true});r.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(c)r.remove();else done.report=1;b.textContent=ok?t('Copied'):t('Please copy it yourself');return}
  if('savelog' in b.dataset){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([logText()+'\n'],{type:'text/plain'}));a.download='venta-log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}
- if(b.dataset.tab||b.dataset.go){tab=b.dataset.tab||b.dataset.go;say('');try{history.replaceState(null,'',tab=='settings'?'#settings':'#')}catch(x){}draw();scrollTo(0,0);return}
+ if(b.dataset.tab||b.dataset.go){tab=b.dataset.tab||b.dataset.go;const op=b.dataset.open;if(op){opened[op]=true;keep('open',JSON.stringify(opened))}say('');try{history.replaceState(null,'',tab=='settings'?'#settings':'#')}catch(x){}draw(!!op);scrollTo(0,0);const at=op&&document.querySelector(`#settings [data-fold="${op}"]`);if(at)scrollTo(0,at.getBoundingClientRect().top-document.querySelector('header').offsetHeight-12);return}
  if(b.dataset.view){view=b.dataset.view;keep('view',view);draw();return}
  const k=b.dataset.k;if(!k)return;let v=+b.dataset.v;
  if('d' in b.dataset){const[a,z,st]=RANGE[k];v=Math.min(z,Math.max(a,s[k]+st*b.dataset.d))}
@@ -424,9 +424,11 @@ inline constexpr std::string_view part4[]={R"~~([
 "Testversion",
 "Venta Original Firmware kommt zurück in",
 "Einstellungs-Kennung",
-"Diagnose",
-"Technische Rohdaten zur Fehlersuche.",
-"Diagnose öffnen",
+"Live-Rohdaten",
+"Nur begrenzte Informationen zum aktuellen Zustand des Geräts, zur Fehlersuche.",
+"Um zu beurteilen, ob sich ein weiteres Gerät für diese Firmware eignet, ist der technische Bericht erforderlich.",
+"Zum technischen Bericht",
+"Live-Rohdaten öffnen",
 "Bitte warten…",
 "Herunterladen",
 "Wird vorbereitet…",
@@ -634,11 +636,11 @@ inline constexpr std::string_view part4[]={R"~~([
 "Löschen",
 "Gespeichert",
 "Wird gespeichert",
-"Nicht verfügbar",
+)~~",
+R"~~("Nicht verfügbar",
 "Gelöscht",
 "Auch ohne diese Seite: Halte Power am Gerät 10 Sekunden lang gedrückt. Nach 5 Sekunden blinkt das Display. Lässt du vorher los, wird abgebrochen.",
-)~~",
-R"~~("Die Sicherung ist vollständig und passt zu diesem Gerät.",
+"Die Sicherung ist vollständig und passt zu diesem Gerät.",
 "Bitte entpacke diese Datei zuerst und wähle die .bin-Datei darin.",
 "Diese Sicherung enthält nur das Programm. Bitte nimm eine vollständige.",
 "Diese Sicherung stimmt nicht mit der Venta Original Firmware auf diesem Gerät überein.",
@@ -754,7 +756,7 @@ R"~~("Die Sicherung ist vollständig und passt zu diesem Gerät.",
 "Schließen",
 "Gespeichert werden bis zu 24 Stunden. Ein Neustart löscht sie.",
 "So markierte Teile erscheinen nur in der Ansicht „Erweitert“.",
-"Eine Textdatei mit Speicheraufteilung, Chip, Venta Original Firmware und Zustand des Geräts. Sie hilft, weitere Geräte zu unterstützen. Sie enthält keine Passwörter, keine Seriennummer und keine Adressen und wird nirgendwohin gesendet."
+"Eine Textdatei mit Speicheraufteilung, Chip, Venta Original Firmware und Zustand des Geräts. Sie ist erforderlich, um zu beurteilen, ob sich ein weiteres Gerät für diese Firmware eignet. Sie enthält keine Passwörter, keine Seriennummer und keine Adressen und wird nirgendwohin gesendet."
 ])~~"};
 inline constexpr std::string_view part5[]={R"~~([
 "Yes",
@@ -849,9 +851,11 @@ inline constexpr std::string_view part5[]={R"~~([
 "Test version",
 "Original firmware returns in",
 "Settings code",
-"Diagnostics",
-"Raw technical data for troubleshooting.",
-"Open diagnostics",
+"Live raw data",
+"Only limited information about the current state of the device, for troubleshooting.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.",
+"Go to the technical report",
+"Open live raw data",
 "Please wait…",
 "Download",
 "Preparing…",
@@ -1082,13 +1086,13 @@ inline constexpr std::string_view part5[]={R"~~([
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.",
 "From the Venta Original Firmware",
 "Which Wi-Fi should the device use?",
-"It is not connected to your home network yet. Nothing is taken over without your choice.",
+)~~",
+R"~~("It is not connected to your home network yet. Nothing is taken over without your choice.",
 "Take over from the Venta Original Firmware:",
 "Choose another Wi-Fi",
 "Use the hotspot only",
 "Saved. The device keeps its hotspot.",
-)~~",
-R"~~("The original ESPHome page with all entities, their technical names and the log.",
+"The original ESPHome page with all entities, their technical names and the log.",
 "Network address",
 "The address under which you open this page in your home network.",
 "Assignment",
@@ -1179,7 +1183,7 @@ R"~~("The original ESPHome page with all entities, their technical names and the
 "Close",
 "Up to 24 hours are kept. A restart clears them.",
 "Parts with this mark appear only in the Advanced view.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere."
 ])~~"};
 inline constexpr std::string_view part6[]={R"~~([
 "Sí",
@@ -1274,9 +1278,11 @@ inline constexpr std::string_view part6[]={R"~~([
 "Versión de prueba",
 "El Venta Original Firmware vuelve en",
 "Código de ajustes",
-"Diagnóstico",
-"Datos técnicos sin procesar para buscar fallos.",
-"Abrir diagnóstico",
+"Datos en vivo sin procesar",
+"Solo información limitada sobre el estado actual del dispositivo, para buscar fallos.",
+"Para evaluar si otro dispositivo es apto para este firmware se necesita el informe técnico.",
+"Ir al informe técnico",
+"Abrir datos en vivo",
 "Espera…",
 "Descargar",
 "Preparando…",
@@ -1490,11 +1496,11 @@ inline constexpr std::string_view part6[]={R"~~([
 "La copia está completa y corresponde a este aparato.",
 "Descomprime primero este archivo y elige el .bin que contiene.",
 "Esta copia solo contiene el programa. Usa una completa.",
-"Esta copia no coincide con el Venta Original Firmware de este aparato.",
+)~~",
+R"~~("Esta copia no coincide con el Venta Original Firmware de este aparato.",
 "Esta copia contiene los ajustes de otro aparato.",
 "No se sabe a qué aparato pertenecen los ajustes de esta copia.",
-)~~",
-R"~~("El archivo está dañado. Vuelve a descargar la copia.",
+"El archivo está dañado. Vuelve a descargar la copia.",
 "La subida se interrumpió. Inténtalo de nuevo.",
 "Esto no es una copia hecha por este aparato.",
 "Comprueba primero una copia.",
@@ -1604,7 +1610,7 @@ R"~~("El archivo está dañado. Vuelve a descargar la copia.",
 "Cerrar",
 "Se guardan hasta 24 horas. Un reinicio las borra.",
 "Las partes con esta marca solo aparecen en la vista avanzada.",
-"Un archivo de texto con la distribución de la memoria, el chip, el Venta Original Firmware y el estado del dispositivo. Ayuda a admitir más dispositivos. No contiene contraseñas, número de serie ni direcciones y no se envía a ningún sitio."
+"Un archivo de texto con la distribución de la memoria, el chip, el Venta Original Firmware y el estado del dispositivo. Es necesario para evaluar si otro dispositivo es apto para este firmware. No contiene contraseñas, número de serie ni direcciones y no se envía a ningún sitio."
 ])~~"};
 inline constexpr std::string_view part7[]={R"~~([
 "Oui",
@@ -1699,9 +1705,11 @@ inline constexpr std::string_view part7[]={R"~~([
 "Version de test",
 "Retour du Venta Original Firmware dans",
 "Code des réglages",
-"Diagnostic",
-"Données techniques brutes pour le dépannage.",
-"Ouvrir le diagnostic",
+"Données brutes en direct",
+"Seulement des informations limitées sur l'état actuel de l'appareil, pour le dépannage.",
+"Pour évaluer si un autre appareil convient à ce firmware, le rapport technique est nécessaire.",
+"Aller au rapport technique",
+"Ouvrir les données brutes",
 "Veuillez patienter…",
 "Télécharger",
 "Préparation…",
@@ -1902,11 +1910,11 @@ inline constexpr std::string_view part7[]={R"~~([
 "Écrasement autorisé",
 "Réglages sur l’appareil",
 "Tes réglages sont enregistrés sur l’appareil et conservés après une coupure de courant.",
-"Les réglages ne peuvent pas être enregistrés sur cet appareil. Ils sont perdus après un redémarrage.",
+)~~",
+R"~~("Les réglages ne peuvent pas être enregistrés sur cet appareil. Ils sont perdus après un redémarrage.",
 "Effacer tous les réglages",
 "Ventilateur, humidité cible, affichage, Wi-Fi, mot de passe et autorisation d’écrasement reviennent à l’état initial. Le firmware reste.",
-)~~",
-R"~~("Oui, effacer tous mes réglages.",
+"Oui, effacer tous mes réglages.",
 "Effacer",
 "Enregistré",
 "Enregistrement en cours",
@@ -2029,7 +2037,7 @@ R"~~("Oui, effacer tous mes réglages.",
 "Fermer",
 "Jusqu'à 24 heures sont conservées. Un redémarrage les efface.",
 "Les parties ainsi marquées n'apparaissent que dans la vue avancée.",
-"Un fichier texte avec l'organisation de la mémoire, la puce, le Venta Original Firmware et l'état de l'appareil. Il aide à prendre en charge d'autres appareils. Il ne contient ni mots de passe, ni numéro de série, ni adresses et n'est envoyé nulle part."
+"Un fichier texte avec l'organisation de la mémoire, la puce, le Venta Original Firmware et l'état de l'appareil. Il est nécessaire pour évaluer si un autre appareil convient à ce firmware. Il ne contient ni mots de passe, ni numéro de série, ni adresses et n'est envoyé nulle part."
 ])~~"};
 inline constexpr std::string_view part8[]={R"~~([
 "Sì",
@@ -2124,9 +2132,11 @@ inline constexpr std::string_view part8[]={R"~~([
 "Versione di prova",
 "Il Venta Original Firmware torna tra",
 "Codice impostazioni",
-"Diagnostica",
-"Dati tecnici grezzi per la ricerca guasti.",
-"Apri diagnostica",
+"Dati grezzi in tempo reale",
+"Solo informazioni limitate sullo stato attuale del dispositivo, per la ricerca guasti.",
+"Per valutare se un altro dispositivo è adatto a questo firmware serve il rapporto tecnico.",
+"Vai al rapporto tecnico",
+"Apri i dati grezzi",
 "Attendi…",
 "Scarica",
 "Preparazione…",
@@ -2340,10 +2350,10 @@ inline constexpr std::string_view part8[]={R"~~([
 "Il backup è completo e corrisponde a questo apparecchio.",
 "Decomprimi prima questo file e scegli il file .bin al suo interno.",
 "Questo backup contiene solo il programma. Usane uno completo.",
-"Questo backup non corrisponde al Venta Original Firmware di questo apparecchio.",
-"Questo backup contiene le impostazioni di un altro apparecchio.",
 )~~",
-R"~~("Non è chiaro a quale apparecchio appartengano le impostazioni di questo backup.",
+R"~~("Questo backup non corrisponde al Venta Original Firmware di questo apparecchio.",
+"Questo backup contiene le impostazioni di un altro apparecchio.",
+"Non è chiaro a quale apparecchio appartengano le impostazioni di questo backup.",
 "Il file è danneggiato. Scarica di nuovo il backup.",
 "Il caricamento è stato interrotto. Riprova.",
 "Questo non è un backup creato da questo apparecchio.",
@@ -2454,7 +2464,7 @@ R"~~("Non è chiaro a quale apparecchio appartengano le impostazioni di questo b
 "Chiudi",
 "Vengono conservate fino a 24 ore. Un riavvio le cancella.",
 "Le parti con questo segno compaiono solo nella vista avanzata.",
-"Un file di testo con la suddivisione della memoria, il chip, il Venta Original Firmware e lo stato del dispositivo. Aiuta a supportare altri dispositivi. Non contiene password, numero di serie o indirizzi e non viene inviato da nessuna parte."
+"Un file di testo con la suddivisione della memoria, il chip, il Venta Original Firmware e lo stato del dispositivo. È necessario per valutare se un altro dispositivo è adatto a questo firmware. Non contiene password, numero di serie o indirizzi e non viene inviato da nessuna parte."
 ])~~"};
 inline constexpr std::string_view part9[]={R"~~([
 "Tak",
@@ -2549,9 +2559,11 @@ inline constexpr std::string_view part9[]={R"~~([
 "Wersja testowa",
 "Oryginalne oprogramowanie wróci za",
 "Kod ustawień",
-"Diagnostyka",
-"Surowe dane techniczne do szukania usterek.",
-"Otwórz diagnostykę",
+"Surowe dane na żywo",
+"Tylko ograniczone informacje o bieżącym stanie urządzenia, do szukania usterek.",
+"Aby ocenić, czy inne urządzenie nadaje się do tego firmware'u, potrzebny jest raport techniczny.",
+"Przejdź do raportu technicznego",
+"Otwórz surowe dane",
 "Czekaj…",
 "Pobierz",
 "Przygotowywanie…",
@@ -2774,10 +2786,10 @@ inline constexpr std::string_view part9[]={R"~~([
 "Najpierw sprawdź kopię.",
 "Oryginalne oprogramowanie można teraz nadpisać.",
 "Oryginalne oprogramowanie jest znów chronione.",
-"Usunięto wszystkie ustawienia. Obowiązuje od następnego uruchomienia.",
-"Czarny podczas pracy",
 )~~",
-R"~~("W trybie ręcznym i automatycznym wyświetlacz gaśnie po 15 sekundach. Dotknięcie go budzi. Komunikaty pojawiają się zawsze.",
+R"~~("Usunięto wszystkie ustawienia. Obowiązuje od następnego uruchomienia.",
+"Czarny podczas pracy",
+"W trybie ręcznym i automatycznym wyświetlacz gaśnie po 15 sekundach. Dotknięcie go budzi. Komunikaty pojawiają się zawsze.",
 "Ta sieć Wi-Fi jest też zapisana w Venta Original Firmware.",
 "Przejmij zapisane Wi-Fi",
 "Urządzenie zna już tę sieć Wi-Fi. Jedno dotknięcie wystarczy, aby się połączyć, bez wpisywania hasła. Hasło pozostaje na urządzeniu i nigdy nie jest pokazywane.",
@@ -2879,7 +2891,7 @@ R"~~("W trybie ręcznym i automatycznym wyświetlacz gaśnie po 15 sekundach. Do
 "Zamknij",
 "Przechowywane są maksymalnie 24 godziny. Ponowne uruchomienie je usuwa.",
 "Części z tym oznaczeniem widać tylko w widoku zaawansowanym.",
-"Plik tekstowy z podziałem pamięci, układem, Venta Original Firmware i stanem urządzenia. Pomaga obsłużyć kolejne urządzenia. Nie zawiera haseł, numeru seryjnego ani adresów i nie jest nigdzie wysyłany."
+"Plik tekstowy z podziałem pamięci, układem, Venta Original Firmware i stanem urządzenia. Jest potrzebny do oceny, czy inne urządzenie nadaje się do tego firmware'u. Nie zawiera haseł, numeru seryjnego ani adresów i nie jest nigdzie wysyłany."
 ])~~"};
 inline constexpr std::string_view part10[]={R"~~([
 "Sim",
@@ -2974,9 +2986,11 @@ inline constexpr std::string_view part10[]={R"~~([
 "Versão de teste",
 "O Venta Original Firmware volta em",
 "Código das definições",
-"Diagnóstico",
-"Dados técnicos em bruto para resolver problemas.",
-"Abrir diagnóstico",
+"Dados em bruto ao vivo",
+"Apenas informações limitadas sobre o estado atual do aparelho, para resolver problemas.",
+"Para avaliar se outro aparelho é adequado para este firmware, é necessário o relatório técnico.",
+"Ir para o relatório técnico",
+"Abrir dados em bruto",
 "Aguarde…",
 "Transferir",
 "A preparar…",
@@ -3195,12 +3209,12 @@ inline constexpr std::string_view part10[]={R"~~([
 "Não é claro a que aparelho pertencem as definições desta cópia.",
 "O ficheiro está danificado. Transfere a cópia de novo.",
 "O envio foi interrompido. Tenta de novo.",
-"Isto não é uma cópia feita por este aparelho.",
+)~~",
+R"~~("Isto não é uma cópia feita por este aparelho.",
 "Verifica primeiro uma cópia.",
 "O Venta Original Firmware pode agora ser substituído.",
 "O Venta Original Firmware está de novo protegido.",
-)~~",
-R"~~("Todas as definições apagadas. Aplica-se no próximo arranque.",
+"Todas as definições apagadas. Aplica-se no próximo arranque.",
 "Preto em funcionamento",
 "Nos modos manual e automático o ecrã apaga-se após 15 segundos. Um toque ativa-o. Os avisos aparecem sempre.",
 "Este Wi-Fi também está guardado no Venta Original Firmware.",
@@ -3304,7 +3318,7 @@ R"~~("Todas as definições apagadas. Aplica-se no próximo arranque.",
 "Fechar",
 "São guardadas até 24 horas. Um reinício apaga-as.",
 "As partes com esta marca só aparecem na vista avançada.",
-"Um ficheiro de texto com a divisão da memória, o chip, o Venta Original Firmware e o estado do aparelho. Ajuda a suportar mais aparelhos. Não contém palavras-passe, número de série nem endereços e não é enviado para lado nenhum."
+"Um ficheiro de texto com a divisão da memória, o chip, o Venta Original Firmware e o estado do aparelho. É necessário para avaliar se outro aparelho é adequado para este firmware. Não contém palavras-passe, número de série nem endereços e não é enviado para lado nenhum."
 ])~~"};
 inline constexpr std::string_view part11[]={R"~~([
 "Da",
@@ -3399,9 +3413,11 @@ inline constexpr std::string_view part11[]={R"~~([
 "Versiune de test",
 "Firmware-ul original revine în",
 "Codul setărilor",
-"Diagnosticare",
-"Date tehnice brute pentru depanare.",
-"Deschide diagnosticarea",
+"Date brute în timp real",
+"Doar informații limitate despre starea actuală a aparatului, pentru depanare.",
+"Pentru a evalua dacă un alt aparat este potrivit pentru acest firmware este necesar raportul tehnic.",
+"La raportul tehnic",
+"Deschide datele brute",
 "Așteaptă…",
 "Descarcă",
 "Se pregătește…",
@@ -3624,10 +3640,10 @@ inline constexpr std::string_view part11[]={R"~~([
 "Verifică mai întâi o copie.",
 "Firmware-ul original poate fi acum suprascris.",
 "Firmware-ul original este din nou protejat.",
-"Toate setările au fost șterse. Se aplică de la următoarea pornire.",
-"Negru în funcțiune",
 )~~",
-R"~~("În modurile manual și automat afișajul se stinge după 15 secunde. O atingere îl trezește. Mesajele apar mereu.",
+R"~~("Toate setările au fost șterse. Se aplică de la următoarea pornire.",
+"Negru în funcțiune",
+"În modurile manual și automat afișajul se stinge după 15 secunde. O atingere îl trezește. Mesajele apar mereu.",
 "Acest Wi-Fi este salvat și în Venta Original Firmware.",
 "Preia un Wi-Fi salvat",
 "Aparatul cunoaște deja această rețea Wi-Fi. Se conectează cu o atingere, fără să introduci parola. Aceasta rămâne pe aparat și nu este afișată niciodată.",
@@ -3729,7 +3745,7 @@ R"~~("În modurile manual și automat afișajul se stinge după 15 secunde. O at
 "Închide",
 "Se păstrează până la 24 de ore. O repornire le șterge.",
 "Părțile cu acest semn apar doar în vizualizarea avansată.",
-"Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Ajută la adăugarea altor aparate. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri."
+"Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Este necesar pentru a evalua dacă un alt aparat este potrivit pentru acest firmware. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri."
 ])~~"};
 inline constexpr std::string_view part12[]={R"~~([
 "Да",
@@ -3824,9 +3840,11 @@ inline constexpr std::string_view part12[]={R"~~([
 "Тестовая версия",
 "Заводская прошивка вернётся через",
 "Код настроек",
-"Диагностика",
-"Необработанные технические данные для поиска неисправностей.",
-"Открыть диагностику",
+"Текущие необработанные данные",
+"Только ограниченные сведения о текущем состоянии устройства, для поиска неисправностей.",
+"Чтобы оценить, подходит ли другое устройство для этой прошивки, нужен технический отчёт.",
+"К техническому отчёту",
+"Открыть данные",
 "Подождите…",
 "Скачать",
 "Подготовка…",
@@ -4045,12 +4063,12 @@ inline constexpr std::string_view part12[]={R"~~([
 "Неясно, какому прибору принадлежат настройки в этой копии.",
 "Файл повреждён. Скачайте копию ещё раз.",
 "Загрузка прервалась. Попробуйте ещё раз.",
-"Это не резервная копия с этого прибора.",
+)~~",
+R"~~("Это не резервная копия с этого прибора.",
 "Сначала проверьте копию.",
 "Теперь оригинальную прошивку можно перезаписать.",
 "Оригинальная прошивка снова защищена.",
-)~~",
-R"~~("Все настройки удалены. Это вступит в силу при следующем запуске.",
+"Все настройки удалены. Это вступит в силу при следующем запуске.",
 "Чёрный во время работы",
 "В ручном и автоматическом режиме дисплей гаснет через 15 секунд. Касание включает его. Сообщения видны всегда.",
 "Эта сеть Wi-Fi также сохранена в Venta Original Firmware.",
@@ -4154,7 +4172,7 @@ R"~~("Все настройки удалены. Это вступит в сил�
 "Закрыть",
 "Хранится до 24 часов. Перезапуск их удаляет.",
 "Части с этой отметкой видны только в расширенном виде.",
-"Текстовый файл с разметкой памяти, чипом, Venta Original Firmware и состоянием устройства. Он помогает поддержать другие устройства. В нём нет паролей, серийного номера и адресов, и он никуда не отправляется."
+"Текстовый файл с разметкой памяти, чипом, Venta Original Firmware и состоянием устройства. Он нужен, чтобы оценить, подходит ли другое устройство для этой прошивки. В нём нет паролей, серийного номера и адресов, и он никуда не отправляется."
 ])~~"};
 inline constexpr std::string_view part13[]={R"~~([
 "Evet",
@@ -4249,9 +4267,11 @@ inline constexpr std::string_view part13[]={R"~~([
 "Test sürümü",
 "Orijinal yazılımın dönmesine kalan süre",
 "Ayar kodu",
-"Tanılama",
-"Sorun giderme için ham teknik veriler.",
-"Tanılamayı aç",
+"Canlı ham veriler",
+"Sorun giderme için cihazın o anki durumu hakkında yalnızca sınırlı bilgi.",
+"Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için teknik rapor gereklidir.",
+"Teknik rapora git",
+"Canlı ham verileri aç",
 "Lütfen bekleyin…",
 "İndir",
 "Hazırlanıyor…",
@@ -4493,12 +4513,12 @@ inline constexpr std::string_view part13[]={R"~~([
 "Atama",
 "Sabit adres",
 "kullanılmıyor",
-"Otomatik, yönlendirici tarafından (DHCP)",
+)~~",
+R"~~("Otomatik, yönlendirici tarafından (DHCP)",
 "Yönlendiricinin atamasına izin ver (DHCP)",
 "Sabit adresi değiştir",
 "Sabit adres kullan",
-)~~",
-R"~~("Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Original Firmware adresini yine yönlendiriciden alır.",
+"Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Original Firmware adresini yine yönlendiriciden alır.",
 "Denetle ve kullan",
 "Ağ maskesi",
 "DNS sunucusu",
@@ -4579,7 +4599,7 @@ R"~~("Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Ori
 "Kapat",
 "En fazla 24 saat saklanır. Yeniden başlatma siler.",
 "Bu işaretli bölümler yalnızca gelişmiş görünümde görünür.",
-"Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka cihazların desteklenmesine yardımcı olur. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez."
+"Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için gereklidir. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez."
 ])~~"};
 inline constexpr std::string_view part14[]={R"~~([
 "Так",
@@ -4674,9 +4694,11 @@ inline constexpr std::string_view part14[]={R"~~([
 "Тестова версія",
 "Заводська прошивка повернеться через",
 "Код налаштувань",
-"Діагностика",
-"Необроблені технічні дані для пошуку несправностей.",
-"Відкрити діагностику",
+"Поточні необроблені дані",
+"Лише обмежені відомості про поточний стан пристрою, для пошуку несправностей.",
+"Щоб оцінити, чи підходить інший пристрій для цієї прошивки, потрібен технічний звіт.",
+"До технічного звіту",
+"Відкрити дані",
 "Зачекайте…",
 "Завантажити",
 "Підготовка…",
@@ -4898,11 +4920,11 @@ inline constexpr std::string_view part14[]={R"~~([
 "Це не резервна копія з цього приладу.",
 "Спершу перевірте копію.",
 "Тепер оригінальну прошивку можна перезаписати.",
-"Оригінальна прошивка знову захищена.",
+)~~",
+R"~~("Оригінальна прошивка знову захищена.",
 "Усі налаштування видалено. Це діятиме з наступного запуску.",
 "Чорний під час роботи",
-)~~",
-R"~~("У ручному й автоматичному режимі дисплей гасне через 15 секунд. Дотик вмикає його. Повідомлення видно завжди.",
+"У ручному й автоматичному режимі дисплей гасне через 15 секунд. Дотик вмикає його. Повідомлення видно завжди.",
 "Ця мережа Wi-Fi також збережена у Venta Original Firmware.",
 "Перенести збережений Wi-Fi",
 "Пристрій уже знає цю мережу Wi-Fi. Він під’єднається одним натисканням, пароль вводити не потрібно. Пароль залишається на пристрої й ніколи не показується.",
@@ -5004,7 +5026,7 @@ R"~~("У ручному й автоматичному режимі диспле�
 "Закрити",
 "Зберігається до 24 годин. Перезапуск їх видаляє.",
 "Частини з цією позначкою видно лише в розширеному вигляді.",
-"Текстовий файл із розміткою пам’яті, чипом, Venta Original Firmware і станом пристрою. Він допомагає підтримати інші пристрої. Він не містить паролів, серійного номера чи адрес і нікуди не надсилається."
+"Текстовий файл із розміткою пам’яті, чипом, Venta Original Firmware і станом пристрою. Він потрібен, щоб оцінити, чи підходить інший пристрій для цієї прошивки. Він не містить паролів, серійного номера чи адрес і нікуди не надсилається."
 ])~~"};
 inline constexpr File files[]={
 {"/","text/html; charset=utf-8",part0,1},

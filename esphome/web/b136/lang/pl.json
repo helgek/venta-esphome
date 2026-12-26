@@ -91,9 +91,11 @@
 "Test version": "Wersja testowa",
 "Original firmware returns in": "Oryginalne oprogramowanie wróci za",
 "Settings code": "Kod ustawień",
-"Diagnostics": "Diagnostyka",
-"Raw technical data for troubleshooting.": "Surowe dane techniczne do szukania usterek.",
-"Open diagnostics": "Otwórz diagnostykę",
+"Live raw data": "Surowe dane na żywo",
+"Only limited information about the current state of the device, for troubleshooting.": "Tylko ograniczone informacje o bieżącym stanie urządzenia, do szukania usterek.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Aby ocenić, czy inne urządzenie nadaje się do tego firmware'u, potrzebny jest raport techniczny.",
+"Go to the technical report": "Przejdź do raportu technicznego",
+"Open live raw data": "Otwórz surowe dane",
 "Please wait…": "Czekaj…",
 "Download": "Pobierz",
 "Preparing…": "Przygotowywanie…",
@@ -420,5 +422,5 @@
 "Close": "Zamknij",
 "Up to 24 hours are kept. A restart clears them.": "Przechowywane są maksymalnie 24 godziny. Ponowne uruchomienie je usuwa.",
 "Parts with this mark appear only in the Advanced view.": "Części z tym oznaczeniem widać tylko w widoku zaawansowanym.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Plik tekstowy z podziałem pamięci, układem, Venta Original Firmware i stanem urządzenia. Pomaga obsłużyć kolejne urządzenia. Nie zawiera haseł, numeru seryjnego ani adresów i nie jest nigdzie wysyłany."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Plik tekstowy z podziałem pamięci, układem, Venta Original Firmware i stanem urządzenia. Jest potrzebny do oceny, czy inne urządzenie nadaje się do tego firmware'u. Nie zawiera haseł, numeru seryjnego ani adresów i nie jest nigdzie wysyłany."
 }

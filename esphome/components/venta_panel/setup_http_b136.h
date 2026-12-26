@@ -301,7 +301,7 @@ class Http {
       return httpd_resp_send(r,j.data(),ssize_t(j.size()));
     }
     if(path=="/venta/diagnostics"){
-      const auto d=venta_b136::diagnostics();
+      const auto d=venta_b136::diagnostics()+"\n\nLive raw data: only limited information about the current state of this device.\nTo evaluate whether another device is suitable for this firmware, the technical report is required (Settings, Help and support).\n";
       httpd_resp_set_type(r,"text/plain; charset=utf-8");httpd_resp_set_hdr(r,"Cache-Control","no-store");
       return httpd_resp_send(r,d.data(),d.size());
     }

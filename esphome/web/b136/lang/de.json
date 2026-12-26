@@ -91,9 +91,11 @@
 "Test version": "Testversion",
 "Original firmware returns in": "Venta Original Firmware kommt zurück in",
 "Settings code": "Einstellungs-Kennung",
-"Diagnostics": "Diagnose",
-"Raw technical data for troubleshooting.": "Technische Rohdaten zur Fehlersuche.",
-"Open diagnostics": "Diagnose öffnen",
+"Live raw data": "Live-Rohdaten",
+"Only limited information about the current state of the device, for troubleshooting.": "Nur begrenzte Informationen zum aktuellen Zustand des Geräts, zur Fehlersuche.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Um zu beurteilen, ob sich ein weiteres Gerät für diese Firmware eignet, ist der technische Bericht erforderlich.",
+"Go to the technical report": "Zum technischen Bericht",
+"Open live raw data": "Live-Rohdaten öffnen",
 "Please wait…": "Bitte warten…",
 "Download": "Herunterladen",
 "Preparing…": "Wird vorbereitet…",
@@ -420,5 +422,5 @@
 "Close": "Schließen",
 "Up to 24 hours are kept. A restart clears them.": "Gespeichert werden bis zu 24 Stunden. Ein Neustart löscht sie.",
 "Parts with this mark appear only in the Advanced view.": "So markierte Teile erscheinen nur in der Ansicht „Erweitert“.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Eine Textdatei mit Speicheraufteilung, Chip, Venta Original Firmware und Zustand des Geräts. Sie hilft, weitere Geräte zu unterstützen. Sie enthält keine Passwörter, keine Seriennummer und keine Adressen und wird nirgendwohin gesendet."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Eine Textdatei mit Speicheraufteilung, Chip, Venta Original Firmware und Zustand des Geräts. Sie ist erforderlich, um zu beurteilen, ob sich ein weiteres Gerät für diese Firmware eignet. Sie enthält keine Passwörter, keine Seriennummer und keine Adressen und wird nirgendwohin gesendet."
 }

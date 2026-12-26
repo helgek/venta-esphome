@@ -91,9 +91,11 @@
 "Test version": "Test sürümü",
 "Original firmware returns in": "Orijinal yazılımın dönmesine kalan süre",
 "Settings code": "Ayar kodu",
-"Diagnostics": "Tanılama",
-"Raw technical data for troubleshooting.": "Sorun giderme için ham teknik veriler.",
-"Open diagnostics": "Tanılamayı aç",
+"Live raw data": "Canlı ham veriler",
+"Only limited information about the current state of the device, for troubleshooting.": "Sorun giderme için cihazın o anki durumu hakkında yalnızca sınırlı bilgi.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için teknik rapor gereklidir.",
+"Go to the technical report": "Teknik rapora git",
+"Open live raw data": "Canlı ham verileri aç",
 "Please wait…": "Lütfen bekleyin…",
 "Download": "İndir",
 "Preparing…": "Hazırlanıyor…",
@@ -420,5 +422,5 @@
 "Close": "Kapat",
 "Up to 24 hours are kept. A restart clears them.": "En fazla 24 saat saklanır. Yeniden başlatma siler.",
 "Parts with this mark appear only in the Advanced view.": "Bu işaretli bölümler yalnızca gelişmiş görünümde görünür.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka cihazların desteklenmesine yardımcı olur. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için gereklidir. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez."
 }

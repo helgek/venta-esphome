@@ -46,6 +46,8 @@ with sync_playwright() as w:
   g.click('[data-k=fix_temperature][data-d="1"]');g.wait_for_timeout(1500);ck('half step',state()['fix_temperature']==-1);g.click('[data-k=timer][data-v="1"]');g.wait_for_timeout(1500);ck('timer by click',state()['timer']==1)
   g.click('button[data-k=keys_locked][data-v="2"]');g.wait_for_timeout(1500);ck('lock by click',state()['keys_locked']==2)
   g.screenshot(path='c_full.png',full_page=True)
+  t=g.inner_text('#controls');ck('raw data explained','Live-Rohdaten' in t and 'ist der technische Bericht erforderlich' in t and 'Diagnose' not in t);g.locator('[data-open=help]').scroll_into_view_if_needed();g.screenshot(path='c_raw.png');g.click('[data-open=help]');g.wait_for_timeout(500)
+  ck('leads to the report',g.locator('#settings form[action="/setup/report"]').is_visible() and g.evaluate('document.querySelector(\'form[action="/setup/report"]\').getBoundingClientRect().top<innerHeight'));g.screenshot(path='c_report.png');g.click('[data-tab=home]');g.wait_for_timeout(300)
   g.set_viewport_size({'width':360,'height':800})
   for l in('de','en','es','fr','it','pl','pt','ro','ru','tr','uk'):
     g.select_option('#lang',l);g.wait_for_timeout(700);ck('width '+l,g.evaluate('document.documentElement.scrollWidth')<=360)

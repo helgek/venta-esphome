@@ -91,9 +91,11 @@
 "Test version": "Version de test",
 "Original firmware returns in": "Retour du Venta Original Firmware dans",
 "Settings code": "Code des réglages",
-"Diagnostics": "Diagnostic",
-"Raw technical data for troubleshooting.": "Données techniques brutes pour le dépannage.",
-"Open diagnostics": "Ouvrir le diagnostic",
+"Live raw data": "Données brutes en direct",
+"Only limited information about the current state of the device, for troubleshooting.": "Seulement des informations limitées sur l'état actuel de l'appareil, pour le dépannage.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Pour évaluer si un autre appareil convient à ce firmware, le rapport technique est nécessaire.",
+"Go to the technical report": "Aller au rapport technique",
+"Open live raw data": "Ouvrir les données brutes",
 "Please wait…": "Veuillez patienter…",
 "Download": "Télécharger",
 "Preparing…": "Préparation…",
@@ -420,5 +422,5 @@
 "Close": "Fermer",
 "Up to 24 hours are kept. A restart clears them.": "Jusqu'à 24 heures sont conservées. Un redémarrage les efface.",
 "Parts with this mark appear only in the Advanced view.": "Les parties ainsi marquées n'apparaissent que dans la vue avancée.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un fichier texte avec l'organisation de la mémoire, la puce, le Venta Original Firmware et l'état de l'appareil. Il aide à prendre en charge d'autres appareils. Il ne contient ni mots de passe, ni numéro de série, ni adresses et n'est envoyé nulle part."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un fichier texte avec l'organisation de la mémoire, la puce, le Venta Original Firmware et l'état de l'appareil. Il est nécessaire pour évaluer si un autre appareil convient à ce firmware. Il ne contient ni mots de passe, ni numéro de série, ni adresses et n'est envoyé nulle part."
 }

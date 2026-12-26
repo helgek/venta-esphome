@@ -91,9 +91,11 @@
 "Test version": "Versão de teste",
 "Original firmware returns in": "O Venta Original Firmware volta em",
 "Settings code": "Código das definições",
-"Diagnostics": "Diagnóstico",
-"Raw technical data for troubleshooting.": "Dados técnicos em bruto para resolver problemas.",
-"Open diagnostics": "Abrir diagnóstico",
+"Live raw data": "Dados em bruto ao vivo",
+"Only limited information about the current state of the device, for troubleshooting.": "Apenas informações limitadas sobre o estado atual do aparelho, para resolver problemas.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Para avaliar se outro aparelho é adequado para este firmware, é necessário o relatório técnico.",
+"Go to the technical report": "Ir para o relatório técnico",
+"Open live raw data": "Abrir dados em bruto",
 "Please wait…": "Aguarde…",
 "Download": "Transferir",
 "Preparing…": "A preparar…",
@@ -420,5 +422,5 @@
 "Close": "Fechar",
 "Up to 24 hours are kept. A restart clears them.": "São guardadas até 24 horas. Um reinício apaga-as.",
 "Parts with this mark appear only in the Advanced view.": "As partes com esta marca só aparecem na vista avançada.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Um ficheiro de texto com a divisão da memória, o chip, o Venta Original Firmware e o estado do aparelho. Ajuda a suportar mais aparelhos. Não contém palavras-passe, número de série nem endereços e não é enviado para lado nenhum."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Um ficheiro de texto com a divisão da memória, o chip, o Venta Original Firmware e o estado do aparelho. É necessário para avaliar se outro aparelho é adequado para este firmware. Não contém palavras-passe, número de série nem endereços e não é enviado para lado nenhum."
 }

@@ -2,10 +2,16 @@
 
 The easiest way is the [installation page](https://helgek.github.io/venta-esphome/setup.html). It checks the requirements, shows the two values to copy and links to your device. This page explains what happens and how to do it without the installation page.
 
+The installation has three phases. After each one you decide whether to continue or to go back:
+
+1. **Check:** device, installed version and risk. Nothing changes on the device.
+2. **Try:** transfer the firmware, download the technical report and the backup, then test the controls. At most 30 minutes, 24 hours if you choose so.
+3. **Use permanently:** only after 24 hours without faults.
+
 ## Before you start
 
 - Read [Risks and way back](SAFETY.md).
-- Your device is a Venta AH510, or you accept the additional risk of an [untested device](DEVICES.md).
+- Your device is a Venta AH510, or you accept the additional risk of an [untested device](DEVICES.md#what-can-go-wrong-on-another-device). With additional functions, for example an air purifier, create only the technical report and the backup, keep the controls locked and go back.
 - The device is connected to your Wi-Fi, assembled, filled with water, **switched off** and shows no warning.
 - The device can reach the internet. It loads the file itself.
 
@@ -31,9 +37,10 @@ The answer can time out although the transfer works. Check the device before you
 
 1. Connect your phone or PC to the hotspot of the device. The password is `venta-esphome`.
 2. The page opens by itself, otherwise open `http://4.3.2.1`. Sign in under Settings with the same password.
-3. Confirm the model on the label. Until then fan and display stay locked.
-4. Choose the Wi-Fi. The network used by the Venta Original Firmware can be taken over with one tap; nothing is taken over without your choice.
-5. Change the password and download a **complete backup**. Keep it private: with settings it contains your Wi-Fi password.
+3. Choose the Wi-Fi. The network used by the Venta Original Firmware can be taken over with one tap; nothing is taken over without your choice.
+4. Change the password.
+5. Download the **technical report** and a **complete backup** while the controls are still locked. Keep the backup private: with settings it contains your Wi-Fi password. Continue only if the report contains the two lines from [Risks and way back](SAFETY.md#what-protects-you).
+6. Confirm the model on the label. Until then fan and display stay locked.
 
 ## How long does it stay?
 
@@ -44,6 +51,8 @@ Settings > Running time of this firmware:
 | **30 minutes** (default) | The device returns to the Venta Original Firmware by itself, also after a crash or a power failure. |
 | **24 hours** | The same, but after 24 hours. |
 | **Permanent** | Stays after a power failure too. Starts to apply after 60 seconds without faults with the fan standing. After three crashes in short succession the Venta Original Firmware starts. |
+
+24 hours and Permanent exist only if version 1.0.0.6 of the Venta Original Firmware was recognised. On every other device each transfer runs for at most 30 minutes.
 
 Start with 30 minutes, then 24 hours. Choose Permanent only after both ran without faults and you have a complete backup.
 

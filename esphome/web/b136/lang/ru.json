@@ -91,9 +91,11 @@
 "Test version": "Тестовая версия",
 "Original firmware returns in": "Заводская прошивка вернётся через",
 "Settings code": "Код настроек",
-"Diagnostics": "Диагностика",
-"Raw technical data for troubleshooting.": "Необработанные технические данные для поиска неисправностей.",
-"Open diagnostics": "Открыть диагностику",
+"Live raw data": "Текущие необработанные данные",
+"Only limited information about the current state of the device, for troubleshooting.": "Только ограниченные сведения о текущем состоянии устройства, для поиска неисправностей.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Чтобы оценить, подходит ли другое устройство для этой прошивки, нужен технический отчёт.",
+"Go to the technical report": "К техническому отчёту",
+"Open live raw data": "Открыть данные",
 "Please wait…": "Подождите…",
 "Download": "Скачать",
 "Preparing…": "Подготовка…",
@@ -420,5 +422,5 @@
 "Close": "Закрыть",
 "Up to 24 hours are kept. A restart clears them.": "Хранится до 24 часов. Перезапуск их удаляет.",
 "Parts with this mark appear only in the Advanced view.": "Части с этой отметкой видны только в расширенном виде.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Текстовый файл с разметкой памяти, чипом, Venta Original Firmware и состоянием устройства. Он помогает поддержать другие устройства. В нём нет паролей, серийного номера и адресов, и он никуда не отправляется."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Текстовый файл с разметкой памяти, чипом, Venta Original Firmware и состоянием устройства. Он нужен, чтобы оценить, подходит ли другое устройство для этой прошивки. В нём нет паролей, серийного номера и адресов, и он никуда не отправляется."
 }

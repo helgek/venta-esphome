@@ -91,9 +91,11 @@
 "Test version": "Versión de prueba",
 "Original firmware returns in": "El Venta Original Firmware vuelve en",
 "Settings code": "Código de ajustes",
-"Diagnostics": "Diagnóstico",
-"Raw technical data for troubleshooting.": "Datos técnicos sin procesar para buscar fallos.",
-"Open diagnostics": "Abrir diagnóstico",
+"Live raw data": "Datos en vivo sin procesar",
+"Only limited information about the current state of the device, for troubleshooting.": "Solo información limitada sobre el estado actual del dispositivo, para buscar fallos.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Para evaluar si otro dispositivo es apto para este firmware se necesita el informe técnico.",
+"Go to the technical report": "Ir al informe técnico",
+"Open live raw data": "Abrir datos en vivo",
 "Please wait…": "Espera…",
 "Download": "Descargar",
 "Preparing…": "Preparando…",
@@ -420,5 +422,5 @@
 "Close": "Cerrar",
 "Up to 24 hours are kept. A restart clears them.": "Se guardan hasta 24 horas. Un reinicio las borra.",
 "Parts with this mark appear only in the Advanced view.": "Las partes con esta marca solo aparecen en la vista avanzada.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un archivo de texto con la distribución de la memoria, el chip, el Venta Original Firmware y el estado del dispositivo. Ayuda a admitir más dispositivos. No contiene contraseñas, número de serie ni direcciones y no se envía a ningún sitio."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un archivo de texto con la distribución de la memoria, el chip, el Venta Original Firmware y el estado del dispositivo. Es necesario para evaluar si otro dispositivo es apto para este firmware. No contiene contraseñas, número de serie ni direcciones y no se envía a ningún sitio."
 }

@@ -20,7 +20,7 @@ Unplug the device immediately if it smells, smokes, makes unusual noises or the 
 - Unknown device or version: fan and display stay locked, nothing connected to the chip is touched.
 - The build stops if somebody adds an update function that would overwrite the Venta Original Firmware.
 
-The way back was confirmed on one AH510. On other devices the memory can be divided differently. The technical report shows it after the first start; continue only if it contains both lines:
+The way back was confirmed on one AH510. On other devices the memory can be divided differently, see [what can go wrong on another device](DEVICES.md#what-can-go-wrong-on-another-device). The technical report shows it after the first start; continue only if it contains both lines:
 
 ```
 Memory layout: same as AH510
@@ -35,4 +35,4 @@ If it says "not available", do not unplug and [ask for help](https://github.com/
 - The controls work in your home network without a login. Protected areas (Wi-Fi, backups, firmware, password) need the password. Change the default password `venta-esphome`.
 - The page uses HTTP without encryption, and the ESPHome page on port 8080 has no password. Use the device only in a network you trust and never make it reachable from the internet.
 - The connection to Home Assistant is encrypted. Each device has its own key.
-- A backup **with settings** contains your Wi-Fi password in readable form. Never upload a backup anywhere, not even without settings: it contains the Venta Original Firmware.
+- A backup **with settings** contains your Wi-Fi password in readable form. Never upload it anywhere, not even into a private repository. The file "program only" contains no settings, but the program belongs to Venta: never publish it. For an [analysis](ANALYSIS.md) it may only be used in a private repository.

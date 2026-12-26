@@ -91,9 +91,11 @@
 "Test version": "Тестова версія",
 "Original firmware returns in": "Заводська прошивка повернеться через",
 "Settings code": "Код налаштувань",
-"Diagnostics": "Діагностика",
-"Raw technical data for troubleshooting.": "Необроблені технічні дані для пошуку несправностей.",
-"Open diagnostics": "Відкрити діагностику",
+"Live raw data": "Поточні необроблені дані",
+"Only limited information about the current state of the device, for troubleshooting.": "Лише обмежені відомості про поточний стан пристрою, для пошуку несправностей.",
+"To evaluate whether another device is suitable for this firmware, the technical report is required.": "Щоб оцінити, чи підходить інший пристрій для цієї прошивки, потрібен технічний звіт.",
+"Go to the technical report": "До технічного звіту",
+"Open live raw data": "Відкрити дані",
 "Please wait…": "Зачекайте…",
 "Download": "Завантажити",
 "Preparing…": "Підготовка…",
@@ -420,5 +422,5 @@
 "Close": "Закрити",
 "Up to 24 hours are kept. A restart clears them.": "Зберігається до 24 годин. Перезапуск їх видаляє.",
 "Parts with this mark appear only in the Advanced view.": "Частини з цією позначкою видно лише в розширеному вигляді.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It helps to support more devices. It contains no passwords, serial number or addresses and is not sent anywhere.": "Текстовий файл із розміткою пам’яті, чипом, Venta Original Firmware і станом пристрою. Він допомагає підтримати інші пристрої. Він не містить паролів, серійного номера чи адрес і нікуди не надсилається."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Текстовий файл із розміткою пам’яті, чипом, Venta Original Firmware і станом пристрою. Він потрібен, щоб оцінити, чи підходить інший пристрій для цієї прошивки. Він не містить паролів, серійного номера чи адрес і нікуди не надсилається."
 }
