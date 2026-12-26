@@ -45,4 +45,19 @@ class Lasting {
   Stay wish_=Stay::Trial;Start begun_=Start::Guarded;Health health_;
   bool on_=false,fresh_=false,proven_=false;uint32_t crashes_=0,tried_=0;unsigned failed_=0;
 };
+// Way back by a button in Home Assistant, which asks no question itself: the first press only explains,
+// a second one within a minute goes. A double click counts once.
+class ReturnAsk {
+ public:
+  static constexpr uint32_t gap_ms=1500,open_ms=60000;
+  bool press(bool ready,uint32_t now){
+    if(!ready){open_=false;return false;}
+    if(!open(now)){open_=true;at_=now;return false;}
+    if(uint32_t(now-at_)<gap_ms)return false;
+    open_=false;return true;
+  }
+  bool open(uint32_t now){if(open_&&uint32_t(now-at_)>=open_ms)open_=false;return open_;}
+ private:
+  bool open_=false;uint32_t at_=0;
+};
 }

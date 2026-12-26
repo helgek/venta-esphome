@@ -83,6 +83,13 @@ with sync_playwright() as w:
   # way back out of permanent operation
   send('/setup/stay',value='1');ck('back to 24 hours',until(lambda:state()['stay_state']=='Day',10) and until(lambda:nxt()==ORIG,10) and state()['return_minutes']<=1440,(state()['stay_state'],nxt()))
   send('/setup/stay',value='2',accept='lasting');ck('on again',until(lambda:nxt()==OWN,15));time.sleep(2);ctl('key=23');t=until(restarted,25);ck('Power 10 s returns to the original',t and nxt()==ORIG,(t,ctl()))
+  end(p);p=start(POWER,build=11);until(lambda:state()['stay_state']=='On');ret=lambda:ctl().split(' return=')[1].split('\n')[0]
+  # the same from Home Assistant
+  until(lambda:ret().startswith('Possible'),30);ck('button: possible',nxt()==OWN and ret().startswith('Possible'),ret())
+  post('mode',2);time.sleep(3);ctl('hareturn');time.sleep(1);ctl('hareturn');time.sleep(3);ck('button: refused while running',ret().startswith('Not possible') and not restarted() and nxt()==OWN,ret())
+  post('mode',0);until(lambda:ret().startswith('Possible'),60);ctl('hareturn');time.sleep(1);w1=ret();time.sleep(5);ck('button: first press only tells',w1.startswith('Please confirm') and len(w1)<=255 and not restarted() and nxt()==OWN,w1)
+  until(lambda:ret().startswith('Possible'),70);ck('button: notice ends',ret().startswith('Possible') and not restarted(),ret())
+  ctl('hareturn');time.sleep(3);ctl('hareturn');t=until(restarted,25);ck('button: second press returns to the original',t and nxt()==ORIG,(t,ctl()))
   end(p);ck('no script errors',not er,er);b.close()
 e=open('sim.err').read();ck('no memory errors','ERROR' not in e and 'runtime error' not in e,e[:1500])
 print(f'{len(ok)}/{len(ok)+len(bad)}');sys.exit(bool(bad))

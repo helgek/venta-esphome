@@ -2,7 +2,7 @@
 
 As of 26 December 2026, development version B138. One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest completed run on the device: 30 minutes.** A run of 72 hours has been started. Permanent operation has not been tested on the device yet.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. The current build has been running on the device since 26 December 2026. A run of several days has not been completed yet.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -20,7 +20,9 @@ As of 26 December 2026, development version B138. One device: Venta AH510, hardw
 | Messages E1 (housing) and E2 (motor) | | ✓ |
 | Choice of the Wi-Fi at the first start | | ✓ |
 | Key exchange with Home Assistant, version without personal data | | ✓ |
-| Permanent operation, crash protection, restart | | ✓ |
+| Permanent operation switches itself on | ✓ | |
+| Crash protection, restart in permanent operation | | ✓ |
+| Button in Home Assistant for the return to the Venta Original Firmware | | ✓ |
 | Unknown device or version: locks and report | | ✓ |
 | Comparing an uploaded backup with the device | | ✓ |
 

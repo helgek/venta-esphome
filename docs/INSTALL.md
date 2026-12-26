@@ -51,6 +51,7 @@ Start with 30 minutes, then 24 hours. Choose Permanent only after both ran witho
 
 - Web interface: Settings > Return to the Venta Original Firmware
 - On the device: hold **Power for 10 seconds**. The display blinks from about 5 seconds on.
+- In Home Assistant: press the button **Return to Venta Original Firmware (press twice)** twice, see [Home Assistant](HOME_ASSISTANT.md#return-to-the-venta-original-firmware).
 
 Wi-Fi and settings of the Venta Original Firmware are still there afterwards.
 

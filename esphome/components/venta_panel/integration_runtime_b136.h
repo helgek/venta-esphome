@@ -364,6 +364,17 @@ inline void power_tick(){
   if(power_phase==P::Fire&&can_return()&&!exit_since){exit_since=t;resume_since.reset();bridge().off(t);}
   if(exit_since&&(!fan_moving()||uint32_t(t-*exit_since)>=8000)&&uint32_t(t-*exit_since)>=1500)shorten(venta_b125::now()+500);
 }
+// Button in Home Assistant: same checks as on the web page, confirmed by the second press.
+inline venta_b138::ReturnAsk return_ask;
+inline const char *word_return(){
+  if(leaving||return_pending.load())return "Restarting with the Venta Original Firmware";
+  if(return_ask.open(ms()))return "Please confirm: press again within 60 s. The device then restarts with the Venta Original Firmware. Web interface and entities of the Venta ESPHome Firmware go offline. The fan may start: device must be assembled and filled.";
+  return can_return()&&return_ready()?"Possible. The first press only shows a notice":"Not possible right now. Switch the device off first";
+}
+inline void return_button(){
+  if(return_ask.press(can_return()&&return_ready(),ms()))request_return("assembled-filled-stopped");
+  ESP_LOGW("venta","Return to Venta Original Firmware: %s",word_return());
+}
 // Interface of the manufacturer firmware for ha-venta: same guarded command path as the web page.
 inline venta_api_b138::State api_now(){
   using M=integrated_b107::Mode;const auto &c=bridge().state().view.settings;const bool on=c.mode!=M::Off;

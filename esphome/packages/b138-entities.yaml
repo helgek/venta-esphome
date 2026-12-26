@@ -233,6 +233,15 @@ button:
     on_press:
       - lambda: 'int none = 0; venta_b136::restart_request.compare_exchange_strong(none, 1);'
   - platform: template
+    name: "Return to Venta Original Firmware (press twice)"
+    icon: mdi:backup-restore
+    entity_category: config
+    # Home Assistant asks nothing before a press: the first one shows a notice in the sensor of the same name.
+    on_press:
+      - lambda: |-
+          venta_b136::return_button();
+          id(b138_return_notice).publish_state(venta_b136::word_return());
+  - platform: template
     name: "Switch off"
     on_press:
       - lambda: |-
@@ -328,6 +337,13 @@ binary_sensor:
     entity_category: diagnostic
     lambda: return venta_b136::fan_free();
 text_sensor:
+  - platform: template
+    name: "Return to Venta Original Firmware"
+    id: b138_return_notice
+    icon: mdi:backup-restore
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(venta_b136::word_return());
   - platform: template
     name: "Running time"
     entity_category: diagnostic

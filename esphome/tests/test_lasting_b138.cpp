@@ -22,5 +22,11 @@ int main(){
      k={};for(int i=0;i<9;++i){Lasting l;Port p;CHECK(l.begin({Stay::Lasting,Reset::Crash,true},k)==Start::Guarded);l.started(false,0);go(l,p,k,t,661000);CHECK(k.get()==0);}} // far apart
     {CrashCount k{};for(int i=0;i<5;++i){Lasting l;CHECK(l.begin({Stay::Trial,Reset::Crash,true},k)==Start::Guarded&&!l.given_up());}}
   }
+  { // button in Home Assistant
+    ReturnAsk a;uint32_t n=4294967000u; // also across the clock overflow
+    CHECK(!a.press(false,n)&&!a.open(n));CHECK(!a.press(true,n)&&a.open(n));CHECK(!a.press(true,n+300)&&a.open(n+300));
+    CHECK(a.press(true,n+5000)&&!a.open(n+5000));CHECK(!a.press(true,n+9000));CHECK(!a.open(n+9000+60000)&&!a.press(true,n+69001));
+    CHECK(!a.press(false,n+72000)&&!a.press(true,n+74000)&&a.press(true,n+76000));
+  }
   std::puts("lasting_b138 PASS");
 }

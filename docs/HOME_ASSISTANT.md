@@ -13,10 +13,14 @@ If the ESPHome Device Builder offers to adopt the device: do not install from th
 | Selection | Mode, Display in sleep mode, Log level |
 | Number | Target humidity, Fan speed, Highest fan speed in Automatic, Display brightness when dimmed, Refill check interval, Switch-off timer, Humidity correction, Temperature correction |
 | Switch | Display black while running, Display black when switched off, Continue after refilling, Continue after power failure, Lock keys on the device |
-| Button | Switch off, Restart cleaning reminder, Restart (permanent operation only) |
+| Button | Switch off, Restart cleaning reminder, Restart (permanent operation only), Return to Venta Original Firmware (press twice) |
 | Sensor | Humidity, Temperature, Actual fan speed, Calculated fan speed, Operating time, Time until cleaning, Time until switch-off, Wi-Fi signal, Uptime |
 | Binary sensor | Refill water, Cleaning due, Display on, Sensor data available, Fan ready |
-| Text | Error, Water status, Fan status, Model, Running time, IP address, Reason of the last restart, Network status and others for diagnosis |
+| Text | Error, Water status, Fan status, Model, Running time, IP address, Reason of the last restart, Return to Venta Original Firmware (notice for the button), Network status and others for diagnosis |
+
+## Return to the Venta Original Firmware
+
+Home Assistant asks nothing before a button press. So the first press of **Return to Venta Original Firmware (press twice)** only shows a notice in the text entity of the same name. A second press within 60 seconds restarts the device with the Venta Original Firmware; a quick double click counts as one press. The device has to be switched off, assembled and filled. The entities then go offline until you install the Venta ESPHome Firmware again. Do not use this button in automations.
 
 ## Example: display black when the bedroom light goes out
 
