@@ -454,6 +454,20 @@
 "Contents": "İçindekiler",
 "The project": "Proje",
 "Features": "İşlevler",
-"Technology and setup": "Teknik ve kurulum",
-"Back to the project page": "Proje sayfasına dön"
+"Back to the project page": "Proje sayfasına dön",
+"Technical background": "Teknik arka plan",
+"In five steps in the browser": "Tarayıcıda beş adımda",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "Kurulum tarayıcıda Wi-Fi üzerinden yapılır, cihazı açmanız gerekmez. Kurulum sayfası her adımda sizi yönlendirir ve herhangi bir şey aktarılmadan önce riskleri belirtir.",
+"What you need": "Gerekenler",
+"the MAC address and the IP address of the device from the device list of your router": "yönlendiricinizin cihaz listesinden cihazın MAC adresi ve IP adresi",
+"a browser in the same home network": "aynı ev ağında bir tarayıcı",
+"a device that is switched off and shows no warning": "kapalı ve uyarı göstermeyen bir cihaz",
+"What happens": "Nasıl ilerler",
+"The MAC address and the installed version give clues, but no certainty.": "MAC adresi ve kurulu sürüm ipucu verir, ama kesinlik sağlamaz.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "1.0.0.6 sürümlü bir AH510 için muhtemelen {E}, diğer cihazlar için önce Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Yalnızca henüz desteklenmeyen cihazlar için: yedeği GitHub’da özel bir depoya koyarsınız.",
+"It starts there by itself and shows how your device is built.": "Orada kendiliğinden başlar ve cihazınızın nasıl yapıldığını gösterir.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Ardından {E} yazılımının genişletilip genişletilemeyeceği veya modelinizin kendi yazılımına ihtiyacı olup olmadığı belli olur.",
+"Open the installation page": "Kurulum sayfasını aç",
+"Setup": "Setup"
 }

@@ -454,6 +454,20 @@
 "Contents": "Cuprins",
 "The project": "Proiectul",
 "Features": "Funcții",
-"Technology and setup": "Tehnică și instalare",
-"Back to the project page": "Înapoi la pagina proiectului"
+"Back to the project page": "Înapoi la pagina proiectului",
+"Technical background": "Detalii tehnice",
+"In five steps in the browser": "În cinci pași în browser",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "Instalarea se face prin Wi-Fi în browser, fără a deschide aparatul. Pagina de instalare te ghidează la fiecare pas și prezintă riscurile înainte de orice transfer.",
+"What you need": "De ce ai nevoie",
+"the MAC address and the IP address of the device from the device list of your router": "adresa MAC și adresa IP ale aparatului, din lista de dispozitive a routerului",
+"a browser in the same home network": "un browser în aceeași rețea de acasă",
+"a device that is switched off and shows no warning": "un aparat oprit care nu afișează niciun avertisment",
+"What happens": "Cum decurge",
+"The MAC address and the installed version give clues, but no certainty.": "Adresa MAC și versiunea instalată oferă indicii, dar nu certitudine.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Pentru un AH510 cu versiunea 1.0.0.6, probabil {E}; pentru alte aparate, mai întâi Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Doar pentru aparate care nu sunt încă acceptate: o pui într-un repository privat pe GitHub.",
+"It starts there by itself and shows how your device is built.": "Pornește acolo singură și arată cum este construit aparatul tău.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Apoi este clar dacă {E} poate fi extins sau dacă modelul tău are nevoie de un firmware propriu.",
+"Open the installation page": "Deschide pagina de instalare",
+"Setup": "Setup"
 }

@@ -454,6 +454,20 @@
 "Contents": "Spis treści",
 "The project": "Projekt",
 "Features": "Funkcje",
-"Technology and setup": "Technika i instalacja",
-"Back to the project page": "Powrót do strony projektu"
+"Back to the project page": "Powrót do strony projektu",
+"Technical background": "Zaplecze techniczne",
+"In five steps in the browser": "W pięciu krokach w przeglądarce",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "Instalacja odbywa się przez Wi-Fi w przeglądarce, bez otwierania urządzenia. Strona instalacji prowadzi przez każdy krok i opisuje zagrożenia, zanim cokolwiek zostanie przesłane.",
+"What you need": "Czego potrzebujesz",
+"the MAC address and the IP address of the device from the device list of your router": "adres MAC i adres IP urządzenia z listy urządzeń w routerze",
+"a browser in the same home network": "przeglądarka w tej samej sieci domowej",
+"a device that is switched off and shows no warning": "wyłączone urządzenie, które nie pokazuje ostrzeżenia",
+"What happens": "Przebieg",
+"The MAC address and the installed version give clues, but no certainty.": "Adres MAC i zainstalowana wersja dają wskazówki, ale nie pewność.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Dla AH510 z wersją 1.0.0.6 prawdopodobnie {E}, dla innych urządzeń najpierw Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Tylko dla urządzeń jeszcze nieobsługiwanych: umieszczasz ją w prywatnym repozytorium na GitHub.",
+"It starts there by itself and shows how your device is built.": "Rusza tam samoczynnie i pokazuje, jak zbudowane jest twoje urządzenie.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Potem wiadomo, czy {E} można rozszerzyć, czy twój model potrzebuje własnego oprogramowania.",
+"Open the installation page": "Otwórz stronę instalacji",
+"Setup": "Setup"
 }

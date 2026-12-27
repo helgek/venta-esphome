@@ -454,6 +454,20 @@
 "Contents": "Зміст",
 "The project": "Проєкт",
 "Features": "Функції",
-"Technology and setup": "Техніка та встановлення",
-"Back to the project page": "Назад на сторінку проєкту"
+"Back to the project page": "Назад на сторінку проєкту",
+"Technical background": "Технічне підґрунтя",
+"In five steps in the browser": "П’ять кроків у браузері",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "Встановлення відбувається через Wi-Fi у браузері, відкривати прилад не потрібно. Сторінка встановлення проводить вас через кожен крок і називає ризики до передавання будь-чого.",
+"What you need": "Що потрібно",
+"the MAC address and the IP address of the device from the device list of your router": "MAC-адреса та IP-адреса приладу зі списку пристроїв вашого роутера",
+"a browser in the same home network": "браузер у тій самій домашній мережі",
+"a device that is switched off and shows no warning": "вимкнений прилад, який не показує попереджень",
+"What happens": "Як це відбувається",
+"The MAC address and the installed version give clues, but no certainty.": "MAC-адреса та встановлена версія дають підказки, але не певність.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Для AH510 з версією 1.0.0.6, імовірно, {E}, для інших приладів спершу Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Лише для ще не підтримуваних приладів: ви кладете її в приватний репозиторій на GitHub.",
+"It starts there by itself and shows how your device is built.": "Він запускається там сам і показує, як побудований ваш прилад.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Після цього зрозуміло, чи можна розширити {E}, чи ваша модель потребує власної прошивки.",
+"Open the installation page": "Відкрити сторінку встановлення",
+"Setup": "Setup"
 }

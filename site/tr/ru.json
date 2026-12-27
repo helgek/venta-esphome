@@ -454,6 +454,20 @@
 "Contents": "Содержание",
 "The project": "Проект",
 "Features": "Функции",
-"Technology and setup": "Техника и установка",
-"Back to the project page": "Назад на страницу проекта"
+"Back to the project page": "Назад на страницу проекта",
+"Technical background": "Техническая основа",
+"In five steps in the browser": "Пять шагов в браузере",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "Установка проходит по Wi-Fi в браузере, вскрывать прибор не нужно. Страница установки проводит вас через каждый шаг и называет риски до передачи чего-либо.",
+"What you need": "Что понадобится",
+"the MAC address and the IP address of the device from the device list of your router": "MAC-адрес и IP-адрес прибора из списка устройств вашего роутера",
+"a browser in the same home network": "браузер в той же домашней сети",
+"a device that is switched off and shows no warning": "выключенный прибор, который не показывает предупреждений",
+"What happens": "Как это проходит",
+"The MAC address and the installed version give clues, but no certainty.": "MAC-адрес и установленная версия дают подсказки, но не уверенность.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Для AH510 с версией 1.0.0.6, вероятно, {E}, для других приборов сначала Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Только для ещё не поддерживаемых приборов: вы кладёте её в приватный репозиторий на GitHub.",
+"It starts there by itself and shows how your device is built.": "Он запускается там сам и показывает, как устроен ваш прибор.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "После этого ясно, можно ли расширить {E} или вашей модели нужна собственная прошивка.",
+"Open the installation page": "Открыть страницу установки",
+"Setup": "Setup"
 }

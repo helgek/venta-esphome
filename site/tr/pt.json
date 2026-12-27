@@ -454,6 +454,20 @@
 "Contents": "Conteúdo",
 "The project": "O projeto",
 "Features": "Funções",
-"Technology and setup": "Técnica e instalação",
-"Back to the project page": "Voltar à página do projeto"
+"Back to the project page": "Voltar à página do projeto",
+"Technical background": "Contexto técnico",
+"In five steps in the browser": "Em cinco passos no navegador",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "A instalação faz-se por Wi-Fi no navegador, sem abrir o aparelho. A página de instalação guia-o em cada passo e indica os riscos antes de transferir algo.",
+"What you need": "O que é preciso",
+"the MAC address and the IP address of the device from the device list of your router": "o endereço MAC e o endereço IP do aparelho, na lista de dispositivos do seu router",
+"a browser in the same home network": "um navegador na mesma rede doméstica",
+"a device that is switched off and shows no warning": "um aparelho desligado que não mostre nenhum aviso",
+"What happens": "Como decorre",
+"The MAC address and the installed version give clues, but no certainty.": "O endereço MAC e a versão instalada dão pistas, mas não certezas.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Para um AH510 com a versão 1.0.0.6, provavelmente o {E}; para outros aparelhos, primeiro o Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Só para aparelhos ainda não suportados: coloca-a num repositório privado no GitHub.",
+"It starts there by itself and shows how your device is built.": "Começa aí sozinha e mostra como o seu aparelho é construído.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Depois fica claro se o {E} pode ser alargado ou se o seu modelo precisa de um firmware próprio.",
+"Open the installation page": "Abrir a página de instalação",
+"Setup": "Setup"
 }

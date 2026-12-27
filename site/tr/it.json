@@ -454,6 +454,20 @@
 "Contents": "Contenuto",
 "The project": "Il progetto",
 "Features": "Funzioni",
-"Technology and setup": "Tecnica e installazione",
-"Back to the project page": "Torna alla pagina del progetto"
+"Back to the project page": "Torna alla pagina del progetto",
+"Technical background": "Approfondimento tecnico",
+"In five steps in the browser": "In cinque passaggi nel browser",
+"You install over Wi-Fi in the browser and do not have to open the device. The installation page guides you through each step and names the risks before anything is transferred.": "L'installazione avviene via Wi-Fi nel browser, senza aprire l'apparecchio. La pagina di installazione ti guida in ogni passaggio e indica i rischi prima di trasferire qualcosa.",
+"What you need": "Cosa ti serve",
+"the MAC address and the IP address of the device from the device list of your router": "l'indirizzo MAC e l'indirizzo IP dell'apparecchio, dall'elenco dei dispositivi del tuo router",
+"a browser in the same home network": "un browser nella stessa rete domestica",
+"a device that is switched off and shows no warning": "un apparecchio spento che non mostra avvisi",
+"What happens": "Come si svolge",
+"The MAC address and the installed version give clues, but no certainty.": "L'indirizzo MAC e la versione installata danno indizi, ma nessuna certezza.",
+"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Per un AH510 con versione 1.0.0.6 probabilmente il {E}, per altri apparecchi prima il Venta Diagnostic Firmware.",
+"Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Solo per apparecchi non ancora supportati: lo metti in un repository privato su GitHub.",
+"It starts there by itself and shows how your device is built.": "Parte lì da sola e mostra come è costruito il tuo apparecchio.",
+"After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Poi è chiaro se il {E} può essere esteso o se il tuo modello ha bisogno di un firmware proprio.",
+"Open the installation page": "Apri la pagina di installazione",
+"Setup": "Setup"
 }
