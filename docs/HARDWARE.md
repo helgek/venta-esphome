@@ -1,6 +1,6 @@
 # Hardware of the AH510
 
-Results for one Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6. Found by analysing the behaviour of the device and confirmed in supervised runs, unless marked otherwise. Other models can differ.
+Results for one Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6. Found by analysing the behaviour of the device and confirmed in supervised runs, unless marked otherwise. Other models, and other units of the AH510, can differ.
 
 **Never measure on the open device while it is plugged in.** Parts inside carry mains voltage.
 

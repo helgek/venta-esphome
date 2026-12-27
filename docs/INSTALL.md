@@ -2,15 +2,15 @@
 
 The easiest way is the [installation page](https://helgek.github.io/venta-esphome/setup.html). It checks the requirements, shows the two values to copy and links to your device. This page explains what happens and how to do it without the installation page.
 
-Which firmware fits is decided by the chip and the installed version:
+Which firmware probably fits depends on the model and the installed version:
 
 | Device | Firmware |
 |---|---|
-| AH510 with version 1.0.0.6 | **Venta ESPHome Firmware**, described here |
-| other Venta device with an ESP32 | **[Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md)**: only creates the technical report and backups, then returns. How it goes on: [Your model is not supported yet?](ANALYSIS.md) |
+| AH510 with version 1.0.0.6 | probably the **Venta ESPHome Firmware**, described here |
+| other model or version, probably with an ESP32 | **[Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md)**: only creates the technical report and backups, then returns. How it goes on: [Your model is not supported yet?](ANALYSIS.md) |
 | other chip, or no update page | none |
 
-The MAC address shows only the manufacturer of the chip (Espressif), not the exact type.
+**Nothing here proves which chip is inside.** The MAC address shows only its manufacturer (Espressif), and only one AH510 has been examined. Another device, even with the same model name and version, may contain a different chip. Read [what can go wrong](DEVICES.md#what-can-go-wrong-on-another-device) first.
 
 ## Before you start
 

@@ -2,9 +2,9 @@
 
 | Device | Status |
 |---|---|
-| **Venta AH510**, Original Connect | supported; [tested](TEST_STATUS.md) with the Venta Original Firmware 1.0.0.6 |
+| **Venta AH510**, Original Connect | supported; [tested](TEST_STATUS.md) on a single device with the Venta Original Firmware 1.0.0.6. Other units of the same model may be built differently |
 
-## Any other Venta device with an ESP32
+## Any other Venta device, probably with an ESP32
 
 Begin with the [Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md). It touches no pins, creates the technical report and the backups, and then returns to the Venta Original Firmware. It also works with additional functions such as an air purifier, and is the basis for the [analysis](ANALYSIS.md). So far it has only been simulated, not started on any device.
 
@@ -20,14 +20,14 @@ Devices with additional functions, such as an air purifier, cannot be operated: 
 
 ## What can go wrong on another device
 
-Derived from the source and from the Venta Original Firmware 1.0.0.6. **Not tested on any device other than the AH510.** The update function of other models can behave differently.
+Derived from the source and from the Venta Original Firmware 1.0.0.6. **Not tried on any device.** Other units of the AH510 can be affected too. The update function of other models can behave differently.
 
 | Case | Expected result |
 |---|---|
-| Other ESP32 variant (S3, C3) | The file is rejected, nothing changes |
+| Other ESP32 variant (S3, C3) | The examined version 1.0.0.6 should reject the file, then nothing changes. Unknown for other versions |
 | ESP8266 | Theoretical worst case: the file is accepted and overwrites the Venta Original Firmware at the restart. Unknown whether any Venta device uses this chip |
 | Chip of another maker | The update page with the two fields is probably missing: stop there |
-| No second firmware partition, or smaller than about 1.3 MB | The file is rejected, nothing changes |
+| No second firmware partition, or smaller than about 1.3 MB | The file is normally rejected, nothing changes |
 | Other addresses, enough space | The firmware starts, the way back is normally available, the controls stay locked |
 | Memory larger than 4 MB with the Venta Original Firmware beyond 4 MB | The firmware starts, but there is no way back and no complete backup |
 | Crash before the way back is secured | The device restarts again and again; only opening it and a cable help |
