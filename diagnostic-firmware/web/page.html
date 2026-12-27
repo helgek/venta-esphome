@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta Diagnostic Firmware</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f6;--card:#fff;--text:#15202b;--dim:#5a6873;--line:#d8dee3;--main:#0b6e8f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1418;--card:#182127;--text:#e8eef2;--dim:#9fb0bb;--line:#2c3942;--main:#5cc3e3;--on:#06222c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:1.45rem;margin:.3em 0}h2{font-size:1.1rem;margin:0 0 .3em}p{margin:.3em 0 .8em}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.dim{color:var(--dim);font-size:.93rem}button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+input{width:100%}label{display:block;font-weight:600;margin-bottom:6px}button{width:100%;font-weight:600;cursor:pointer}button.main{background:var(--main);color:var(--on);border-color:var(--main)}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}form+form{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}[hidden]{display:none!important}
+</style></head><body><main id="app"></main><script>
+'use strict';
+const W=/*WORDS*/;
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),app=document.getElementById('app');
+let L=(navigator.languages||['en']).map(x=>x.slice(0,2)).find(x=>W[x])||'en',S=null,gone=false,model='';
+const names={en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',pl:'Polski',pt:'Português',ro:'Română',ru:'Русский',tr:'Türkçe',uk:'Українська'};
+function draw(){
+  const w=W[L];document.documentElement.lang=L;
+  const head=`<header><h1>Venta Diagnostic Firmware</h1><select id="lang" aria-label="Language">${Object.keys(W).map(k=>`<option value="${k}"${k===L?' selected':''}>${names[k]}</option>`).join('')}</select></header>`;
+  if(location.pathname==='/open'){
+    const o=w.open;app.innerHTML=head+`<section><h2>${o[0]}</h2><ol><li>${o[1]}</li><li>${o[2]}</li><li>${o[3]}</li></ol><p><input id="address" readonly value="http://4.3.2.1" aria-label="http://4.3.2.1"></p><button class="main" id="copy">${o[4]}</button><p class="dim">${o[5]}</p></section>`;
+    document.getElementById('copy').onclick=e=>{const a=document.getElementById('address');a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}e.target.textContent=ok?o[6]:o[7]};
+  }else if(gone)app.innerHTML=head+`<section role="status"><h2>${w.gone}</h2><p>${w.gone2}</p></section>`;
+  else{
+    const f=(to,name,text,label,main)=>`<form method="post" action="${to}"><h2>${name}</h2><p class="dim">${text}</p><input type="hidden" name="model"><button${main?' class="main"':''}>${label}</button></form>`;
+    app.innerHTML=head+`<p>${w.intro}</p><section><label for="model">1. ${w.model}</label><input id="model" maxlength="31" autocomplete="off" placeholder="AH550" value="${E(model)}"></section>
+<section><h2>2. ${w.load}</h2><p>${w.wait}</p>${f('/backup/without-wifi',w.without,w.without2,w.get,1)}${f('/backup/with-wifi',w.with,w.with2,w.get)}${f('/report',w.report,w.report2,w.get)}</section>
+<section><h2>3. ${w.back}</h2><p id="left"></p><button id="return">${w.start}</button></section><p class="dim" id="info"></p>`;
+    document.getElementById('model').oninput=e=>{model=e.target.value};
+    for(const x of document.forms)x.onsubmit=()=>{x.elements.model.value=model};
+    document.getElementById('return').onclick=async()=>{try{const r=await fetch('/return',{method:'POST'});if(r.ok){gone=true;draw()}}catch(x){}};
+    state();
+  }
+  document.getElementById('lang').onchange=e=>{L=e.target.value;draw()};
+}
+function state(){
+  const w=W[L],l=document.getElementById('left');if(!S||!l)return;
+  l.textContent=S.way_back?w.left.replace('{n}',S.minutes):w.noway;document.getElementById('return').hidden=!S.way_back;
+  document.getElementById('info').textContent=`${S.chip} · ${S.flash_mb} MB · Venta Diagnostic Firmware ${S.version}`;
+}
+async function poll(){try{S=await(await fetch('/state')).json();state()}catch(x){}}
+draw();if(location.pathname!=='/open'){poll();setInterval(()=>{if(!gone)poll()},20000)}
+</script></body></html>

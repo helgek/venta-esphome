@@ -26,6 +26,8 @@ As of 26 December 2026, development version B138. One device: Venta AH510, hardw
 | Key lock with two variants, check of a fixed address without a false alarm | | ✓ |
 | Unknown device or version: locks and report | | ✓ |
 | Comparing an uploaded backup with the device | | ✓ |
+| Venta Diagnostic Firmware: technical report, backups, return | | ✓ |
+| Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
 Reported by the owner as working, without a separate record for each function: switch-off timer, key lock (earlier form), quiet Automatic, correction of the readings.
 

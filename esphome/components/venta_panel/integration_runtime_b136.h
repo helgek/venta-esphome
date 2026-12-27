@@ -156,19 +156,24 @@ inline std::vector<client_b136::Client> client_snapshot(){std::lock_guard<std::m
 // 0 nothing, 1 unlock at own risk, 2 lock again. Set by the password-protected page only.
 inline std::atomic<uint8_t> risk_request{0};
 inline bool request_risk(bool accept){
-  if(!is_unknown()||return_pending.load())return false;
+  // A device already confirmed as AH510 has nothing to unlock.
+  if(return_pending.load()||(!is_unknown()&&!risk.load()&&model_b111::gate().state()!=model_b111::State::AwaitingLabel))return false;
   risk_request.store(accept?1:2);return true;
 }
 inline void own_risk_tick(){
   const auto want=risk_request.exchange(0);
-  if(!want||!is_unknown())return;
+  if(!want||(!is_unknown()&&chosen.model_confirmed))return;
   venta_backup::MutationGate::Lease locked(lease_gate());
   if(!locked()){risk_request.store(want);return;}
   // Pause the sensor only between two measurements, so it can continue after a later unlock.
-  if(want==2){if(fan_moving()){bridge().off(ms());risk_request.store(want);return;}using P=venta_b128::Step;if(climate.step!=P::Idle&&climate.step!=P::NotStarted&&climate.step!=P::Stopped){risk_request.store(want);return;}
+  if(want==2){if(fan_moving()){bridge().off(ms());risk_request.store(want);return;}
+    // The reviewed device keeps measuring while it waits for the label; only an unknown one stops.
+    if(!is_unknown()){bridge().off(ms());if(model_b111::gate().own_risk(bridge(),false,ms()))risk.store(false);return;}
+    using P=venta_b128::Step;if(climate.step!=P::Idle&&climate.step!=P::NotStarted&&climate.step!=P::Stopped){risk_request.store(want);return;}
     bridge().off(ms());model_b111::gate().own_risk(bridge(),false,ms());risk.store(false);return;}
   if(!model_b111::gate().own_risk(bridge(),true,ms()))return;
   risk.store(true);
+  if(!is_unknown())return; // inputs and sensor are already being read
   // Fresh observation; commands stay refused until the inputs look like a stopped device.
   venta_b127::capture=venta_b127::Capture{};panel_session=venta_b138_panel::PanelSession{};
   venta_b127::init();watch_fan();
@@ -219,7 +224,7 @@ inline const char *word_error(const integrated_b107::View &v){
 }
 inline const char *word_model(model_b111::State m){
   using S=model_b111::State;
-  switch(m){case S::Confirmed:return "AH510 confirmed";case S::OwnRisk:return "Unknown model, own risk";case S::AwaitingLabel:case S::Pending:return "Not confirmed";case S::NotChecked:return "Not checked yet";default:return "Unknown model";}
+  switch(m){case S::Confirmed:return "AH510 confirmed";case S::OwnRisk:return is_unknown()?"Unknown model, own risk":"Other model, own risk";case S::AwaitingLabel:case S::Pending:return "Not confirmed";case S::NotChecked:return "Not checked yet";default:return "Unknown model";}
 }
 inline const char *word_result(entity_b108::Result r){
   using R=entity_b108::Result;return r==R::Accepted?"Accepted":r==R::None?"None":"Not accepted";
@@ -596,7 +601,7 @@ inline void tick(esphome::wifi::WiFiComponent* wifi){
   // Setup is radio-only; retain physical standby, reference, storage and return guards.
   // Unknown models: radio and read-only copies only, no hardware evidence available.
   const bool can_setup=unk?!return_pending.load()&&!wifi_setup_b115::setup().busy()&&(wifi->is_connected()||wifi->is_ap_active()):usable&&no_fault&&!return_pending.load()&&
-    !wifi_setup_b115::setup().busy()&&model_b111::reference_verified(model)&&
+    !wifi_setup_b115::setup().busy()&&(model_b111::reference_verified(model)||risk.load())&&
     model!=model_b111::State::Pending&&backup_gate.ready(ms(),true,uint32_t(rem),wifi->is_connected()||wifi->is_ap_active());
   setup_fresh.publish(can_setup,ms());
   backup_fresh.publish(wifi_b135::backup_permitted(can_setup,operating_off()),ms());
@@ -631,7 +636,7 @@ inline void tick(esphome::wifi::WiFiComponent* wifi){
   if(!wifi_setup_b115::setup().busy())
     {comfort_b138::Keys keys(bridge(),comfort_b138::Lock(key_lock),uint8_t(0x17));
     panel_session.tick(keys,bus,panel_allowed,irq_b110::capture().snapshot(),ms());}
-  const bool setup_allowed=unk||wifi_b135::setup_permitted(running,true,model_b111::reference_verified(model)); // radio only
+  const bool setup_allowed=unk||wifi_b135::setup_permitted(running,true,model_b111::reference_verified(model)||risk.load()); // radio only
   wifi_setup_b115::setup().tick(radio,setup_allowed,ms());
   // These states last for one pass only.
   {const auto s=wifi_setup_b115::setup().state();using S=wifi_setup_b115::State;

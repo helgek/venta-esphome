@@ -8,11 +8,14 @@ import hashlib,json,sys
 from pathlib import Path
 r=json.loads(Path('release.json').read_text())
 if r is None:print('No release yet: the pages say that there is no file to install');sys.exit()
-f=Path('firmware')/r['url'].rsplit('/',1)[1];b=f.read_bytes() # the offered file has to exist and to match
-assert r['url']==f'https://helgek.github.io/venta-esphome/firmware/{f.name}' and r['version'] in f.name
-assert hashlib.md5(b).hexdigest()==r['md5'] and len(b)==r['bytes']
-assert b[16:32]==hashlib.md5(b[32:]).digest() and b[32]==0xe9
-print('Release',r['version'],'verified')
+assert r and set(r)<={'firmware','diagnostic'}
+for kind,x in r.items(): # the offered files have to exist and to match
+    f=Path('firmware')/x['url'].rsplit('/',1)[1];b=f.read_bytes()
+    assert x['url']==f'https://helgek.github.io/venta-esphome/firmware/{f.name}' and x['version'] in f.name
+    assert f.name.startswith({'firmware':'venta-ah510-','diagnostic':'venta-diagnostic-'}[kind])
+    assert hashlib.md5(b).hexdigest()==x['md5'] and len(b)==x['bytes']
+    assert b[16:32]==hashlib.md5(b[32:]).digest() and b[32]==0xe9
+    print('Release',kind,x['version'],'verified')
 PY
 out=../build/site;rm -rf "$out";mkdir -p "$out/firmware"
 cp index.html setup.html release.json "$out/";cp -r img "$out/"

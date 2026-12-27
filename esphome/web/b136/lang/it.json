@@ -422,5 +422,9 @@
 "Close": "Chiudi",
 "Up to 24 hours are kept. A restart clears them.": "Vengono conservate fino a 24 ore. Un riavvio le cancella.",
 "Parts with this mark appear only in the Advanced view.": "Le parti con questo segno compaiono solo nella vista avanzata.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un file di testo con la suddivisione della memoria, il chip, il Venta Original Firmware e lo stato del dispositivo. È necessario per valutare se un altro dispositivo è adatto a questo firmware. Non contiene password, numero di serie o indirizzi e non viene inviato da nessuna parte."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un file di testo con la suddivisione della memoria, il chip, il Venta Original Firmware e lo stato del dispositivo. È necessario per valutare se un altro dispositivo è adatto a questo firmware. Non contiene password, numero di serie o indirizzi e non viene inviato da nessuna parte.",
+"Other model, own risk": "Altro modello, a tuo rischio",
+"The label shows another model": "Sull'etichetta c'è un altro modello",
+"You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Puoi provare i comandi per 30 minuti al massimo. Le impostazioni non vengono salvate e l'uso permanente non è possibile.",
+"Analysis guide": "Guida all'analisi"
 }

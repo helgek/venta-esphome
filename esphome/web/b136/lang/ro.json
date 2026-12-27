@@ -422,5 +422,9 @@
 "Close": "Închide",
 "Up to 24 hours are kept. A restart clears them.": "Se păstrează până la 24 de ore. O repornire le șterge.",
 "Parts with this mark appear only in the Advanced view.": "Părțile cu acest semn apar doar în vizualizarea avansată.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Este necesar pentru a evalua dacă un alt aparat este potrivit pentru acest firmware. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Este necesar pentru a evalua dacă un alt aparat este potrivit pentru acest firmware. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri.",
+"Other model, own risk": "Alt model, pe propriul risc",
+"The label shows another model": "Pe etichetă scrie alt model",
+"You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Poți încerca comenzile cel mult 30 de minute. Setările nu se salvează, iar folosirea permanentă nu este posibilă.",
+"Analysis guide": "Ghid de analiză"
 }

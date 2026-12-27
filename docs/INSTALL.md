@@ -2,16 +2,20 @@
 
 The easiest way is the [installation page](https://helgek.github.io/venta-esphome/setup.html). It checks the requirements, shows the two values to copy and links to your device. This page explains what happens and how to do it without the installation page.
 
-The installation has three phases. After each one you decide whether to continue or to go back:
+Which firmware fits is decided by the chip and the installed version:
 
-1. **Check:** device, installed version and risk. Nothing changes on the device.
-2. **Try:** transfer the firmware, download the technical report and the backup, then test the controls. At most 30 minutes, 24 hours if you choose so.
-3. **Use permanently:** only after 24 hours without faults.
+| Device | Firmware |
+|---|---|
+| AH510 with version 1.0.0.6 | **Venta ESPHome Firmware**, described here |
+| other Venta device with an ESP32 | **[Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md)**: only creates the technical report and backups, then returns. How it goes on: [Your model is not supported yet?](ANALYSIS.md) |
+| other chip, or no update page | none |
+
+The MAC address shows only the manufacturer of the chip (Espressif), not the exact type.
 
 ## Before you start
 
 - Read [Risks and way back](SAFETY.md).
-- Your device is a Venta AH510, or you accept the additional risk of an [untested device](DEVICES.md#what-can-go-wrong-on-another-device). With additional functions, for example an air purifier, create only the technical report and the backup, keep the controls locked and go back.
+- Your device is a Venta AH510. For another device first read [what can go wrong](DEVICES.md#what-can-go-wrong-on-another-device).
 - The device is connected to your Wi-Fi, assembled, filled with water, **switched off** and shows no warning.
 - The device can reach the internet. It loads the file itself.
 
@@ -19,7 +23,7 @@ The installation has three phases. After each one you decide whether to continue
 
 1. Look up the IP address of the device in your router ("Venta" or "LWx5-device") and open `http://<address>/main.html`.
 2. Choose **Update** in the menu. "Current Firmware" shows the installed version. The installation was tested with 1.0.0.6.
-3. Enter the internet address and the md5 value from [`release.json`](https://helgek.github.io/venta-esphome/release.json).
+3. Enter the internet address and the md5 value from [`release.json`](https://helgek.github.io/venta-esphome/release.json), section `firmware`, or `diagnostic` for the diagnostic firmware.
 4. Press **Download & Install** exactly once and wait about one minute. Do not unplug the device.
 
 The Venta Original Firmware loads the file, verifies the checksum and writes it to the second firmware partition. It does not replace itself.

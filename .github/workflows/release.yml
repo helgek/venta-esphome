@@ -35,33 +35,36 @@ jobs:
       - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0
       - run: tools/test.sh
       - run: tools/build.sh --check
+      - run: sudo diagnostic-firmware/tests/run.sh
+      - run: tools/build_diagnostic.sh
       - name: Make the installation file
         id: pack
         run: |
           if [ -z "$VENTA_CHECK_DATA" ]; then
             echo "::warning::The secret VENTA_CHECK_DATA is missing, see docs/RELEASING.md. No installation file."; exit 0
           fi
-          f="venta-ah510-$VERSION.update"
-          python3 tools/package.py build/venta-ah510.bin "site/firmware/$f"
-          F="$f" python3 - <<'PY'
+          for n in venta-ah510 venta-diagnostic; do python3 tools/package.py "build/$n.bin" "site/firmware/$n-$VERSION.update"; done
+          python3 - <<'PY'
           import hashlib,json,os
-          b=open('site/firmware/'+os.environ['F'],'rb').read()
-          r={'version':os.environ['VERSION'],'url':'https://helgek.github.io/venta-esphome/firmware/'+os.environ['F'],'md5':hashlib.md5(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}
+          r={};v=os.environ['VERSION']
+          for kind,name in(('firmware','venta-ah510'),('diagnostic','venta-diagnostic')):
+              f=f'{name}-{v}.update';b=open('site/firmware/'+f,'rb').read()
+              r[kind]={'version':v,'url':'https://helgek.github.io/venta-esphome/firmware/'+f,'md5':hashlib.md5(b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}
           open('site/release.json','w').write(json.dumps(r,indent=1)+'\n')
           PY
           tools/site.sh
-          (cd site/firmware && sha256sum "$f" > ../../build/SHA256SUMS)
-          echo "file=site/firmware/$f" >> "$GITHUB_OUTPUT"
+          (cd site/firmware && sha256sum "venta-ah510-$VERSION.update" "venta-diagnostic-$VERSION.update" > ../../build/SHA256SUMS)
+          echo "files=site/firmware/venta-ah510-$VERSION.update site/firmware/venta-diagnostic-$VERSION.update" >> "$GITHUB_OUTPUT"
       - name: Publish
         id: publish
         if: ${{ !github.event.repository.private }}
         run: |
-          [ -n "${{ steps.pack.outputs.file }}" ] || { echo "::error::Nothing to publish"; exit 1; }
+          [ -n "${{ steps.pack.outputs.files }}" ] || { echo "::error::Nothing to publish"; exit 1; }
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${{ steps.pack.outputs.file }}" site/release.json
+          git add ${{ steps.pack.outputs.files }} site/release.json
           git commit -m "Release $VERSION"; git push origin HEAD:main
           gh release create "v$VERSION" --target "$(git rev-parse HEAD)" --title "Venta ESPHome Firmware $VERSION" --notes-file notes.md \
-            "${{ steps.pack.outputs.file }}" build/SHA256SUMS
+            ${{ steps.pack.outputs.files }} build/SHA256SUMS
           echo "published=true" >> "$GITHUB_OUTPUT"
       - if: ${{ github.event.repository.private }}
         run: echo "::notice::Rehearsal passed. Nothing was published, because this repository is private."

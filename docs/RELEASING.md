@@ -14,7 +14,7 @@ tools/package.py --original my-backup.bin --print-check-data
 2. Update [`TEST_STATUS.md`](TEST_STATUS.md), the device chapter in `site/build.py` and [`CHANGELOG.md`](../CHANGELOG.md). The changelog needs a section `## [1.2.3]`.
 3. Start **Actions > Release** with the version number.
 
-The workflow tests, builds, makes the installation file, adds it to `site/firmware`, writes `site/release.json`, creates the release and updates the project page. The installation page then offers the new file. In a private repository it only rehearses and publishes nothing.
+The workflow tests, builds, makes the installation files of both firmwares, adds them to `site/firmware`, writes `site/release.json`, creates the release and updates the project page. The installation page then offers the new file. In a private repository it only rehearses and publishes nothing.
 
 4. Install the published file on a device through the installation page, before you announce it.
 

@@ -4,7 +4,11 @@
 |---|---|
 | **Venta AH510**, Original Connect | supported; [tested](TEST_STATUS.md) with the Venta Original Firmware 1.0.0.6 |
 
-## Same type in another size, or another version
+## Any other Venta device with an ESP32
+
+Begin with the [Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md). It touches no pins, creates the technical report and the backups, and then returns to the Venta Original Firmware. It also works with additional functions such as an air purifier, and is the basis for the [analysis](ANALYSIS.md). So far it has only been simulated, not started on any device.
+
+## If the Venta ESPHome Firmware runs on another device
 
 The firmware compares the Venta Original Firmware on the device with the known version. If it does not match, fan and display stay locked and no pin is touched. You can then download a copy, create a technical report and return.
 
@@ -12,7 +16,7 @@ The firmware compares the Venta Original Firmware on the device with the known v
 
 If you understand the risk, you can unlock the controls. The protection of the fan has **not been verified** for your device then. Check the two lines in [Risks and way back](SAFETY.md#what-protects-you) first.
 
-Devices with additional functions, such as an air purifier, cannot be operated: the firmware does not know these parts and cannot control them safely. **Leave the controls locked.** The backup and the technical report work there too, and are the basis for an [analysis](ANALYSIS.md).
+Devices with additional functions, such as an air purifier, cannot be operated: the firmware does not know these parts and cannot control them safely. **Leave the controls locked.**
 
 ## What can go wrong on another device
 

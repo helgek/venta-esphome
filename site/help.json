@@ -1,9 +1,8 @@
 {
- "analyse": {
-  "de": "https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS.de.md#selbst-analysieren",
-  "en": "https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS.md#analyse-it-yourself"
- },
  "private": {
+  "en": "https://github.com/new?template_owner=helgek&template_name=venta-esphome-analysis&name=my-venta&visibility=private"
+ },
+ "analyse": {
   "de": "https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS.de.md#privat-um-hilfe-bitten",
   "en": "https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS.md#ask-for-help-privately"
  }

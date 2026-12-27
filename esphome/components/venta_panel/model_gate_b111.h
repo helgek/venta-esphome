@@ -69,10 +69,11 @@ class Gate {
     publish(bridge,checked==State::AwaitingLabel?State::Confirmed:checked,now);
     return checked==State::AwaitingLabel;
   }
-  // Main-loop-only. Explicit owner decision for one unrecognised device, this boot only.
+  // Main-loop-only. Explicit owner decision for this boot only: an unrecognised device, or the
+  // reviewed image on a device whose label shows another model.
   bool own_risk(entity_b108::Bridge &bridge,bool accept,uint32_t now){
     if(accept){
-      if(!unrecognized(state()))return false;
+      if(!unrecognized(state())&&state()!=State::AwaitingLabel)return false;
       before_=state();publish(bridge,State::OwnRisk,now);return true;
     }
     if(state()!=State::OwnRisk)return false;

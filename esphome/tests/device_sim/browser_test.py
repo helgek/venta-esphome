@@ -95,6 +95,20 @@ with sync_playwright() as p:
   g.check('form[action="/setup/return"] input[type=checkbox]');g.click('form[action="/setup/return"] button');W(g,2500);ck('return to Venta firmware','restart=1' in ctl() and 'next=65536' in ctl(),ctl()[:90]);ck('sim alive known',s.end() is None)
   # --- nothing saved
   s=Sim('sim_none.bin','known');ck('nothing saved -> hotspot','ap=1' in ctl() and 'wifi_import=2' in ctl());s.end()
+  # --- reviewed original firmware, but another model on the label
+  s=Sim('sim_wifi.bin','known');g=page(H);W(g,4500);J=lambda:g.evaluate("fetch('/state').then(r=>r.json())");post=lambda u,d:g.evaluate("([u,d])=>fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d}).then(r=>r.json())",[u,d])
+  g.click('[data-tab=settings]');g.fill('[name=password]','venta-esphome');g.click('#settings button.main');W(g,1500)
+  ck('other label offered','anderes Modell' in g.inner_text('#settings') and g.locator('.group[aria-label*="Laufzeit"]').count()==0,g.inner_text('#settings')[:400]);g.screenshot(path='other.png',full_page=True)
+  r=post('/setup/stay','token='+J()['form']+'&value=1');ck('no longer time before confirming',r['ok'] is False,r)
+  g.click('form[action="/setup/risk"] button');W(g);ck('other label needs tick',J()['risk'] is False);g.check('form[action="/setup/risk"] [name=accept]');g.click('form[action="/setup/risk"] button');W(g,2500);j=J()
+  ck('other label unlocked',j['risk'] and j['identity']=='known' and not j['confirm_model'] and j['model']=='Other model, own risk' and 'eigene Gefahr' in g.inner_text('#notice'),j['model'])
+  fold(g,'fan');g.click('[data-k=mode][data-v="1"]');W(g,1500);ck('other label controls work',J()['mode']=='Manual',g.inner_text('#msg'))
+  for v in('1','2'):r=post('/setup/stay','token='+J()['form']+'&accept=lasting&value='+v);ck('other label: no longer time '+v,r['ok'] is False and J()['return_minutes']<=30,r)
+  r=post('/setup/model','token='+J()['form']+'&model=AH510');ck('no confirmation while unlocked',r['ok'] is False,r)
+  g.click('[data-k=mode][data-v="0"]');W(g,3500);t=g.evaluate("([d])=>fetch('/setup/report',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d}).then(r=>r.text())",['consent=yes&token='+J()['form']]);ck('report other label','unlocked at own risk' in t and 'please add' in t and '1.0.0.6 (recognised)' in t,t[:300])
+  g.click('#notice [data-open=orig]');W(g,3000);ck('other label: no promise to save',g.locator('.group[aria-label="Einstellungen auf dem Gerät"]').count()==0);z=zipfile.ZipFile(io.BytesIO(dl(g,'form[action="/setup/backup"] button')));ck('backup at own risk',z.testzip() is None)
+  g.click('#notice form[action="/setup/risk"] button');W(g,2500);j=J();ck('other label locked again',not j['risk'] and j['confirm_model'] and post('/control','k=mode&v=1')['mode']=='Off',j['model'])
+  ck('sensor keeps running',j['temperature'] is not None and 'fault=0' in ctl());ck('sim alive other label',s.end() is None)
   # --- unknown model
   s=Sim('sim_wifi.bin','unknown');ck('start unknown',s.boot.startswith('boot=2 page=1 writes=1 next=0x10000'),s.boot);c=ctl();ck('unknown: no pin, no bus touched','pins=0 bus=0' in c and 'sta=1' in c,c[:120])
   g=page(H);ck('first screen','noch nicht unterstützt' in g.inner_text('#start') and not g.is_visible('#tabs'));x=g.evaluate("fetch('/control',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'k=mode&v=1'}).then(r=>r.json()).then(s=>s.mode)");ck('unknown: control refused',x=='Off')

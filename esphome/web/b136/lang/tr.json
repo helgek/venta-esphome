@@ -422,5 +422,9 @@
 "Close": "Kapat",
 "Up to 24 hours are kept. A restart clears them.": "En fazla 24 saat saklanır. Yeniden başlatma siler.",
 "Parts with this mark appear only in the Advanced view.": "Bu işaretli bölümler yalnızca gelişmiş görünümde görünür.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için gereklidir. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.": "Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için gereklidir. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez.",
+"Other model, own risk": "Başka model, sorumluluk size ait",
+"The label shows another model": "Etikette başka bir model yazıyor",
+"You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Kontrolleri en fazla 30 dakika deneyebilirsiniz. Ayarlar kaydedilmez ve kalıcı kullanım mümkün değildir.",
+"Analysis guide": "Analiz kılavuzu"
 }

@@ -32,7 +32,7 @@ What the Venta Original Firmware does better, for example its app and support by
 |---|---|
 | Venta AH510 (Original Connect) with 1.0.0.6 | supported, tested on one device |
 | Same type in another size, or another version of the Venta Original Firmware | not tested, possible at your own risk; the controls stay locked until you unlock them |
-| Devices with additional functions, such as an air purifier | not suitable |
+| Devices with additional functions, such as an air purifier | not supported yet; the diagnostic firmware creates a backup and a report for the analysis |
 
 What exactly has been tested on the device and what only in the simulation: [Test status](docs/TEST_STATUS.md). You have another device? [Please report it](https://github.com/helgek/venta-esphome/issues/new/choose), you do not need to be able to program. More in [Devices](docs/DEVICES.md) and [Your model is not supported yet?](docs/ANALYSIS.md).
 

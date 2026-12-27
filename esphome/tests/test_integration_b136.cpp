@@ -35,7 +35,11 @@ int main(){
     g.boot(b,e,1);assert(g.state()==State::UnknownImage&&!b.mode("Manual",2)&&!g.request("AH510"));
     assert(g.own_risk(b,true,3)&&g.state()==State::OwnRisk&&operable(g.state())&&!reference_verified(g.state())&&b.mode("Manual",4));
     assert(!g.own_risk(b,true,5)&&g.own_risk(b,false,6)&&g.state()==State::UnknownImage&&b.state().view.settings.mode==integrated_b107::Mode::Off&&!b.mode("Manual",7));
-    e.digest=reference;Gate k;k.boot(b,e,8);assert(!k.own_risk(b,true,9)&&b.state().view.model==M::AwaitingConfirmation);
+    e.digest=reference;Gate k;k.boot(b,e,8);assert(b.state().view.model==M::AwaitingConfirmation);
+    // Reviewed image, but another model on the label: at own risk, and back to the question afterwards.
+    assert(k.own_risk(b,true,9)&&k.state()==State::OwnRisk&&!k.request("AH510")&&b.mode("Manual",10));
+    assert(k.own_risk(b,false,11)&&k.state()==State::AwaitingLabel&&!b.mode("Manual",12));
+    assert(k.request("AH510")&&!k.own_risk(b,true,13)&&k.apply_pending(b,e,14)&&!k.own_risk(b,true,15)&&k.state()==State::Confirmed);
     static_assert(!entity_b108::Bridge::actuator_enabled());
   }
   { // Sleep display: bright and dimmed stay on, black after 3 s, first touch only wakes

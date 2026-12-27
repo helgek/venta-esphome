@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <string_view>
 namespace venta_b136_web {
-inline constexpr char etag[]="\"d9b29961b3e6baf8\"";
+inline constexpr char etag[]="\"45dcd05816292bfc\"";
 struct File {std::string_view path;const char *type;const std::string_view *parts;size_t count;};
 inline constexpr std::string_view part0[]={R"~~(<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta AH510</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"></head><body>
 <header><div class="bar"><h1>Venta AH510</h1><span id="conn" class="pill">…</span><select id="lang" aria-label="Language"></select></div>
@@ -253,14 +253,16 @@ const guard=off=>{const o=s.overwrite,ho=(v,b,c,x='',w)=>form('/setup/overwrite'
 // How long this firmware stays, and the restart that only makes sense in permanent operation.
 const stayText=()=>({Trial:t('Returns to the original firmware in')+' '+over(s.return_minutes)+'.',Day:t('Returns to the original firmware in')+' '+over(s.return_minutes)+'.',Checking:t('Permanent operation starts after one minute without faults.'),
  Waiting:t('Permanent operation starts as soon as the device is switched off.'),On:t('Permanent operation is active. It also continues after a power failure.'),Failed:t('Permanent operation could not be switched on. The original firmware starts next time.')}[s.stay_state]||'');
-const stay=()=>s.kept=='Not available'?'':group('stay',t('Running time of this firmware'),'',part('',stayText(),(s.gave_up?`<p class="need">${t('This firmware crashed three times in a row, so the device went back to the original firmware. Permanent operation is off.')}</p>`:'')+
+const stay=()=>s.kept=='Not available'||s.confirm_model||s.risk?'':group('stay',t('Running time of this firmware'),'',part('',stayText(),(s.gave_up?`<p class="need">${t('This firmware crashed three times in a row, so the device went back to the original firmware. Permanent operation is off.')}</p>`:'')+
   `<div class="acts">`+[[0,t('30 minutes')],[1,t('24 hours')]].map(([v,n])=>form('/setup/stay',n,hid('value',v),{cls:s.stay==v?'main':'',wait:t('Please wait…')})).join('')+'</div><p class="dim">'+t('In both cases a power failure also leads back to the original firmware.')+'</p>')+
  (s.stay==2?'':part(t('Permanent'),t('The device then always starts with this firmware. The original firmware stays stored, and the way back stays: in these settings or with Power held for 10 seconds.'),`<p class="need">${t('Download a complete backup first.')}</p>`+form('/setup/stay',t('Use permanently'),hid('value',2)+`<label class="check"><input type="checkbox" name="accept" value="lasting" required><span>${t('I want to use this firmware permanently, at my own risk.')}</span></label>`,{cls:'main',wait:t('Please wait…')}),'pin'))+
  (s.can_restart?part(t('Restart'),s.mode=='Off'?t('The settings stay. It takes about 30 seconds.'):t('Please switch the device off first.'),s.mode=='Off'?form('/setup/restart',t('Restart now'),'',{wait:t('Restarting…')}):'','power'):''),'','stay',[[t('Status'),{Trial:t('30 minutes'),Day:t('24 hours'),On:t('Permanent'),Failed:t('Error')}[s.stay_state]||t('Being checked')]]);
 const haKey=()=>part(t('Connection to Home Assistant'),s.ha_key=='Fixed'?t('This version contains a fixed key.'):t('Home Assistant creates its own key when you add the device. Reset it to add the device to another Home Assistant.'),
  rows([[t('Status'),s.ha_key=='Set'?t('Set up'):s.ha_key=='Fixed'?t('Fixed key'):t('Not set up yet')]])+(s.ha_key=='Set'?form('/setup/ha-reset',t('Reset connection'),'',{wait:t('Please wait…')}):''),'lock');
-const store=off=>group('keep',t('Settings on the device'),'',part('',s.kept=='Not available'?t('Your settings cannot be saved on this device. They are lost after a restart.'):t('Your settings are saved on the device and stay after a power failure.'),rows([[t('Status'),w(s.kept)]]),'')+haKey()+(s.kept=='Not available'?'':part(t('Erase all settings'),t('Fan, target humidity, display, Wi-Fi, password and the permission to overwrite go back to their initial state. The firmware itself stays.'),form('/setup/erase',t('Erase'),check('accept','erase',t('Yes, erase all my settings.')),{cls:'danger',off}),'warn')),'','keep',[[t('Status'),w(s.kept),s.kept=='Error']]);
-const label=()=>s.confirm_model?group('info',t('Is this an AH510?'),'',part('',t('Look at the label on the device. The controls work once you confirm.'),form('/setup/model',t('Yes, the label says AH510'),hid('model','AH510'),{cls:'main'})),'warn'):'';
+// Another model at own risk: nothing is stored, so there is nothing to show or erase.
+const store=off=>s.risk&&s.identity=='known'?'':group('keep',t('Settings on the device'),'',part('',s.kept=='Not available'?t('Your settings cannot be saved on this device. They are lost after a restart.'):t('Your settings are saved on the device and stay after a power failure.'),rows([[t('Status'),w(s.kept)]]),'')+haKey()+(s.kept=='Not available'?'':part(t('Erase all settings'),t('Fan, target humidity, display, Wi-Fi, password and the permission to overwrite go back to their initial state. The firmware itself stays.'),form('/setup/erase',t('Erase'),check('accept','erase',t('Yes, erase all my settings.')),{cls:'danger',off}),'warn')),'','keep',[[t('Status'),w(s.kept),s.kept=='Error']]);
+const danger=()=>`<p>${t('On another model, the fan, display or sensors may be wired differently. The protection when water runs out or the housing is open may fail, and the device may be damaged.')}</p><p><b>${t('Stay with the device and pull the plug if something seems wrong.')}</b></p>${form('/setup/risk',t('Unlock controls'),hid('value','1')+check('accept','own-risk',t('I understand the danger and use the controls at my own risk.')),{wait:t('Please wait…')})}`;
+const label=()=>s.confirm_model?group('info',t('Is this an AH510?'),'',part('',t('Look at the label on the device. The controls work once you confirm.'),form('/setup/model',t('Yes, the label says AH510'),hid('model','AH510'),{cls:'main'}))+part(t('The label shows another model'),t('You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.'),danger(),'warn'),'warn'):'';
 function settings(){if(!s.unlocked)return login();const off=s.mode!='Off',c=hid('consent','yes');
  return foldAll(['wifi','pass','keep','orig','stay','log','help'])+label()+wifi()+pass()+store(off)+group('soft2',t('Original Venta firmware'),t('Back it up or go back to it'),need()+
  part(t('Backup: program only'),t('About 1.3 MB, no personal data.'),form('/setup/backup',dl(),c,{file:1,off,wait:prep()}),'prog')+
@@ -269,13 +271,13 @@ function settings(){if(!s.unlocked)return login();const off=s.mode!='Off',c=hid(
  stay()+logs()+group('info',t('Help and support'),'',part(t('Technical report'),t('A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.'),form('/setup/report',dl(),c,{file:1}),'doc'),'','help',[[t('Technical report'),t('Available')]])}
 // First and only screen while the original firmware is not recognised.
 const done={};
-const risky=()=>s.identity=='unknown'&&s.risk;
+const risky=()=>s.risk;
 function start(){const u=s.unlocked,step=(k,i,h,p,b)=>`<section class="group step c-${{backup:'soft2',report:'info',risk:'risk',back:'info'}[k]}${done[k]?' done':''}"><header><span class="num">${done[k]?'✓':i}</span><div><h2>${h}</h2><p>${p}</p></div></header>${b}</section>`,gh='https://github.com/helgek/venta-esphome/issues/new?title='+encodeURIComponent('Unknown model')+'&body='+encodeURIComponent(s.report||''),lock=part('','',`<p class="need">${t('Enter the password first.')}</p>`);
  return group('warn',t('This model is not supported yet'),'',part('','',`<p>${t('This software was made for the Venta AH510 with original firmware 1.0.0.6. Your device is different, so it might not work correctly.')}</p><ul class="facts"><li>${t('The controls are locked until you unlock them yourself.')}</li><li>${t('Your original firmware is still on the device.')}</li><li>${t('With the next two steps you help to support your model later.')}</li></ul>`),'warn')+(u?'':login())+
  step('backup',1,t('Save your original firmware'),t('As a backup and for a later analysis'),u?part(t('Backup: complete, with your settings'),t('4 MB. For restoring your device. Keep it private.'),priv(0,1),'lock')+part(t('Backup: complete, without your settings'),t('4 MB. Saved settings and Wi-Fi data are left empty. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),hid('consent','yes'),{file:1,wait:prep()}),'shield')+part(t('Backup: program only'),t('For an analysis of your model. Your saved settings are not included.'),form('/setup/backup',dl(),hid('consent','yes'),{file:1,wait:prep()}),'prog'):lock)+
- step('report',2,t('Create a technical report'),t('For a request on GitHub'),u?part('',t('It contains no passwords, no serial number and no original firmware. Nothing is sent automatically.'),`<textarea id="report" rows="9" readonly lang="en" aria-label="${t('Technical report')}">${esc(s.report)}</textarea><div class="acts"><button class="main" data-copy>${t('Copy text')}</button>${form('/setup/report',dl(),hid('consent','yes'),{file:1})}<a class="btn" target="_blank" rel="noopener" href="${esc(gh)}">${t('Open GitHub request')}</a></div><p class="dim">${t('GitHub needs internet. In the hotspot, copy the text and open GitHub later.')}</p>`):lock)+
 )~~",
-R"~~( step('risk',3,t('Use the controls anyway'),t('At your own risk'),u?part('','',`<p>${t('On another model, the fan, display or sensors may be wired differently. The protection when water runs out or the housing is open may fail, and the device may be damaged.')}</p><p><b>${t('Stay with the device and pull the plug if something seems wrong.')}</b></p>${s.risk?`<button data-first="0" class="main">${t('Open controls')}</button>`:form('/setup/risk',t('Unlock controls'),hid('value','1')+check('accept','own-risk',t('I understand the danger and use the controls at my own risk.')),{wait:t('Please wait…')})}`):lock)+
+R"~~( step('report',2,t('Create a technical report'),t('For a request on GitHub'),u?part('',t('It contains no passwords, no serial number and no original firmware. Nothing is sent automatically.'),`<textarea id="report" rows="9" readonly lang="en" aria-label="${t('Technical report')}">${esc(s.report)}</textarea><div class="acts"><button class="main" data-copy>${t('Copy text')}</button>${form('/setup/report',dl(),hid('consent','yes'),{file:1})}<a class="btn" target="_blank" rel="noopener" href="${esc(gh)}">${t('Open GitHub request')}</a><a class="btn" target="_blank" rel="noopener" href="https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS${lang=='de'?'.de':''}.md">${t('Analysis guide')}</a></div><p class="dim">${t('GitHub needs internet. In the hotspot, copy the text and open GitHub later.')}</p>`):lock)+
+ step('risk',3,t('Use the controls anyway'),t('At your own risk'),u?part('','',s.risk?`<button data-first="0" class="main">${t('Open controls')}</button>`:danger()):lock)+
  step('back',4,t('Return to the original Venta firmware'),t('Remove this software from use and run the device as delivered by Venta'),u?back(s.can_return===false,1):lock)+(u?`<details class="extra"><summary>${t('Wi-Fi and password')}</summary>${wifi()+pass()}</details>`:'')}
 function draw(force){const q=(x,l)=>{const b=document.querySelector(x);b.textContent=l};
  document.documentElement.lang=lang;q('[data-tab=home]',t('Control'));q('[data-tab=settings]',t('Settings'));q('[data-view=compact]',t('Compact'));q('[data-view=advanced]',t('Advanced'));
@@ -283,7 +285,7 @@ function draw(force){const q=(x,l)=>{const b=document.querySelector(x);b.textCon
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));document.querySelectorAll('#views button').forEach(b=>{b.classList.toggle('on',b.dataset.view==view);b.setAttribute('aria-pressed',b.dataset.view==view)});
  const bad=s&&s.identity=='unknown'&&(!s.risk||first);$('tabs').hidden=!!bad;$('start').hidden=!bad;$('home').hidden=bad||tab!='home';$('settings').hidden=bad||tab!='settings';if(!s)return;
  const c=(s.clients||[]).length;$('conn').textContent=s.hotspot?t('Hotspot, devices:')+' '+c:t('Home Wi-Fi');$('conn').className='pill';
- put('notice',(s.address_trial?`<section class="card warn"><h2>${t('The new address works')}</h2><p>${t('If you do nothing, the device returns to the previous address after 2 minutes at the latest.')}</p><div class="acts"><button class="main" data-k="keep_address" data-v="1">${t('Keep address')}</button></div></section>`:'')+(s.wifi_choice&&s.unlocked?`<section class="card warn"><h2>${t('Which Wi-Fi should the device use?')}</h2><p>${t('It is not connected to your home network yet. Nothing is taken over without your choice.')}</p><div class="acts">${s.original_network?form('/setup/wifi-saved',t('Take over from the Venta Original Firmware:')+' '+esc(s.original_network),hid('which','original'),{wait:t('Connecting…'),cls:'main'}):''}${bad?'':`<button data-go="settings">${t('Choose another Wi-Fi')}</button>`}${form('/setup/wifi-saved',t('Use the hotspot only'),hid('which','none'),{wait:t('Saving…')})}</div></section>`:'')+(bad?'':(risky()?`<section class="card warn"><h2>${t('Unsupported model')}</h2><p>${t('You use the controls at your own risk.')}</p><div class="acts"><button data-first="1">${t('Backup and report')}</button>${form('/setup/risk',t('Lock controls'),hid('value','0'))}</div></section>`:'')+(s.water?alertCard('a-water','refill',t('Refill water'),s.mode=='Off'?t('Add water, then switch the device on again.'):!s.restart?t('Add water, then switch the device off and on again.'):t('Add water. The device checks again and again for a moment and then continues by itself.')+' '+t('Also check that the upper part is seated correctly.')):'')+(s.error=='E1'?alertCard('a-fault','lock',t('Housing open (E1)'),t('Close and lock the housing. Then switch the device on again.')):s.error=='E2'?alertCard('a-fault','fan',t('Fan problem (E2)'),t('The motor is overloaded, for example because a foreign object blocks it.')+' '+t('Pull the plug before you check inside. Then switch the device on again.')):'')+(s.service_due&&tab=='home'?`<section class="card alert a-care">${ic('brush')}<div><h2>${t('Cleaning due')}</h2><p>${t('The device needs cleaning now.')}</p></div></section>`:'')+(s.confirm_model&&tab=='home'?`<section class="card warn"><h2>${t('One step left')}</h2><p>${t('Confirm your model before you use the controls.')}</p><button data-go="settings" class="main">${t('Open settings')}</button></section>`:'')));
+ put('notice',(s.address_trial?`<section class="card warn"><h2>${t('The new address works')}</h2><p>${t('If you do nothing, the device returns to the previous address after 2 minutes at the latest.')}</p><div class="acts"><button class="main" data-k="keep_address" data-v="1">${t('Keep address')}</button></div></section>`:'')+(s.wifi_choice&&s.unlocked?`<section class="card warn"><h2>${t('Which Wi-Fi should the device use?')}</h2><p>${t('It is not connected to your home network yet. Nothing is taken over without your choice.')}</p><div class="acts">${s.original_network?form('/setup/wifi-saved',t('Take over from the Venta Original Firmware:')+' '+esc(s.original_network),hid('which','original'),{wait:t('Connecting…'),cls:'main'}):''}${bad?'':`<button data-go="settings">${t('Choose another Wi-Fi')}</button>`}${form('/setup/wifi-saved',t('Use the hotspot only'),hid('which','none'),{wait:t('Saving…')})}</div></section>`:'')+(bad?'':(risky()?`<section class="card warn"><h2>${t('Unsupported model')}</h2><p>${t('You use the controls at your own risk.')}</p><div class="acts"><button ${s.identity=='unknown'?'data-first="1"':'data-go="settings" data-open="orig"'}>${t('Backup and report')}</button>${form('/setup/risk',t('Lock controls'),hid('value','0'))}</div></section>`:'')+(s.water?alertCard('a-water','refill',t('Refill water'),s.mode=='Off'?t('Add water, then switch the device on again.'):!s.restart?t('Add water, then switch the device off and on again.'):t('Add water. The device checks again and again for a moment and then continues by itself.')+' '+t('Also check that the upper part is seated correctly.')):'')+(s.error=='E1'?alertCard('a-fault','lock',t('Housing open (E1)'),t('Close and lock the housing. Then switch the device on again.')):s.error=='E2'?alertCard('a-fault','fan',t('Fan problem (E2)'),t('The motor is overloaded, for example because a foreign object blocks it.')+' '+t('Pull the plug before you check inside. Then switch the device on again.')):'')+(s.service_due&&tab=='home'?`<section class="card alert a-care">${ic('brush')}<div><h2>${t('Cleaning due')}</h2><p>${t('The device needs cleaning now.')}</p></div></section>`:'')+(s.confirm_model&&tab=='home'?`<section class="card warn"><h2>${t('One step left')}</h2><p>${t('Confirm your model before you use the controls.')}</p><button data-go="settings" class="main">${t('Open settings')}</button></section>`:'')));
  if(!force&&document.querySelector('.busy'))return;
  const e=view=='esphome';$('controls').hidden=e;$('esphome').hidden=!e;
  if(!bad)put('controls',controls());
@@ -325,7 +327,8 @@ document.addEventListener('submit',async e=>{if('upload' in e.target.dataset){e.
  try{const r=await fetch('/state',{cache:'no-store'});if(r.ok)s=await r.json()}catch(z){}draw(a.ok);if(a.m)say(t(a.m));if(a.ok)setTimeout(load,900)});
 if(/[?&]e=1/.test(location.search)){try{history.replaceState(null,'','/#settings')}catch(x){}setTimeout(()=>say(t('The file could not be created. Switch the device off and try again.')),600)}
 const moved=/^#once=([0-9a-f]{64})$/.exec(location.hash);
-if(moved){tab='settings';try{history.replaceState(null,'','/#settings')}catch(x){}fetch('/moved',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'once='+moved[1]}).catch(()=>{}).then(()=>load())}
+)~~",
+R"~~(if(moved){tab='settings';try{history.replaceState(null,'','/#settings')}catch(x){}fetch('/moved',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'once='+moved[1]}).catch(()=>{}).then(()=>load())}
 if(location.hash=='#settings')tab='settings';words();load();let tick=0;setInterval(()=>{++tick;const live=tab=='home'&&view!='esphome'&&!document.hidden;if(live||tick%3==0)load();if(tick%2==0)readLog();readHistory()},1000);
 )~~"};
 inline constexpr std::string_view part3[]={R"~~('use strict';
@@ -756,7 +759,11 @@ R"~~("Nicht verfügbar",
 "Schließen",
 "Gespeichert werden bis zu 24 Stunden. Ein Neustart löscht sie.",
 "So markierte Teile erscheinen nur in der Ansicht „Erweitert“.",
-"Eine Textdatei mit Speicheraufteilung, Chip, Venta Original Firmware und Zustand des Geräts. Sie ist erforderlich, um zu beurteilen, ob sich ein weiteres Gerät für diese Firmware eignet. Sie enthält keine Passwörter, keine Seriennummer und keine Adressen und wird nirgendwohin gesendet."
+"Eine Textdatei mit Speicheraufteilung, Chip, Venta Original Firmware und Zustand des Geräts. Sie ist erforderlich, um zu beurteilen, ob sich ein weiteres Gerät für diese Firmware eignet. Sie enthält keine Passwörter, keine Seriennummer und keine Adressen und wird nirgendwohin gesendet.",
+"Anderes Modell, auf eigene Gefahr",
+"Auf dem Typenschild steht ein anderes Modell",
+"Du kannst die Bedienung höchstens 30 Minuten lang ausprobieren. Die Einstellungen werden nicht gespeichert, und Dauerbetrieb ist nicht möglich.",
+"Anleitung zur Analyse"
 ])~~"};
 inline constexpr std::string_view part5[]={R"~~([
 "Yes",
@@ -1183,7 +1190,11 @@ R"~~("It is not connected to your home network yet. Nothing is taken over withou
 "Close",
 "Up to 24 hours are kept. A restart clears them.",
 "Parts with this mark appear only in the Advanced view.",
-"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere."
+"A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.",
+"Other model, own risk",
+"The label shows another model",
+"You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.",
+"Analysis guide"
 ])~~"};
 inline constexpr std::string_view part6[]={R"~~([
 "Sí",
@@ -1610,7 +1621,11 @@ R"~~("Esta copia no coincide con el Venta Original Firmware de este aparato.",
 "Cerrar",
 "Se guardan hasta 24 horas. Un reinicio las borra.",
 "Las partes con esta marca solo aparecen en la vista avanzada.",
-"Un archivo de texto con la distribución de la memoria, el chip, el Venta Original Firmware y el estado del dispositivo. Es necesario para evaluar si otro dispositivo es apto para este firmware. No contiene contraseñas, número de serie ni direcciones y no se envía a ningún sitio."
+"Un archivo de texto con la distribución de la memoria, el chip, el Venta Original Firmware y el estado del dispositivo. Es necesario para evaluar si otro dispositivo es apto para este firmware. No contiene contraseñas, número de serie ni direcciones y no se envía a ningún sitio.",
+"Otro modelo, bajo tu responsabilidad",
+"En la etiqueta figura otro modelo",
+"Puedes probar los controles durante 30 minutos como máximo. Los ajustes no se guardan y el uso permanente no es posible.",
+"Guía de análisis"
 ])~~"};
 inline constexpr std::string_view part7[]={R"~~([
 "Oui",
@@ -2037,7 +2052,11 @@ R"~~("Les réglages ne peuvent pas être enregistrés sur cet appareil. Ils sont
 "Fermer",
 "Jusqu'à 24 heures sont conservées. Un redémarrage les efface.",
 "Les parties ainsi marquées n'apparaissent que dans la vue avancée.",
-"Un fichier texte avec l'organisation de la mémoire, la puce, le Venta Original Firmware et l'état de l'appareil. Il est nécessaire pour évaluer si un autre appareil convient à ce firmware. Il ne contient ni mots de passe, ni numéro de série, ni adresses et n'est envoyé nulle part."
+"Un fichier texte avec l'organisation de la mémoire, la puce, le Venta Original Firmware et l'état de l'appareil. Il est nécessaire pour évaluer si un autre appareil convient à ce firmware. Il ne contient ni mots de passe, ni numéro de série, ni adresses et n'est envoyé nulle part.",
+"Autre modèle, à vos risques",
+"L'étiquette indique un autre modèle",
+"Vous pouvez essayer les commandes pendant 30 minutes au maximum. Les réglages ne sont pas enregistrés et l'utilisation permanente n'est pas possible.",
+"Guide d'analyse"
 ])~~"};
 inline constexpr std::string_view part8[]={R"~~([
 "Sì",
@@ -2464,7 +2483,11 @@ R"~~("Questo backup non corrisponde al Venta Original Firmware di questo apparec
 "Chiudi",
 "Vengono conservate fino a 24 ore. Un riavvio le cancella.",
 "Le parti con questo segno compaiono solo nella vista avanzata.",
-"Un file di testo con la suddivisione della memoria, il chip, il Venta Original Firmware e lo stato del dispositivo. È necessario per valutare se un altro dispositivo è adatto a questo firmware. Non contiene password, numero di serie o indirizzi e non viene inviato da nessuna parte."
+"Un file di testo con la suddivisione della memoria, il chip, il Venta Original Firmware e lo stato del dispositivo. È necessario per valutare se un altro dispositivo è adatto a questo firmware. Non contiene password, numero di serie o indirizzi e non viene inviato da nessuna parte.",
+"Altro modello, a tuo rischio",
+"Sull'etichetta c'è un altro modello",
+"Puoi provare i comandi per 30 minuti al massimo. Le impostazioni non vengono salvate e l'uso permanente non è possibile.",
+"Guida all'analisi"
 ])~~"};
 inline constexpr std::string_view part9[]={R"~~([
 "Tak",
@@ -2891,7 +2914,11 @@ R"~~("Usunięto wszystkie ustawienia. Obowiązuje od następnego uruchomienia.",
 "Zamknij",
 "Przechowywane są maksymalnie 24 godziny. Ponowne uruchomienie je usuwa.",
 "Części z tym oznaczeniem widać tylko w widoku zaawansowanym.",
-"Plik tekstowy z podziałem pamięci, układem, Venta Original Firmware i stanem urządzenia. Jest potrzebny do oceny, czy inne urządzenie nadaje się do tego firmware'u. Nie zawiera haseł, numeru seryjnego ani adresów i nie jest nigdzie wysyłany."
+"Plik tekstowy z podziałem pamięci, układem, Venta Original Firmware i stanem urządzenia. Jest potrzebny do oceny, czy inne urządzenie nadaje się do tego firmware'u. Nie zawiera haseł, numeru seryjnego ani adresów i nie jest nigdzie wysyłany.",
+"Inny model, na własne ryzyko",
+"Na tabliczce jest inny model",
+"Sterowanie można wypróbować najwyżej przez 30 minut. Ustawienia nie są zapisywane, a praca stała nie jest możliwa.",
+"Instrukcja analizy"
 ])~~"};
 inline constexpr std::string_view part10[]={R"~~([
 "Sim",
@@ -3318,7 +3345,11 @@ R"~~("Isto não é uma cópia feita por este aparelho.",
 "Fechar",
 "São guardadas até 24 horas. Um reinício apaga-as.",
 "As partes com esta marca só aparecem na vista avançada.",
-"Um ficheiro de texto com a divisão da memória, o chip, o Venta Original Firmware e o estado do aparelho. É necessário para avaliar se outro aparelho é adequado para este firmware. Não contém palavras-passe, número de série nem endereços e não é enviado para lado nenhum."
+"Um ficheiro de texto com a divisão da memória, o chip, o Venta Original Firmware e o estado do aparelho. É necessário para avaliar se outro aparelho é adequado para este firmware. Não contém palavras-passe, número de série nem endereços e não é enviado para lado nenhum.",
+"Outro modelo, por sua conta e risco",
+"A etiqueta indica outro modelo",
+"Pode experimentar os comandos durante 30 minutos, no máximo. As definições não são guardadas e a utilização permanente não é possível.",
+"Guia de análise"
 ])~~"};
 inline constexpr std::string_view part11[]={R"~~([
 "Da",
@@ -3745,7 +3776,11 @@ R"~~("Toate setările au fost șterse. Se aplică de la următoarea pornire.",
 "Închide",
 "Se păstrează până la 24 de ore. O repornire le șterge.",
 "Părțile cu acest semn apar doar în vizualizarea avansată.",
-"Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Este necesar pentru a evalua dacă un alt aparat este potrivit pentru acest firmware. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri."
+"Un fișier text cu împărțirea memoriei, cipul, Venta Original Firmware și starea aparatului. Este necesar pentru a evalua dacă un alt aparat este potrivit pentru acest firmware. Nu conține parole, număr de serie sau adrese și nu este trimis nicăieri.",
+"Alt model, pe propriul risc",
+"Pe etichetă scrie alt model",
+"Poți încerca comenzile cel mult 30 de minute. Setările nu se salvează, iar folosirea permanentă nu este posibilă.",
+"Ghid de analiză"
 ])~~"};
 inline constexpr std::string_view part12[]={R"~~([
 "Да",
@@ -4172,7 +4207,11 @@ R"~~("Это не резервная копия с этого прибора.",
 "Закрыть",
 "Хранится до 24 часов. Перезапуск их удаляет.",
 "Части с этой отметкой видны только в расширенном виде.",
-"Текстовый файл с разметкой памяти, чипом, Venta Original Firmware и состоянием устройства. Он нужен, чтобы оценить, подходит ли другое устройство для этой прошивки. В нём нет паролей, серийного номера и адресов, и он никуда не отправляется."
+"Текстовый файл с разметкой памяти, чипом, Venta Original Firmware и состоянием устройства. Он нужен, чтобы оценить, подходит ли другое устройство для этой прошивки. В нём нет паролей, серийного номера и адресов, и он никуда не отправляется.",
+"Другая модель, на свой страх и риск",
+"На табличке указана другая модель",
+"Управление можно попробовать не дольше 30 минут. Настройки не сохраняются, постоянная работа невозможна.",
+"Инструкция по анализу"
 ])~~"};
 inline constexpr std::string_view part13[]={R"~~([
 "Evet",
@@ -4599,7 +4638,11 @@ R"~~("Otomatik, yönlendirici tarafından (DHCP)",
 "Kapat",
 "En fazla 24 saat saklanır. Yeniden başlatma siler.",
 "Bu işaretli bölümler yalnızca gelişmiş görünümde görünür.",
-"Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için gereklidir. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez."
+"Bellek düzeni, çip, Venta Original Firmware ve cihaz durumunu içeren bir metin dosyası. Başka bir cihazın bu bellenime uygun olup olmadığını değerlendirmek için gereklidir. Parola, seri numarası veya adres içermez ve hiçbir yere gönderilmez.",
+"Başka model, sorumluluk size ait",
+"Etikette başka bir model yazıyor",
+"Kontrolleri en fazla 30 dakika deneyebilirsiniz. Ayarlar kaydedilmez ve kalıcı kullanım mümkün değildir.",
+"Analiz kılavuzu"
 ])~~"};
 inline constexpr std::string_view part14[]={R"~~([
 "Так",
@@ -5026,12 +5069,16 @@ R"~~("Оригінальна прошивка знову захищена.",
 "Закрити",
 "Зберігається до 24 годин. Перезапуск їх видаляє.",
 "Частини з цією позначкою видно лише в розширеному вигляді.",
-"Текстовий файл із розміткою пам’яті, чипом, Venta Original Firmware і станом пристрою. Він потрібен, щоб оцінити, чи підходить інший пристрій для цієї прошивки. Він не містить паролів, серійного номера чи адрес і нікуди не надсилається."
+"Текстовий файл із розміткою пам’яті, чипом, Venta Original Firmware і станом пристрою. Він потрібен, щоб оцінити, чи підходить інший пристрій для цієї прошивки. Він не містить паролів, серійного номера чи адрес і нікуди не надсилається.",
+"Інша модель, на власний ризик",
+"На табличці вказано іншу модель",
+"Керування можна спробувати щонайбільше 30 хвилин. Налаштування не зберігаються, постійна робота неможлива.",
+"Інструкція з аналізу"
 ])~~"};
 inline constexpr File files[]={
 {"/","text/html; charset=utf-8",part0,1},
 {"/app.css","text/css; charset=utf-8",part1,2},
-{"/app.js","text/javascript; charset=utf-8",part2,5},
+{"/app.js","text/javascript; charset=utf-8",part2,6},
 {"/portal.js","text/javascript; charset=utf-8",part3,1},
 {"/lang/de.json","application/json; charset=utf-8",part4,2},
 {"/lang/en.json","application/json; charset=utf-8",part5,2},

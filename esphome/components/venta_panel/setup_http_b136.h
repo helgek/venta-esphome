@@ -432,7 +432,7 @@ class Http {
       return answer(r,false,re==Re::Taken?"Another device already uses this address.":re==Re::WrongNet?"This address does not fit your network.":"Not possible right now. Please try again.");
     }
     if(path=="/setup/stay"){
-      if(venta_b136::boot!=venta_b136::Boot::Known||!venta_b136::keeper.usable()||!field(raw,"value",value,1)||(value!="0"&&value!="1"&&value!="2"))return answer(r,false,"Not possible right now. Please try again.");
+      if(venta_b136::boot!=venta_b136::Boot::Known||model_b111::gate().state()!=model_b111::State::Confirmed||!venta_b136::keeper.usable()||!field(raw,"value",value,1)||(value!="0"&&value!="1"&&value!="2"))return answer(r,false,"Not possible right now. Please try again.");
       std::string accept;
       if(value=="2"&&(!field(raw,"accept",accept,8)||accept!="lasting"))return answer(r,false,"Please confirm the notice.");
       venta_b136::stay_wish.store(value[0]-'0');

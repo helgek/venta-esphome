@@ -24,6 +24,22 @@ jobs:
       - run: tools/site.sh
       - name: No backups or firmware of the manufacturer
         run: "! git ls-files | grep -iE '\\.(bin|elf|zip|hash)$'"
+  diagnostic:
+    name: Diagnostic firmware
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test with invented memory layouts
+        run: sudo diagnostic-firmware/tests/run.sh
+      - run: tools/build_diagnostic.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: venta-diagnostic-program
+          path: build/venta-diagnostic.bin
+          retention-days: 14
   build:
     name: Firmware for the AH510
     runs-on: ubuntu-latest
