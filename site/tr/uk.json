@@ -386,7 +386,6 @@
 "Choose “Add file” and “Upload files” there and upload <code>venta-backup-without-wifi.zip</code> unchanged.": "Виберіть там «Add file» і «Upload files» та завантажте <code>venta-backup-without-wifi.zip</code> без змін.",
 "Confirm with “Create repository”.": "Підтвердьте кнопкою «Create repository».",
 "Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "Під’єднайтеся до точки доступу «Venta AH510 Setup», пароль <code>venta-esphome</code>. Якщо сторінка не відкрилася, введіть <code>http://4.3.2.1</code>.",
-"Connect to the hotspot “Venta Diagnostic”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "Під’єднайтеся до точки доступу «Venta Diagnostic», пароль <code>venta-esphome</code>. Якщо сторінка не відкрилася, введіть <code>http://4.3.2.1</code>.",
 "Crash right at the start:": "Збій одразу під час запуску:",
 "Create private repository": "Створити приватний репозиторій",
 "Different memory layout:": "Інший поділ пам’яті:",
@@ -409,7 +408,6 @@
 "Paste both values there and press “Download & Install” exactly once. Do not unplug the device for about one minute.": "Вставте там обидва значення й натисніть «Download & Install» рівно один раз. Приблизно хвилину не від’єднуйте прилад від мережі.",
 "Press “Start now” to return to the Venta Original Firmware.": "Натисніть «Запустити зараз», щоб повернутися до {M}.",
 "Provide the backup privately": "Приватне розміщення копії",
-"Sign in with the same password, choose the Wi-Fi, change the password and confirm the model.": "Увійдіть із тим самим паролем, виберіть мережу Wi-Fi, змініть пароль і підтвердьте модель.",
 "So far it has only been built and simulated, not yet tried on any device.": "Досі її лише зібрано й перевірено в симуляції, але ще не на приладі.",
 "Stop here": "Далі не можна",
 "Support": "Підтримка",
@@ -444,5 +442,13 @@
 "Probably suitable: Venta ESPHome Firmware": "Імовірно, підходить: {E}",
 "It has been tested on only one AH510. Another device of the same model may be built differently.": "Її перевірено лише на одному AH510. Інший прилад тієї самої моделі може бути влаштований інакше.",
 "So far this is confirmed only for the one device examined: an AH510 with the Venta Original Firmware 1.0.0.6. Other devices of the same model may be built differently.": "Поки що це підтверджено лише для одного дослідженого приладу: AH510 з {M} 1.0.0.6. Інші прилади тієї самої моделі можуть бути влаштовані інакше.",
-"Five steps in the browser.": "П’ять кроків у браузері."
+"Five steps in the browser.": "П’ять кроків у браузері.",
+"<b>In the home network:</b> the firmware reads the saved Wi-Fi data and joins the same Wi-Fi. The device then usually has the same IP address as before. In the router it is called “venta-diagnostic”.": "<b>У домашній мережі:</b> прошивка зчитує збережені дані Wi-Fi і під’єднується до тієї самої мережі. Після цього прилад зазвичай має попередню IP-адресу. У роутері він називається «venta-diagnostic».",
+"<b>If that does not work:</b> after about a minute the hotspot “Venta Diagnostic” opens, password <code>venta-esphome</code>. Connect to it and open <code>http://4.3.2.1</code>.": "<b>Якщо не вдалося:</b> приблизно за хвилину відкриється точка доступу «Venta Diagnostic», пароль <code>venta-esphome</code>. Під’єднайтеся до неї та відкрийте <code>http://4.3.2.1</code>.",
+"<b>Backup with Wi-Fi data:</b> complete copy, only for you. In the home network you enter your Wi-Fi password for it.": "<b>Копія з даними Wi-Fi:</b> повна копія, лише для вас. У домашній мережі для неї потрібно ввести ваш пароль Wi-Fi.",
+"Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>. If the firmware was set up before, it is in the home network right away, without a hotspot.": "Під’єднайтеся до точки доступу «Venta AH510 Setup», пароль <code>venta-esphome</code>. Якщо сторінка не відкрилася, введіть <code>http://4.3.2.1</code>. Якщо прошивку вже налаштовували раніше, вона одразу в домашній мережі, без точки доступу.",
+"Sign in with the same password and take over the Wi-Fi saved in the Venta Original Firmware. One tap is enough. You can also choose another one.": "Увійдіть із тим самим паролем і візьміть мережу Wi-Fi, збережену в {M}. Достатньо одного дотику. Можна вибрати й іншу.",
+"Switch back to your own Wi-Fi and open the page of the device, usually at the same IP address as before. Change the password there and confirm the model.": "Поверніться до своєї мережі Wi-Fi і відкрийте сторінку приладу, зазвичай за попередньою IP-адресою. Змініть там пароль і підтвердьте модель.",
+"Open the page of the device": "Відкрити сторінку приладу",
+"Open the page of the device:": "Відкрийте сторінку приладу:"
 }

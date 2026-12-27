@@ -386,7 +386,6 @@
 "Choose “Add file” and “Upload files” there and upload <code>venta-backup-without-wifi.zip</code> unchanged.": "Alege acolo „Add file” și „Upload files” și încarcă <code>venta-backup-without-wifi.zip</code> nemodificat.",
 "Confirm with “Create repository”.": "Confirmă cu „Create repository”.",
 "Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "Conectează-te la hotspotul „Venta AH510 Setup”, parola <code>venta-esphome</code>. Dacă nu se deschide nicio pagină, introdu <code>http://4.3.2.1</code>.",
-"Connect to the hotspot “Venta Diagnostic”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "Conectează-te la hotspotul „Venta Diagnostic”, parola <code>venta-esphome</code>. Dacă nu se deschide nicio pagină, introdu <code>http://4.3.2.1</code>.",
 "Crash right at the start:": "Blocare chiar la pornire:",
 "Create private repository": "Creează un repository privat",
 "Different memory layout:": "Altă împărțire a memoriei:",
@@ -409,7 +408,6 @@
 "Paste both values there and press “Download & Install” exactly once. Do not unplug the device for about one minute.": "Lipește acolo ambele valori și apasă „Download & Install” o singură dată. Timp de aproximativ un minut nu scoate aparatul din priză.",
 "Press “Start now” to return to the Venta Original Firmware.": "Apasă „Pornește acum” pentru a reveni la {M}.",
 "Provide the backup privately": "Păstrarea copiei în privat",
-"Sign in with the same password, choose the Wi-Fi, change the password and confirm the model.": "Autentifică-te cu aceeași parolă, alege rețeaua Wi-Fi, schimbă parola și confirmă modelul.",
 "So far it has only been built and simulated, not yet tried on any device.": "Până acum a fost doar compilat și simulat, încă neîncercat pe un aparat.",
 "Stop here": "Oprește-te aici",
 "Support": "Compatibilitate",
@@ -444,5 +442,13 @@
 "Probably suitable: Venta ESPHome Firmware": "Probabil potrivit: {E}",
 "It has been tested on only one AH510. Another device of the same model may be built differently.": "A fost testat pe un singur AH510. Alt aparat de același model poate fi construit altfel.",
 "So far this is confirmed only for the one device examined: an AH510 with the Venta Original Firmware 1.0.0.6. Other devices of the same model may be built differently.": "Până acum acest lucru este confirmat doar pentru singurul aparat examinat: un AH510 cu {M} 1.0.0.6. Alte aparate de același model pot fi construite altfel.",
-"Five steps in the browser.": "Cinci pași în browser."
+"Five steps in the browser.": "Cinci pași în browser.",
+"<b>In the home network:</b> the firmware reads the saved Wi-Fi data and joins the same Wi-Fi. The device then usually has the same IP address as before. In the router it is called “venta-diagnostic”.": "<b>În rețeaua de acasă:</b> firmware-ul citește datele Wi-Fi salvate și se conectează la aceeași rețea. Aparatul are apoi de obicei aceeași adresă IP ca înainte. În router se numește „venta-diagnostic”.",
+"<b>If that does not work:</b> after about a minute the hotspot “Venta Diagnostic” opens, password <code>venta-esphome</code>. Connect to it and open <code>http://4.3.2.1</code>.": "<b>Dacă nu merge:</b> după aproximativ un minut se deschide hotspotul „Venta Diagnostic”, parola <code>venta-esphome</code>. Conectează-te la el și deschide <code>http://4.3.2.1</code>.",
+"<b>Backup with Wi-Fi data:</b> complete copy, only for you. In the home network you enter your Wi-Fi password for it.": "<b>Copie cu date Wi-Fi:</b> copie completă, doar pentru tine. În rețeaua de acasă introduci pentru ea parola ta Wi-Fi.",
+"Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>. If the firmware was set up before, it is in the home network right away, without a hotspot.": "Conectează-te la hotspotul „Venta AH510 Setup”, parola <code>venta-esphome</code>. Dacă nu se deschide nicio pagină, introdu <code>http://4.3.2.1</code>. Dacă firmware-ul a mai fost configurat, este direct în rețeaua de acasă, fără hotspot.",
+"Sign in with the same password and take over the Wi-Fi saved in the Venta Original Firmware. One tap is enough. You can also choose another one.": "Autentifică-te cu aceeași parolă și preia rețeaua Wi-Fi salvată în {M}. Este de ajuns o atingere. Poți alege și alta.",
+"Switch back to your own Wi-Fi and open the page of the device, usually at the same IP address as before. Change the password there and confirm the model.": "Revino la rețeaua ta Wi-Fi și deschide pagina aparatului, de obicei la aceeași adresă IP ca înainte. Schimbă acolo parola și confirmă modelul.",
+"Open the page of the device": "Deschide pagina aparatului",
+"Open the page of the device:": "Deschide pagina aparatului:"
 }

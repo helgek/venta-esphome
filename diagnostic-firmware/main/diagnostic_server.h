@@ -3,6 +3,7 @@
 // The only flash write in this firmware is the choice of the Venta Original Firmware for the next start.
 #include "diagnostic_core.h"
 #include "../../esphome/components/venta_panel/captive_dns_b135.h"
+#include "../../esphome/components/venta_panel/wifi_import_b136.h"
 #include <esp_app_desc.h>
 #include <esp_chip_info.h>
 #include <esp_flash.h>
@@ -15,6 +16,8 @@
 #include <esp_secure_boot.h>
 #include <esp_system.h>
 #include <esp_timer.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
 #include <lwip/sockets.h>
 #include <mbedtls/sha256.h>
 #include <array>
@@ -23,7 +26,23 @@
 #include <netinet/tcp.h>
 namespace venta_diag {
 inline constexpr int64_t run_us=int64_t(30)*60*1000000;
-inline constexpr char address[]="4.3.2.1",home[]="http://4.3.2.1";
+inline constexpr char hotspot_address[]="4.3.2.1";
+namespace saved=esphome::venta_panel::wifi_import_b136;
+// The Wi-Fi saved by the Venta Original Firmware. Raw reads only; the values stay in memory and are never shown.
+inline bool saved_wifi(saved::Credentials &c){
+  for(auto *i=esp_partition_find(ESP_PARTITION_TYPE_ANY,ESP_PARTITION_SUBTYPE_ANY,nullptr);i;i=esp_partition_next(i)){
+    const auto *p=esp_partition_get(i);if(p->type!=ESP_PARTITION_TYPE_DATA||p->subtype!=ESP_PARTITION_SUBTYPE_DATA_NVS||p->encrypted)continue;
+    auto from=[p](uint32_t at,uint8_t *out,size_t n){return esp_partition_read(p,at,out,n)==ESP_OK;};
+    if(saved::import(from,p->size,c)==saved::Outcome::Imported){esp_partition_iterator_release(i);return true;}
+  }
+  return false;
+}
+// The address on which this request arrived: the hotspot or the one from the router.
+inline std::string own_address(httpd_req_t *r){
+  sockaddr_in a{};socklen_t n=sizeof(a);char b[20];
+  if(::getsockname(httpd_req_to_sockfd(r),reinterpret_cast<sockaddr*>(&a),&n)!=0||a.sin_family!=AF_INET)return hotspot_address;
+  const uint32_t v=ntohl(a.sin_addr.s_addr);std::snprintf(b,sizeof(b),"%u.%u.%u.%u",unsigned(v>>24),unsigned(v>>16&255),unsigned(v>>8&255),unsigned(v&255));return b;
+}
 inline Facts facts;
 inline std::atomic<bool> busy{false},leave{false};
 inline const char *page_data=nullptr;inline size_t page_size=0;
@@ -85,17 +104,34 @@ inline int64_t left_us(){return std::max<int64_t>(0,run_us-esp_timer_get_time())
 inline bool time_to_leave(){return facts.can_return&&!busy&&(leave||!left_us());}
 
 inline esp_err_t go(httpd_req_t *r,const char *to){
-  char b[60];std::snprintf(b,sizeof(b),"%s%s",home,to);httpd_resp_set_status(r,"302 Found");httpd_resp_set_hdr(r,"Location",b);httpd_resp_set_hdr(r,"Cache-Control","no-store");return httpd_resp_send(r,"",0);
+  const std::string b="http://"+own_address(r)+to;httpd_resp_set_status(r,"302 Found");httpd_resp_set_hdr(r,"Location",b.c_str());httpd_resp_set_hdr(r,"Cache-Control","no-store");return httpd_resp_send(r,"",0);
 }
 inline std::string header(httpd_req_t *r,const char *n){char b[80]{};return httpd_req_get_hdr_value_str(r,n,b,sizeof(b))==ESP_OK?b:"";}
-inline std::string body_model(httpd_req_t *r){
-  char b[200]{};size_t n=0;if(r->content_len>=sizeof(b))return {};
+struct Form {std::string model,key;~Form(){volatile char *p=key.data();for(size_t i=0;i<key.size();++i)p[i]=0;}};
+inline std::string field(std::string_view s,std::string_view name){
+  while(!s.empty()){
+    const auto part=s.substr(0,s.find('&'));s=part.size()<s.size()?s.substr(part.size()+1):std::string_view{};
+    if(part.size()<=name.size()||part.substr(0,name.size())!=name||part[name.size()]!='=')continue;
+    const auto v=part.substr(name.size()+1);std::string o;
+    for(size_t i=0;i<v.size();++i){
+      if(v[i]=='%'&&i+2<v.size()){char h[3]={v[i+1],v[i+2],0};const long c=std::strtol(h,nullptr,16);o+=c?char(c):'?';i+=2;}
+      else o+=v[i]=='+'?' ':v[i];}
+    return o;
+  }
+  return {};
+}
+inline Form form(httpd_req_t *r){
+  char b[400]{};size_t n=0;if(r->content_len>=sizeof(b))return {};
   while(n<r->content_len){const int k=httpd_req_recv(r,b+n,r->content_len-n);if(k<=0)return {};n+=size_t(k);}
-  std::string o;std::string_view s(b,n);if(s.substr(0,6)!="model=")return {};s=s.substr(6,s.find('&')==s.npos?s.npos:s.find('&')-6);
-  for(size_t i=0;i<s.size();++i){
-    if(s[i]=='%'&&i+2<s.size()){char h[3]={s[i+1],s[i+2],0};const long v=std::strtol(h,nullptr,16);o+=v?char(v):'?';i+=2;}
-    else o+=s[i]=='+'?' ':s[i];}
-  return clean(o);
+  return {clean(field({b,n},"model")),field({b,n},"key")};
+}
+// In the home network every device can open the page. The copy with the Wi-Fi password is therefore only
+// handed to somebody who already knows that password. The hotspot admits one guest and needs no question.
+inline bool knows_wifi(const std::string &key){
+  saved::Credentials c;if(!saved_wifi(c))return false;
+  unsigned diff=key.size()!=std::strlen(c.password.data());
+  for(size_t i=0;i<key.size()&&i<c.password.size();++i)diff|=unsigned(uint8_t(key[i])^uint8_t(c.password[i]));
+  return !diff;
 }
 inline esp_err_t backup(httpd_req_t *r,bool with_wifi){
   httpd_resp_set_type(r,"application/zip");httpd_resp_set_hdr(r,"Cache-Control","no-store");
@@ -113,9 +149,9 @@ inline esp_err_t backup(httpd_req_t *r,bool with_wifi){
   return httpd_resp_send_chunk(r,nullptr,0);
 }
 inline esp_err_t handle(httpd_req_t *r){
-  const std::string host=header(r,"Host");std::string path=r->uri;path=path.substr(0,path.find('?'));
+  const std::string host=header(r,"Host"),address=own_address(r);std::string path=r->uri;path=path.substr(0,path.find('?'));
   if(r->method==HTTP_GET){
-    if(host!=address){return go(r,esphome::venta_panel::captive_dns_b135::sign_in_window(host,path)?"/open":"/");}
+    if(host!=address){return go(r,address==hotspot_address&&esphome::venta_panel::captive_dns_b135::sign_in_window(host,path)?"/open":"/");}
     if(path=="/state"){
       char b[330];std::snprintf(b,sizeof(b),"{\"way_back\":%s,\"minutes\":%d,\"ah510\":%s,\"chip\":\"%s\",\"flash_mb\":%lu,\"version\":\"%s\"}",facts.can_return?"true":"false",int((left_us()+59999999)/60000000),ah510_layout(facts.parts)?"true":"false",chip_name(facts.chip_model),(unsigned long)(facts.flash_bytes>>20),facts.own_version.c_str());
       httpd_resp_set_type(r,"application/json");httpd_resp_set_hdr(r,"Cache-Control","no-store");return httpd_resp_sendstr(r,b);
@@ -125,13 +161,14 @@ inline esp_err_t handle(httpd_req_t *r){
     return httpd_resp_send(r,page_data,ssize_t(page_size));
   }
   // Other pages in the same browser must not be able to start anything.
-  if(host!=address||header(r,"Origin")!=home){httpd_resp_set_status(r,"403 Forbidden");return httpd_resp_sendstr(r,"");}
+  if(host!=address||header(r,"Origin")!="http://"+address){httpd_resp_set_status(r,"403 Forbidden");return httpd_resp_sendstr(r,"");}
   if(path=="/return"){
     if(!facts.can_return){httpd_resp_set_status(r,"409 Conflict");return httpd_resp_sendstr(r,"");}
     const auto e=httpd_resp_sendstr(r,"ok");leave=true;return e;
   }
   if(path!="/report"&&path!="/backup/without-wifi"&&path!="/backup/with-wifi"){httpd_resp_set_status(r,"404 Not Found");return httpd_resp_sendstr(r,"");}
-  facts.model=body_model(r);
+  const Form f=form(r);facts.model=f.model;
+  if(path=="/backup/with-wifi"&&address!=hotspot_address&&!knows_wifi(f.key)){vTaskDelay(pdMS_TO_TICKS(1000));return go(r,"/?key=wrong");}
   if(path=="/report"){
     const auto t=report(facts);httpd_resp_set_type(r,"text/markdown; charset=utf-8");httpd_resp_set_hdr(r,"Cache-Control","no-store");httpd_resp_set_hdr(r,"Content-Disposition","attachment; filename=\"venta-technical-report.md\"");
     return httpd_resp_send(r,t.data(),ssize_t(t.size()));

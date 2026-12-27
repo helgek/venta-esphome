@@ -386,7 +386,6 @@
 "Choose “Add file” and “Upload files” there and upload <code>venta-backup-without-wifi.zip</code> unchanged.": "Escolha aí «Add file» e «Upload files» e carregue <code>venta-backup-without-wifi.zip</code> sem o alterar.",
 "Confirm with “Create repository”.": "Confirme com «Create repository».",
 "Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "Ligue-se ao hotspot «Venta AH510 Setup», palavra-passe <code>venta-esphome</code>. Se não abrir nenhuma página, introduza <code>http://4.3.2.1</code>.",
-"Connect to the hotspot “Venta Diagnostic”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "Ligue-se ao hotspot «Venta Diagnostic», palavra-passe <code>venta-esphome</code>. Se não abrir nenhuma página, introduza <code>http://4.3.2.1</code>.",
 "Crash right at the start:": "Falha logo no arranque:",
 "Create private repository": "Criar repositório privado",
 "Different memory layout:": "Memória dividida de outra forma:",
@@ -409,7 +408,6 @@
 "Paste both values there and press “Download & Install” exactly once. Do not unplug the device for about one minute.": "Cole aí os dois valores e prima «Download & Install» uma única vez. Durante cerca de um minuto, não desligue a ficha.",
 "Press “Start now” to return to the Venta Original Firmware.": "Prima «Iniciar agora» para voltar ao {M}.",
 "Provide the backup privately": "Guardar a cópia em privado",
-"Sign in with the same password, choose the Wi-Fi, change the password and confirm the model.": "Inicie sessão com a mesma palavra-passe, escolha a rede Wi-Fi, altere a palavra-passe e confirme o modelo.",
 "So far it has only been built and simulated, not yet tried on any device.": "Até agora foi apenas compilado e simulado, ainda não foi experimentado em nenhum aparelho.",
 "Stop here": "Pare aqui",
 "Support": "Compatibilidade",
@@ -444,5 +442,13 @@
 "Probably suitable: Venta ESPHome Firmware": "Provavelmente adequado: {E}",
 "It has been tested on only one AH510. Another device of the same model may be built differently.": "Foi testado num único AH510. Outro aparelho do mesmo modelo pode ser construído de outra forma.",
 "So far this is confirmed only for the one device examined: an AH510 with the Venta Original Firmware 1.0.0.6. Other devices of the same model may be built differently.": "Até agora isto só está confirmado para o único aparelho examinado: um AH510 com o {M} 1.0.0.6. Outros aparelhos do mesmo modelo podem ser construídos de outra forma.",
-"Five steps in the browser.": "Cinco passos no navegador."
+"Five steps in the browser.": "Cinco passos no navegador.",
+"<b>In the home network:</b> the firmware reads the saved Wi-Fi data and joins the same Wi-Fi. The device then usually has the same IP address as before. In the router it is called “venta-diagnostic”.": "<b>Na rede doméstica:</b> o firmware lê os dados Wi-Fi guardados e liga-se à mesma rede. Depois, o aparelho tem normalmente o mesmo endereço IP de antes. No router chama-se «venta-diagnostic».",
+"<b>If that does not work:</b> after about a minute the hotspot “Venta Diagnostic” opens, password <code>venta-esphome</code>. Connect to it and open <code>http://4.3.2.1</code>.": "<b>Se isso não funcionar:</b> após cerca de um minuto abre-se o hotspot «Venta Diagnostic», palavra-passe <code>venta-esphome</code>. Ligue-se a ele e abra <code>http://4.3.2.1</code>.",
+"<b>Backup with Wi-Fi data:</b> complete copy, only for you. In the home network you enter your Wi-Fi password for it.": "<b>Cópia com dados Wi-Fi:</b> cópia completa, só para si. Na rede doméstica, introduza para isso a sua palavra-passe Wi-Fi.",
+"Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>. If the firmware was set up before, it is in the home network right away, without a hotspot.": "Ligue-se ao hotspot «Venta AH510 Setup», palavra-passe <code>venta-esphome</code>. Se não abrir nenhuma página, introduza <code>http://4.3.2.1</code>. Se o firmware já tiver sido configurado, está logo na rede doméstica, sem hotspot.",
+"Sign in with the same password and take over the Wi-Fi saved in the Venta Original Firmware. One tap is enough. You can also choose another one.": "Inicie sessão com a mesma palavra-passe e use a rede Wi-Fi guardada no {M}. Basta um toque. Também pode escolher outra.",
+"Switch back to your own Wi-Fi and open the page of the device, usually at the same IP address as before. Change the password there and confirm the model.": "Volte à sua rede Wi-Fi e abra a página do aparelho, normalmente no mesmo endereço IP de antes. Altere aí a palavra-passe e confirme o modelo.",
+"Open the page of the device": "Abrir a página do aparelho",
+"Open the page of the device:": "Abra a página do aparelho:"
 }

@@ -21,11 +21,12 @@ function draw(){
   if(location.pathname==='/open'){
     const o=w.open;app.innerHTML=head+`<section><h2>${o[0]}</h2><ol><li>${o[1]}</li><li>${o[2]}</li><li>${o[3]}</li></ol><p><input id="address" readonly value="http://4.3.2.1" aria-label="http://4.3.2.1"></p><button class="main" id="copy">${o[4]}</button><p class="dim">${o[5]}</p></section>`;
     document.getElementById('copy').onclick=e=>{const a=document.getElementById('address');a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}e.target.textContent=ok?o[6]:o[7]};
-  }else if(gone)app.innerHTML=head+`<section role="status"><h2>${w.gone}</h2><p>${w.gone2}</p></section>`;
+  }else if(gone)app.innerHTML=head+`<section role="status"><h2>${w.gone}</h2>${location.hostname==='4.3.2.1'?`<p>${w.gone2}</p>`:''}</section>`;
   else{
-    const f=(to,name,text,label,main)=>`<form method="post" action="${to}"><h2>${name}</h2><p class="dim">${text}</p><input type="hidden" name="model"><button${main?' class="main"':''}>${label}</button></form>`;
+    const home=location.hostname!=='4.3.2.1',wrong=location.search==='?key=wrong',ask=home?`<label for="key">${w.key}</label><input id="key" name="key" type="password" autocomplete="off" maxlength="64">${wrong?`<p role="alert"><b>${w.wrong}</b></p>`:''}<p></p>`:'';
+    const f=(to,name,text,label,main,extra='')=>`<form method="post" action="${to}"><h2>${name}</h2><p class="dim">${text}</p><input type="hidden" name="model">${extra}<button${main?' class="main"':''}>${label}</button></form>`;
     app.innerHTML=head+`<p>${w.intro}</p><section><label for="model">1. ${w.model}</label><input id="model" maxlength="31" autocomplete="off" placeholder="AH550" value="${E(model)}"></section>
-<section><h2>2. ${w.load}</h2><p>${w.wait}</p>${f('/backup/without-wifi',w.without,w.without2,w.get,1)}${f('/backup/with-wifi',w.with,w.with2,w.get)}${f('/report',w.report,w.report2,w.get)}</section>
+<section><h2>2. ${w.load}</h2><p>${w.wait}</p>${f('/backup/without-wifi',w.without,w.without2,w.get,1)}${f('/backup/with-wifi',w.with,w.with2,w.get,0,ask)}${f('/report',w.report,w.report2,w.get)}</section>
 <section><h2>3. ${w.back}</h2><p id="left"></p><button id="return">${w.start}</button></section><p class="dim" id="info"></p>`;
     document.getElementById('model').oninput=e=>{model=e.target.value};
     for(const x of document.forms)x.onsubmit=()=>{x.elements.model.value=model};

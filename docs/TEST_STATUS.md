@@ -2,7 +2,7 @@
 
 As of 27 December 2026, version 1.0.0 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. **Version 1.0.0 itself has not run on any device yet**. The state of the diagnostic firmware is in the table. A run of several days has not been completed.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. **Version 1.0.0 itself has not run on any device yet**. The diagnostic firmware 1.0.0 has. A run of several days has not been completed.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -26,9 +26,11 @@ As of 27 December 2026, version 1.0.0 (development version B138). One device: Ve
 | Key lock with two variants, check of a fixed address without a false alarm | | ✓ |
 | Unknown device or version: locks and report | | ✓ |
 | Comparing an uploaded backup with the device | | ✓ |
-| Venta Diagnostic Firmware: technical report, backups, return | | ✓ |
+| Venta Diagnostic Firmware 1.0.0: hotspot and use reported by the owner as working without problems | ✓ | |
+| Venta Diagnostic Firmware 1.0.1: connection to the home network | | ✓ |
+| Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
 Reported by the owner as working, without a separate record for each function: switch-off timer, key lock (earlier form), quiet Automatic, correction of the readings.
 
-Open: continuing after the water really ran out and was refilled, the transfer from an `https` address, restoring a backup by cable, any other device.
+Open: continuing after the water really ran out and was refilled, restoring a backup by cable, any other device.

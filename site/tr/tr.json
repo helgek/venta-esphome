@@ -386,7 +386,6 @@
 "Choose “Add file” and “Upload files” there and upload <code>venta-backup-without-wifi.zip</code> unchanged.": "Orada “Add file” ve “Upload files” seçeneklerini seçin ve <code>venta-backup-without-wifi.zip</code> dosyasını değiştirmeden yükleyin.",
 "Confirm with “Create repository”.": "“Create repository” ile onaylayın.",
 "Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "“Venta AH510 Setup” erişim noktasına bağlanın, parola <code>venta-esphome</code>. Sayfa açılmazsa <code>http://4.3.2.1</code> yazın.",
-"Connect to the hotspot “Venta Diagnostic”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>.": "“Venta Diagnostic” erişim noktasına bağlanın, parola <code>venta-esphome</code>. Sayfa açılmazsa <code>http://4.3.2.1</code> yazın.",
 "Crash right at the start:": "Hemen başlangıçta çökme:",
 "Create private repository": "Özel depo oluştur",
 "Different memory layout:": "Farklı bellek düzeni:",
@@ -409,7 +408,6 @@
 "Paste both values there and press “Download & Install” exactly once. Do not unplug the device for about one minute.": "İki değeri de oraya yapıştırın ve “Download & Install” düğmesine tam bir kez basın. Yaklaşık bir dakika fişi çekmeyin.",
 "Press “Start now” to return to the Venta Original Firmware.": "{M} yazılımına dönmek için “Şimdi başlat” düğmesine basın.",
 "Provide the backup privately": "Yedeği özel olarak yüklemek",
-"Sign in with the same password, choose the Wi-Fi, change the password and confirm the model.": "Aynı parolayla oturum açın, Wi-Fi ağını seçin, parolayı değiştirin ve modeli onaylayın.",
 "So far it has only been built and simulated, not yet tried on any device.": "Şimdiye kadar yalnızca derlendi ve simüle edildi, henüz hiçbir cihazda denenmedi.",
 "Stop here": "Burada durun",
 "Support": "Destek",
@@ -444,5 +442,13 @@
 "Probably suitable: Venta ESPHome Firmware": "Muhtemelen uygun: {E}",
 "It has been tested on only one AH510. Another device of the same model may be built differently.": "Yalnızca tek bir AH510’da test edildi. Aynı modelden başka bir cihaz farklı yapıda olabilir.",
 "So far this is confirmed only for the one device examined: an AH510 with the Venta Original Firmware 1.0.0.6. Other devices of the same model may be built differently.": "Bu, şimdiye kadar yalnızca incelenen tek cihaz için doğrulandı: {M} 1.0.0.6 yüklü bir AH510. Aynı modelden başka cihazlar farklı yapıda olabilir.",
-"Five steps in the browser.": "Tarayıcıda beş adım."
+"Five steps in the browser.": "Tarayıcıda beş adım.",
+"<b>In the home network:</b> the firmware reads the saved Wi-Fi data and joins the same Wi-Fi. The device then usually has the same IP address as before. In the router it is called “venta-diagnostic”.": "<b>Ev ağında:</b> yazılım kayıtlı Wi-Fi verilerini okur ve aynı Wi-Fi ağına bağlanır. Cihaz sonrasında genellikle önceki IP adresini kullanır. Yönlendiricide adı “venta-diagnostic” olur.",
+"<b>If that does not work:</b> after about a minute the hotspot “Venta Diagnostic” opens, password <code>venta-esphome</code>. Connect to it and open <code>http://4.3.2.1</code>.": "<b>Bu işe yaramazsa:</b> yaklaşık bir dakika sonra “Venta Diagnostic” erişim noktası açılır, parola <code>venta-esphome</code>. Ona bağlanın ve <code>http://4.3.2.1</code> adresini açın.",
+"<b>Backup with Wi-Fi data:</b> complete copy, only for you. In the home network you enter your Wi-Fi password for it.": "<b>Wi-Fi verileriyle yedek:</b> tam kopya, yalnızca sizin için. Ev ağında bunun için Wi-Fi parolanızı girersiniz.",
+"Connect to the hotspot “Venta AH510 Setup”, password <code>venta-esphome</code>. If no page opens, enter <code>http://4.3.2.1</code>. If the firmware was set up before, it is in the home network right away, without a hotspot.": "“Venta AH510 Setup” erişim noktasına bağlanın, parola <code>venta-esphome</code>. Sayfa açılmazsa <code>http://4.3.2.1</code> yazın. Yazılım daha önce kurulduysa erişim noktası olmadan doğrudan ev ağındadır.",
+"Sign in with the same password and take over the Wi-Fi saved in the Venta Original Firmware. One tap is enough. You can also choose another one.": "Aynı parolayla oturum açın ve {M} içinde kayıtlı Wi-Fi ağını kullanın. Tek dokunuş yeterlidir. Başka bir ağ da seçebilirsiniz.",
+"Switch back to your own Wi-Fi and open the page of the device, usually at the same IP address as before. Change the password there and confirm the model.": "Kendi Wi-Fi ağınıza dönün ve cihazın sayfasını açın, genellikle önceki IP adresindedir. Orada parolayı değiştirin ve modeli onaylayın.",
+"Open the page of the device": "Cihazın sayfasını aç",
+"Open the page of the device:": "Cihazın sayfasını açın:"
 }

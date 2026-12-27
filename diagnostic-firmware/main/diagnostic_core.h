@@ -93,6 +93,23 @@ inline std::string manifest(const Facts &f,bool with_wifi,const char *sha){
       (unsigned long)p.address,(unsigned long)p.size,yes(p.encrypted),yes(with_wifi||shared_part(p)),yes(p.original),yes(p.own));o+=b;first=false;}
   return o+"]}\n";
 }
+// Home network first, the hotspot only when that does not work. After the change it stays with the hotspot,
+// because searching for the home network would disturb a download there.
+class Route {
+ public:
+  static constexpr uint32_t first_ms=45000,lost_ms=60000;
+  explicit Route(bool saved=false):home_(saved){}
+  bool home()const{return home_;}
+  // True once, when the hotspot has to open.
+  bool tick(bool connected,uint32_t now){
+    if(!home_)return false;
+    if(connected){seen_=true;since_=now;return false;}
+    if(uint32_t(now-since_)<(seen_?lost_ms:first_ms))return false;
+    home_=false;return true;
+  }
+ private:
+  bool home_,seen_=false;uint32_t since_=0;
+};
 // Which slot ran before this firmware? Each selection entry holds a counter; ours is the highest one.
 struct Select {uint32_t seq;uint8_t label[20];uint32_t state,crc;};
 static_assert(sizeof(Select)==32);

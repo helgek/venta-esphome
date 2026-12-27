@@ -7,11 +7,12 @@ For devices that the Venta ESPHome Firmware does not support yet. It only create
 ## What it does
 
 1. First step after the start: find the program that ran before (older entry of the start selection, then the factory slot, then any other complete program), verify it completely and select it for the next start. This is the only flash write. From then on every restart, crash or power cut leads back.
-2. Open the hotspot "Venta Diagnostic" (password `venta-esphome`, one guest at a time, `http://4.3.2.1`). It never joins a home network.
+2. Read the Wi-Fi saved by the Venta Original Firmware (raw flash reads, nothing is changed or shown) and join it. The MAC address stays the same, so the router normally hands out the same IP address; the name in the router is `venta-diagnostic`.
+   Without readable data, without a connection within 45 seconds, or after 60 seconds without the network it opens the hotspot "Venta Diagnostic" instead (password `venta-esphome`, one guest at a time, `http://4.3.2.1`) and stays with it.
 3. Offer three downloads: backup without Wi-Fi data, backup with Wi-Fi data, technical report only. The page has 11 languages.
 4. Restart after "Start now", or after 30 minutes. A running download is finished first.
 
-If there is no complete original program, nothing is selected, the firmware stays, and the page and the report say so. The firmware touches no pins and never opens the saved settings.
+If there is no complete original program, nothing is selected, the firmware stays, and the page and the report say so. The firmware touches no pins and never changes the saved settings. Of these it uses only the name and password of the Wi-Fi.
 
 ## Backups
 
@@ -26,6 +27,7 @@ A program can itself contain fixed secrets. The backup must therefore stay priva
 - It runs only on the ESP32. Other chips need their own build.
 - Flash up to 16 MB is read; the image itself is built for 4 MB. Larger flash and flash encryption have only been simulated or reviewed, not tried.
 - If it crashes before step 1 is finished, the device keeps restarting.
+- In the home network every device can open the page for up to 30 minutes and load the report and the backup without Wi-Fi data. The backup with Wi-Fi data needs the Wi-Fi password there. The connection is not encrypted (http).
 - The hotspot password is public. One guest at a time reduces the risk that someone nearby loads the backup with Wi-Fi data; it does not remove it.
 
 ## Build and test
@@ -35,4 +37,4 @@ diagnostic-firmware/tests/run.sh [own memory copy]     # needs root for its own 
 tools/build_diagnostic.sh
 ```
 
-It uses `esphome/venta_backup_export.h`, `esphome/web/b136/portal.json` and `captive_dns*_b135.h` from `esphome/components/venta_panel/`; the tests also use `esphome/tests/device_sim/`.
+It uses `esphome/venta_backup_export.h`, `esphome/web/b136/portal.json` and `captive_dns*_b135.h`, `wifi_import_b136.h` from `esphome/components/venta_panel/`; the tests also use `esphome/tests/device_sim/`.

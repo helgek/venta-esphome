@@ -35,9 +35,14 @@ int main(int argc,char**argv){
   sim::run_at=sim::boot_at=uint32_t(std::strtoul(argv[2],nullptr,0));std::strcpy(sim::own.version,"test");
   if(const char *u=std::getenv("SIM_UPTIME"))sim::uptime=std::atoll(u)*1000000;
   std::ifstream pf(argv[3]);static std::string page(std::istreambuf_iterator<char>(pf),{});
+  using venta_diag::Route;Route none(false),never(true),lost(true);
+  const bool route=!none.tick(false,99999)&&!never.tick(false,44999)&&never.home()&&never.tick(false,45000)&&!never.home()&&!never.tick(false,200000)&&
+    !lost.tick(true,40000)&&!lost.tick(false,99999)&&lost.home()&&lost.tick(false,100000);
+  venta_diag::saved::Credentials wifi;const bool found=venta_diag::saved_wifi(wifi);
+  std::printf("route=%d saved=%d name=%s key=%d\n",route,found,std::getenv("SIM_SHOW")?wifi.ssid.data():"",int(std::strlen(wifi.password.data())));std::fflush(stdout);
   venta_diag::begin();venta_diag::page_data=page.data();venta_diag::page_size=page.size();if(!venta_diag::serve())return 3;
   std::printf("next=0x%x writes=%d\n",sim::boot_at,sim::boots.load());std::fflush(stdout);
-  const int s=::socket(AF_INET,SOCK_STREAM,0);int y=1;setsockopt(s,SOL_SOCKET,SO_REUSEADDR,&y,sizeof(y));sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(80);a.sin_addr.s_addr=inet_addr("4.3.2.1");
+  const int s=::socket(AF_INET,SOCK_STREAM,0);int y=1;setsockopt(s,SOL_SOCKET,SO_REUSEADDR,&y,sizeof(y));sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(80);a.sin_addr.s_addr=INADDR_ANY;
   if(::bind(s,reinterpret_cast<sockaddr*>(&a),sizeof(a))||::listen(s,16)){std::perror("bind");return 4;}
   std::thread([s]{for(;;){const int c=::accept(s,nullptr,nullptr);if(c>=0)std::thread(one_request,c).detach();}}).detach();
   std::printf("ready\n");std::fflush(stdout);

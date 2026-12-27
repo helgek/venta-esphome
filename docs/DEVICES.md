@@ -6,7 +6,7 @@
 
 ## Any other Venta device, probably with an ESP32
 
-Begin with the [Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md). It touches no pins, creates the technical report and the backups, and then returns to the Venta Original Firmware. It also works with additional functions such as an air purifier, and is the basis for the [analysis](ANALYSIS.md). So far it has only been simulated, not started on any device.
+Begin with the [Venta Diagnostic Firmware](DIAGNOSTIC_FIRMWARE.md). It touches no pins, creates the technical report and the backups, and then returns to the Venta Original Firmware. It also works with additional functions such as an air purifier, and is the basis for the [analysis](ANALYSIS.md). Version 1.0.0 ran on one AH510; it has not been tried on any other model.
 
 ## If the Venta ESPHome Firmware runs on another device
 
