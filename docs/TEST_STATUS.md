@@ -2,7 +2,7 @@
 
 As of 27 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. For version 1.0.1 only joining the saved Wi-Fi has been confirmed so far; the other points come from earlier builds. A run of several days has not been completed.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds. A run of several days has not been completed.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
