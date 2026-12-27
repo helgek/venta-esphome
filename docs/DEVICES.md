@@ -32,7 +32,7 @@ Derived from the source and from the Venta Original Firmware 1.0.0.6. **Not test
 
 1. **Report it** with the [form](https://github.com/helgek/venta-esphome/issues/new/choose): model on the label, version, keys and symbols, number of fan speeds. English or German.
 2. **Contribute information.** Photos of the display help. Photos of the circuit board only if the device is open anyway; unplug it first.
-3. **Analyse the program**, yourself with Claude or with private help: [Your model is not supported yet?](ANALYSIS.md)
+3. **Have the backup analysed** in your own private repository, automatically on GitHub: [Your model is not supported yet?](ANALYSIS.md)
 4. **Test together.** Only when fan, protective signals and way back are understood for your model does a short trial follow. You decide whether you take part.
 
 Please never upload firmware or backups to a public place, and cover serial number, MAC address and Wi-Fi names.
@@ -46,4 +46,4 @@ Please never upload firmware or backups to a public place, and cover serial numb
 - Sensor type and address
 - Behaviour when the upper part is removed, observed on the device in a supervised short run
 
-The technical report answers the first two points and shows whether display and sensor answer.
+The technical report answers the first two points and shows whether display and sensor answer. The analysis answers most of the others. How a model is then added: [NEW_DEVICE.md](NEW_DEVICE.md).

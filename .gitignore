@@ -8,3 +8,7 @@ site/setup.html
 *.elf
 *.zip
 secrets.yaml
+# Results of a trial run of the analysis, they hold the program of Venta
+analysis-template/analysis/
+analysis-template/findings/
+analysis-template/work/

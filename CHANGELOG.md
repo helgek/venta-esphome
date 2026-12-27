@@ -11,6 +11,6 @@ First public version, development version B138. Supported device: Venta AH510, i
 - Switch-off timer, quiet Automatic, key lock, correction of the readings, fixed IP address
 - Running time of 30 minutes, 24 hours or permanent, with return to the Venta Original Firmware, also by a button in Home Assistant
 - Backup, technical report, locked controls on unknown devices
-- Prepared private workplace to analyse devices that are not supported yet
+- Backups of devices that are not supported yet are analysed automatically in a private repository of the owner, with Ghidra
 
 What has been tested on a device is listed in the [test status](https://github.com/helgek/venta-esphome/blob/main/docs/TEST_STATUS.md).

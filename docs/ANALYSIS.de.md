@@ -2,31 +2,24 @@
 
 [English](ANALYSIS.md)
 
-Jedes Venta-Gerät mit WLAN, dessen Venta Original Firmware die Venta ESPHome Firmware laden kann, kann eine Sicherung und einen technischen Bericht liefern, auch Geräte mit zusätzlichen Funktionen wie einem Luftreiniger. **Lass die Bedienung gesperrt**: Der Lüfterschutz ist für dein Modell nicht geprüft.
+Mit einer Sicherung deines Geräts lässt sich herausfinden, was für dein Modell fehlt. Du brauchst ein kostenloses GitHub-Konto.
 
-Für beide Wege brauchst du ein kostenloses GitHub-Konto und zwei Dateien von der Weboberfläche deines Geräts:
-
-| Datei | Wofür |
-|---|---|
-| **Sicherung: nur das Programm** (`venta-original-app.zip`) | für die Analyse. Enthält keine WLAN-Daten und keine Einstellungen |
-| **Technischer Bericht** | Chip, Speicheraufteilung, Rückweg |
-
-Lade außerdem **Sicherung: komplett, mit deinen Einstellungen** herunter und bewahre sie zu Hause auf. Sie ist für die Wiederherstellung deines eigenen Geräts, kann dein WLAN-Passwort enthalten und gehört nie auf GitHub, auch nicht in ein privates Repository.
-
-## Selbst analysieren
-
-Die [Vorlage](https://github.com/helgek/venta-esphome-analysis/blob/main/README.de.md) ist ein vorbereiteter Arbeitsplatz: Werkzeuge, Aufgabe für Claude und ein Formular für die Ergebnisse. Du legst deine eigene private Kopie an, lädst die zwei Dateien hoch und startest die vorbereitete Aufgabe. Für die Analyse mit Claude brauchst du einen bezahlten Claude-Tarif mit Claude Code. Die Werkzeuge gehen auch ohne Claude.
-
-**[Vorlage öffnen und den Schritten folgen](https://github.com/helgek/venta-esphome-analysis/blob/main/README.de.md#1-private-kopie-anlegen)**
+1. **Sicherung:** Die Diagnosefirmware von der [Installationsseite](https://helgek.github.io/venta-esphome/setup.html) erstellt sie. Sie steuert nichts an deinem Gerät.
+2. **Privates Repository:** [Mit einem Klick anlegen](https://github.com/new?template_owner=helgek&template_name=venta-esphome-analysis&name=my-venta&visibility=private) und die Sicherung dort hochladen, am besten die Datei **ohne WLAN-Daten**.
+3. **Analyse:** startet auf GitHub von selbst, mit Ghidra. Nach etwa drei Minuten steht das Ergebnis in den Issues deines Repositorys.
+4. **Unterstützung:** Je nach Ergebnis wird die bestehende Firmware erweitert, oder dein Modell bekommt eine eigene. Siehe [So kommt ein neues Gerät dazu](NEW_DEVICE.md) (englisch).
 
 ## Privat um Hilfe bitten
 
-Lege dieselbe private Kopie an, lade die zwei Dateien hoch und lade `helgek` ein. Danach sprecht ihr in den Issues deiner Kopie, die nur ihr beide lesen könnt. Niemand braucht eine E-Mail-Adresse oder Telefonnummer.
+Im Ergebnis stehen zwei Links: Mit dem einen lädst du `helgek` in dein privates Repository ein, mit dem anderen meldest du das Gerät, die Fakten sind schon ausgefüllt. Danach sprechen wir in den Issues deines Repositorys, die nur du und die Eingeladenen lesen können. Niemand braucht eine E-Mail-Adresse oder Telefonnummer.
 
-**[Vorlage öffnen und den Schritten folgen](https://github.com/helgek/venta-esphome-analysis/blob/main/README.de.md#privat-um-hilfe-bitten)**
+## Selbst analysieren
 
-## Wie geht es weiter?
+Im Ergebnis steht auch ein Link, der die offenen Fragen an Claude übergibt. Dafür brauchst du einen bezahlten Claude-Tarif mit Claude Code. Jedes andere Werkzeug geht auch: Das Programm liegt als C-Text in deinem Repository.
 
-Die Ergebnisse zeigen, ob Display, Sensor und Lüfter wie beim AH510 angeschlossen sind. Erst wenn Lüfter, Schutzsignale und Rückweg verstanden sind, folgt ein kurzer beaufsichtigter Versuch, und du entscheidest, ob du mitmachst. Unterstützung für ein Modell ist nicht versprochen.
+## Gut zu wissen
 
-Die Venta Original Firmware gehört Venta. Veröffentliche sie nie, weder als Datei noch als zurückübersetzten Programmcode.
+- Unterstützung für ein Modell ist nicht versprochen.
+- Das Programm gehört Venta. Veröffentliche weder die Sicherung noch das zurückübersetzte Programm.
+- **Sicherung mit WLAN-Daten:** Wen du einlädst, der kann dein WLAN-Passwort lesen, und hochgeladene Dateien bleiben im Verlauf.
+- Bewahre die Sicherung mit WLAN-Daten auch zu Hause auf. Sie ist für die Wiederherstellung deines eigenen Geräts.

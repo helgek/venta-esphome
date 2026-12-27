@@ -35,4 +35,5 @@ If it says "not available", do not unplug and [ask for help](https://github.com/
 - The controls work in your home network without a login. Protected areas (Wi-Fi, backups, firmware, password) need the password. Change the default password `venta-esphome`.
 - The page uses HTTP without encryption, and the ESPHome page on port 8080 has no password. Use the device only in a network you trust and never make it reachable from the internet.
 - The connection to Home Assistant is encrypted. Each device has its own key.
-- A backup **with settings** contains your Wi-Fi password in readable form. Never upload it anywhere, not even into a private repository. The file "program only" contains no settings, but the program belongs to Venta: never publish it. For an [analysis](ANALYSIS.md) it may only be used in a private repository.
+- A backup **with settings** contains your Wi-Fi password in readable form. Keep it at home. For an [analysis](ANALYSIS.md) the backup without Wi-Fi data is enough; if you upload the other one to your private repository, everyone you invite can read the password.
+- Every backup contains the program of Venta. Never publish one.

@@ -23,6 +23,9 @@ body:
   - type: textarea
     id: report
     attributes: {label: 'Technical report / Technischer Bericht', description: 'Only if you have already tried the Venta ESPHome Firmware: Settings, "Create a technical report". It contains no passwords.', render: markdown}
+  - type: textarea
+    id: findings
+    attributes: {label: 'Result of the analysis / Ergebnis der Analyse', description: 'Filled in by the link in your private analysis repository. Facts only, no program code. / Wird vom Link in deinem privaten Analyse-Repository ausgefüllt. Nur Fakten, kein Programmcode.', render: text}
   - type: dropdown
     id: help
     attributes:
