@@ -483,5 +483,6 @@
 "Once the Venta ESPHome Firmware is running, you report on GitHub what works. The form is partly filled in.": "După ce {E} funcționează, raportezi pe GitHub ce merge. Formularul este completat parțial.",
 "Report": "Raport",
 "For an already supported device with the same firmware version, you can likely install the Venta ESPHome Firmware directly. For other devices, you should only install the Venta Diagnostic Firmware first.": "Pe un aparat deja acceptat, cu aceeași versiune de firmware, poți probabil să instalezi direct {E}. Pe alte aparate ar trebui să instalezi mai întâi doar Venta Diagnostic Firmware.",
-"So far it has run on a single AH510.": "Până acum a funcționat pe un singur AH510."
+"So far it has run on a single AH510.": "Până acum a funcționat pe un singur AH510.",
+"I develop this firmware in my spare time. If it helps you, I would be happy about a coffee.": "Dezvolt acest firmware în timpul liber. Dacă îți este de folos, m-aș bucura de o cafea."
 }

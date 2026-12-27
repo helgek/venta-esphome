@@ -483,5 +483,6 @@
 "Once the Venta ESPHome Firmware is running, you report on GitHub what works. The form is partly filled in.": "Gdy {E} już działa, zgłaszasz na GitHubie, co działa. Formularz jest częściowo wypełniony.",
 "Report": "Zgłoszenie",
 "For an already supported device with the same firmware version, you can likely install the Venta ESPHome Firmware directly. For other devices, you should only install the Venta Diagnostic Firmware first.": "Na już obsługiwanym urządzeniu z tą samą wersją oprogramowania prawdopodobnie możesz od razu zainstalować {E}. Na innych urządzeniach zainstaluj najpierw tylko Venta Diagnostic Firmware.",
-"So far it has run on a single AH510.": "Dotąd działało na jednym AH510."
+"So far it has run on a single AH510.": "Dotąd działało na jednym AH510.",
+"I develop this firmware in my spare time. If it helps you, I would be happy about a coffee.": "Rozwijam to oprogramowanie w wolnym czasie. Jeśli ci pomaga, ucieszy mnie kawa od ciebie."
 }
