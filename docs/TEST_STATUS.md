@@ -17,20 +17,23 @@ As of 27 December 2026, version 1.0.0 (development version B138). One device: Ve
 | Complete backup, log in the web interface, fixed IP address | ✓ | |
 | ha-venta: connection, readings, controls | ✓ | |
 | Home Assistant discovers the device | ✓ | |
-| Messages E1 (housing) and E2 (motor) | | ✓ |
-| Choice of the Wi-Fi at the first start | | ✓ |
-| Key exchange with Home Assistant, version without personal data | | ✓ |
 | Permanent operation switches itself on | ✓ | |
-| Crash protection, restart in permanent operation | | ✓ |
-| Button in Home Assistant for the return to the Venta Original Firmware | | ✓ |
-| Key lock with two variants, check of a fixed address without a false alarm | | ✓ |
-| Unknown device or version: locks and report | | ✓ |
-| Comparing an uploaded backup with the device | | ✓ |
 | Venta Diagnostic Firmware 1.0.0: hotspot and use reported by the owner as working without problems | ✓ | |
 | Venta Diagnostic Firmware 1.0.1: connection to the home network | | ✓ |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
-Reported by the owner as working, without a separate record for each function: switch-off timer, key lock (earlier form), quiet Automatic, correction of the readings.
+**Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:
 
-Open: continuing after the water really ran out and was refilled, restoring a backup by cable, any other device.
+- Messages E1 (housing) and E2 (motor)
+- Choice of the Wi-Fi at the first start
+- Key exchange with Home Assistant, version without personal data
+- Crash protection, restart in permanent operation
+- Button in Home Assistant for the return to the Venta Original Firmware
+- Key lock with two variants, check of a fixed address without a false alarm
+- Unknown device or version: locks and report
+- Comparing an uploaded backup with the device
+- Switch-off timer, key lock, quiet Automatic, correction of the readings
+- Continuing after the water really ran out and was refilled
+
+Open: a run of several days, restoring a backup by cable, any other device.
