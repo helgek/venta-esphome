@@ -16,3 +16,4 @@
 .answer{padding:.7rem .9rem;margin:.8rem 0;border-radius:.6rem;background:var(--soft);border-left:5px solid var(--good)}.answer.no2{border-color:light-dark(#b87309,#e0a23a)}.answer.stop{border-color:light-dark(#b3261e,#f0857d)}.answer>b{display:block}
 .facts2{padding-left:1.2rem}.facts2 li{margin:.4rem 0}.kind{margin-top:.9rem}.more{margin:.6rem 0 1rem}.more summary{cursor:pointer;font-weight:600;padding:.5rem 0}
 .setup .chapters>*+.group{margin-top:1.4rem}
+.skip{background:var(--soft);border-left:4px solid var(--g);border-radius:.4rem;padding:.7rem 1rem;margin-bottom:1rem;font-weight:600}.skip p{margin:0}.skipped .part>:not(.skip,.go){color:var(--dim)}.skipped .part>a.go{color:var(--on)}.skipped>header{background:var(--info)}.skipped{--g:var(--info)}

@@ -469,5 +469,7 @@
 "It starts there by itself and shows how your device is built.": "Pornește acolo singură și arată cum este construit aparatul tău.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Apoi este clar dacă {E} poate fi extins sau dacă modelul tău are nevoie de un firmware propriu.",
 "Open the installation page": "Deschide pagina de instalare",
-"Setup": "Setup"
+"Setup": "Setup",
+"You do not need this step for your AH510 with version 1.0.0.6. It is only for devices that are not supported yet.": "Pentru AH510 al tău cu versiunea 1.0.0.6 nu ai nevoie de acest pas. Este doar pentru aparate care nu sunt încă acceptate.",
+"This step is not possible with this device, because no firmware here suits it.": "Cu acest aparat pasul nu este posibil, deoarece niciun firmware de aici nu i se potrivește."
 }

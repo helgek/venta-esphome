@@ -469,5 +469,7 @@
 "It starts there by itself and shows how your device is built.": "Он запускается там сам и показывает, как устроен ваш прибор.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "После этого ясно, можно ли расширить {E} или вашей модели нужна собственная прошивка.",
 "Open the installation page": "Открыть страницу установки",
-"Setup": "Setup"
+"Setup": "Setup",
+"You do not need this step for your AH510 with version 1.0.0.6. It is only for devices that are not supported yet.": "Для вашего AH510 с версией 1.0.0.6 этот шаг не нужен. Он только для приборов, которые ещё не поддерживаются.",
+"This step is not possible with this device, because no firmware here suits it.": "С этим прибором этот шаг невозможен, потому что ни одна прошивка здесь ему не подходит."
 }

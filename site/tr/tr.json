@@ -469,5 +469,7 @@
 "It starts there by itself and shows how your device is built.": "Orada kendiliğinden başlar ve cihazınızın nasıl yapıldığını gösterir.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Ardından {E} yazılımının genişletilip genişletilemeyeceği veya modelinizin kendi yazılımına ihtiyacı olup olmadığı belli olur.",
 "Open the installation page": "Kurulum sayfasını aç",
-"Setup": "Setup"
+"Setup": "Setup",
+"You do not need this step for your AH510 with version 1.0.0.6. It is only for devices that are not supported yet.": "1.0.0.6 sürümlü AH510’unuz için bu adıma gerek yok. Yalnızca henüz desteklenmeyen cihazlar içindir.",
+"This step is not possible with this device, because no firmware here suits it.": "Bu cihazla bu adım mümkün değil, çünkü buradaki hiçbir yazılım ona uygun değil."
 }

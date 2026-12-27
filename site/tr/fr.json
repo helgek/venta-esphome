@@ -469,5 +469,7 @@
 "It starts there by itself and shows how your device is built.": "Elle y démarre d’elle-même et montre comment votre appareil est construit.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "On sait ensuite si le {E} peut être étendu ou si votre modèle a besoin de son propre firmware.",
 "Open the installation page": "Ouvrir la page d'installation",
-"Setup": "Setup"
+"Setup": "Setup",
+"You do not need this step for your AH510 with version 1.0.0.6. It is only for devices that are not supported yet.": "Vous n'avez pas besoin de cette étape pour votre AH510 en version 1.0.0.6. Elle concerne seulement les appareils pas encore pris en charge.",
+"This step is not possible with this device, because no firmware here suits it.": "Cette étape n'est pas possible avec cet appareil, car aucun firmware proposé ici ne lui convient."
 }
