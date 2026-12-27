@@ -2,7 +2,7 @@
 
 For devices that the Venta ESPHome Firmware does not support yet. It only creates the technical report and backups, then returns to the Venta Original Firmware.
 
-**Status:** version 1.0.0 ran on one AH510 through its hotspot on 27 December 2026. It had been loaded from an https address by the update function of the device. Version 1.0.1, which joins the saved home network, is built with ESP-IDF 5.5.2 and only simulated on a PC.
+**Status:** version 1.0.0 ran on one AH510 through its hotspot on 27 December 2026. It had been loaded from an https address by the update function of the device. Version 1.0.1 joins the saved home network; the owner confirmed on the same day that this works on the AH510. It is built with ESP-IDF 5.5.2.
 
 ## What it does
 

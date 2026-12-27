@@ -2,7 +2,7 @@
 
 As of 27 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. **Version 1.0.1 has not run on any device yet.** The diagnostic firmware 1.0.0 has. A run of several days has not been completed.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. For version 1.0.1 only joining the saved Wi-Fi has been confirmed so far; the other points come from earlier builds. A run of several days has not been completed.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -20,8 +20,8 @@ As of 27 December 2026, version 1.0.1 (development version B138). One device: Ve
 | Permanent operation switches itself on | ✓ | |
 | Venta Diagnostic Firmware 1.0.0: hotspot and use reported by the owner as working without problems | ✓ | |
 | Message E2 (motor overloaded): not confirmed on the device | | ✓ |
-| Joining the saved Wi-Fi without asking (1.0.1) | | ✓ |
-| Venta Diagnostic Firmware 1.0.1: connection to the home network | | ✓ |
+| Venta ESPHome Firmware joins the saved Wi-Fi without asking, confirmed by the owner | ✓ | |
+| Venta Diagnostic Firmware joins the saved Wi-Fi, confirmed by the owner | ✓ | |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
