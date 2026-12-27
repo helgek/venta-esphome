@@ -1,8 +1,8 @@
 # Test status
 
-As of 26 December 2026, development version B138. One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
+As of 27 December 2026, version 1.0.0 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. The current build has not run on the device yet. A run of several days has not been completed.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. **Version 1.0.0 itself has not run on any device yet**. The state of the diagnostic firmware is in the table. A run of several days has not been completed.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|

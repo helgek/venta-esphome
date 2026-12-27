@@ -2,7 +2,7 @@
 
 ## [1.0.0]
 
-First public version, development version B138. Supported device: Venta AH510, installation tested with the Venta Original Firmware 1.0.0.6.
+First public version, development version B138. This build has only been simulated so far; earlier builds ran on one AH510. Supported device: Venta AH510 with the Venta Original Firmware 1.0.0.6.
 
 - Web interface in 11 languages, with history and log
 - Home Assistant through ESPHome, ha-venta keeps working

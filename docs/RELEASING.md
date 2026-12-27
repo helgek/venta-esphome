@@ -18,6 +18,8 @@ The workflow tests, builds, makes the installation files of both firmwares, adds
 
 4. Install the published file on a device through the installation page, before you announce it.
 
+The files of 1.0.0 were built by GitHub Actions from this repository and added by hand, because the repository was still private. The next version uses the workflow.
+
 To withdraw a version, set `site/release.json` back to the previous content, or to `null`.
 
 ## Analysis template
