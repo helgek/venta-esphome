@@ -419,7 +419,6 @@
 "Which chip is in your device can only be assumed beforehand. The installation page guides you step by step and names the risks.": "On ne peut que supposer à l’avance quelle puce contient votre appareil. La page d’installation vous guide pas à pas et indique les risques.",
 "Create the report and the backup": "Créer le rapport et la sauvegarde",
 "You put it into a private repository on GitHub that only you can see. The analysis with Ghidra starts there by itself. You can evaluate it yourself or ask for help privately.": "Vous la placez dans un dépôt GitHub privé que vous seul pouvez voir. L’analyse avec Ghidra y démarre d’elle-même. Vous pouvez l’évaluer vous-même ou demander de l’aide en privé.",
-"So far it has run on a single AH510. Joining the saved Wi-Fi is new and only simulated.": "Jusqu’ici, il a fonctionné sur un seul AH510. La connexion au Wi-Fi enregistré est nouvelle et seulement simulée.",
 "The files to install come with the first release on GitHub.": "Les fichiers d’installation arriveront avec la première publication sur GitHub.",
 "This page does not contain files to install yet. On one AH510 the way through the browser worked with the Venta Diagnostic Firmware.": "Cette page ne contient pas encore de fichiers d’installation. Sur un AH510, la méthode par le navigateur a fonctionné avec le Venta Diagnostic Firmware.",
 "<b>In the home network:</b> the firmware joins the Wi-Fi saved in the Venta Original Firmware. The device then usually has the same IP address as before.": "<b>Dans le réseau domestique :</b> le firmware rejoint le Wi-Fi enregistré dans le {M}. L’appareil garde ensuite le plus souvent la même adresse IP.",
@@ -462,7 +461,6 @@
 "a device that is switched off and shows no warning": "un appareil éteint qui n’affiche aucun avertissement",
 "What happens": "Déroulement",
 "The MAC address and the installed version give clues, but no certainty.": "L'adresse MAC et la version installée donnent des indices, mais pas de certitude.",
-"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Pour un AH510 en version 1.0.0.6, probablement le {E} ; pour les autres appareils, d’abord le Venta Diagnostic Firmware.",
 "Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Seulement pour les appareils pas encore pris en charge : vous la placez dans un dépôt GitHub privé.",
 "It starts there by itself and shows how your device is built.": "Elle y démarre d’elle-même et montre comment votre appareil est construit.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "On sait ensuite si le {E} peut être étendu ou si votre modèle a besoin de son propre firmware.",
@@ -483,5 +481,7 @@
 "Finally, you can report your device in step 6.": "Pour finir, vous pouvez signaler votre appareil à l’étape 6.",
 "Report a device that is not supported yet": "Signaler un appareil pas encore pris en charge",
 "Once the Venta ESPHome Firmware is running, you report on GitHub what works. The form is partly filled in.": "Une fois que {E} fonctionne, vous signalez sur GitHub ce qui marche. Le formulaire est partiellement rempli.",
-"Report": "Signalement"
+"Report": "Signalement",
+"For an already supported device with the same firmware version, you can likely install the Venta ESPHome Firmware directly. For other devices, you should only install the Venta Diagnostic Firmware first.": "Sur un appareil déjà pris en charge avec la même version de firmware, vous pouvez probablement installer directement le {E}. Sur les autres appareils, installez d’abord uniquement le Venta Diagnostic Firmware.",
+"So far it has run on a single AH510.": "Jusqu’ici, il a fonctionné sur un seul AH510."
 }

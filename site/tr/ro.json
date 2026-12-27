@@ -419,7 +419,6 @@
 "Which chip is in your device can only be assumed beforehand. The installation page guides you step by step and names the risks.": "Ce cip se află în aparatul tău se poate doar presupune dinainte. Pagina de instalare te ghidează pas cu pas și prezintă riscurile.",
 "Create the report and the backup": "Crearea raportului și a copiei",
 "You put it into a private repository on GitHub that only you can see. The analysis with Ghidra starts there by itself. You can evaluate it yourself or ask for help privately.": "O pui într-un repository privat pe GitHub, pe care doar tu îl poți vedea. Acolo analiza cu Ghidra pornește singură. O poți evalua singur sau poți cere ajutor în privat.",
-"So far it has run on a single AH510. Joining the saved Wi-Fi is new and only simulated.": "Până acum a funcționat pe un singur AH510. Conectarea la rețeaua Wi-Fi salvată este nouă și doar simulată.",
 "The files to install come with the first release on GitHub.": "Fișierele de instalare vin odată cu prima publicare pe GitHub.",
 "This page does not contain files to install yet. On one AH510 the way through the browser worked with the Venta Diagnostic Firmware.": "Această pagină nu conține încă fișiere de instalat. Pe un AH510, metoda prin browser a funcționat cu Venta Diagnostic Firmware.",
 "<b>In the home network:</b> the firmware joins the Wi-Fi saved in the Venta Original Firmware. The device then usually has the same IP address as before.": "<b>În rețeaua de acasă:</b> firmware-ul se conectează la rețeaua Wi-Fi salvată în {M}. După aceea, aparatul are de obicei aceeași adresă IP ca înainte.",
@@ -462,7 +461,6 @@
 "a device that is switched off and shows no warning": "un aparat oprit care nu afișează niciun avertisment",
 "What happens": "Cum decurge",
 "The MAC address and the installed version give clues, but no certainty.": "Adresa MAC și versiunea instalată oferă indicii, dar nu certitudine.",
-"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Pentru un AH510 cu versiunea 1.0.0.6, probabil {E}; pentru alte aparate, mai întâi Venta Diagnostic Firmware.",
 "Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Doar pentru aparate care nu sunt încă acceptate: o pui într-un repository privat pe GitHub.",
 "It starts there by itself and shows how your device is built.": "Pornește acolo singură și arată cum este construit aparatul tău.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Apoi este clar dacă {E} poate fi extins sau dacă modelul tău are nevoie de un firmware propriu.",
@@ -483,5 +481,7 @@
 "Finally, you can report your device in step 6.": "La final îți poți raporta aparatul la pasul 6.",
 "Report a device that is not supported yet": "Raportează un aparat încă neacceptat",
 "Once the Venta ESPHome Firmware is running, you report on GitHub what works. The form is partly filled in.": "După ce {E} funcționează, raportezi pe GitHub ce merge. Formularul este completat parțial.",
-"Report": "Raport"
+"Report": "Raport",
+"For an already supported device with the same firmware version, you can likely install the Venta ESPHome Firmware directly. For other devices, you should only install the Venta Diagnostic Firmware first.": "Pe un aparat deja acceptat, cu aceeași versiune de firmware, poți probabil să instalezi direct {E}. Pe alte aparate ar trebui să instalezi mai întâi doar Venta Diagnostic Firmware.",
+"So far it has run on a single AH510.": "Până acum a funcționat pe un singur AH510."
 }

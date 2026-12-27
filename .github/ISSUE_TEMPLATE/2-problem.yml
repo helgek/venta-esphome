@@ -1,15 +1,14 @@
-name: Problem / Fehler melden
-description: Something does not work as described. / Etwas funktioniert nicht wie beschrieben.
+name: Problem
+description: Something does not work as described.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
         If the device behaves dangerously (smell, smoke, fan does not stop): unplug it first.
-        Wenn sich das Gerät gefährlich verhält (Geruch, Rauch, Lüfter stoppt nicht): zuerst den Netzstecker ziehen.
   - type: input
     id: model
-    attributes: {label: 'Model on the label / Modell auf dem Typenschild', placeholder: AH510}
+    attributes: {label: 'Model on the label', placeholder: AH510}
     validations: {required: true}
   - type: input
     id: version
@@ -17,14 +16,14 @@ body:
     validations: {required: true}
   - type: dropdown
     id: mode
-    attributes: {label: 'Running time / Laufzeit', options: [30 minutes, 24 hours, Permanent, 'I do not know / Weiß ich nicht']}
+    attributes: {label: 'Running time', options: [30 minutes, 24 hours, Permanent, 'I do not know']}
   - type: textarea
     id: what
-    attributes: {label: 'What happened, what did you expect? / Was ist passiert, was hast du erwartet?'}
+    attributes: {label: 'What happened, what did you expect?'}
     validations: {required: true}
   - type: textarea
     id: steps
-    attributes: {label: 'How can it be repeated? / Wie lässt es sich wiederholen?'}
+    attributes: {label: 'How can it be repeated?'}
   - type: textarea
     id: log
-    attributes: {label: 'Log and technical report / Protokoll und technischer Bericht', description: 'Both are under Settings on the page of the device. Please remove names and addresses you do not want to share.', render: text}
+    attributes: {label: 'Log and technical report', description: 'Both are under Settings on the page of the device. Please remove names and addresses you do not want to share.', render: text}

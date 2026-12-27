@@ -419,7 +419,6 @@
 "Which chip is in your device can only be assumed beforehand. The installation page guides you step by step and names the risks.": "Cihazınızda hangi çipin bulunduğu önceden yalnızca tahmin edilebilir. Kurulum sayfası sizi adım adım yönlendirir ve riskleri belirtir.",
 "Create the report and the backup": "Raporu ve yedeği oluşturmak",
 "You put it into a private repository on GitHub that only you can see. The analysis with Ghidra starts there by itself. You can evaluate it yourself or ask for help privately.": "Yedeği GitHub’da yalnızca sizin görebildiğiniz özel bir depoya koyarsınız. Ghidra ile analiz orada kendiliğinden başlar. Sonucu kendiniz değerlendirebilir veya özel olarak yardım isteyebilirsiniz.",
-"So far it has run on a single AH510. Joining the saved Wi-Fi is new and only simulated.": "Şimdiye kadar tek bir AH510’da çalıştı. Kayıtlı Wi-Fi ağına bağlanma yeni ve yalnızca simüle edildi.",
 "The files to install come with the first release on GitHub.": "Kurulum dosyaları GitHub’daki ilk yayınla gelecek.",
 "This page does not contain files to install yet. On one AH510 the way through the browser worked with the Venta Diagnostic Firmware.": "Bu sayfada henüz kurulum dosyası yok. Bir AH510’da tarayıcı üzerinden yöntem Venta Diagnostic Firmware ile çalıştı.",
 "<b>In the home network:</b> the firmware joins the Wi-Fi saved in the Venta Original Firmware. The device then usually has the same IP address as before.": "<b>Ev ağında:</b> yazılım, {M} içinde kayıtlı Wi-Fi ağına bağlanır. Cihazın IP adresi sonrasında genellikle öncekiyle aynıdır.",
@@ -462,7 +461,6 @@
 "a device that is switched off and shows no warning": "kapalı ve uyarı göstermeyen bir cihaz",
 "What happens": "Nasıl ilerler",
 "The MAC address and the installed version give clues, but no certainty.": "MAC adresi ve kurulu sürüm ipucu verir, ama kesinlik sağlamaz.",
-"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "1.0.0.6 sürümlü bir AH510 için muhtemelen {E}, diğer cihazlar için önce Venta Diagnostic Firmware.",
 "Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Yalnızca henüz desteklenmeyen cihazlar için: yedeği GitHub’da özel bir depoya koyarsınız.",
 "It starts there by itself and shows how your device is built.": "Orada kendiliğinden başlar ve cihazınızın nasıl yapıldığını gösterir.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Ardından {E} yazılımının genişletilip genişletilemeyeceği veya modelinizin kendi yazılımına ihtiyacı olup olmadığı belli olur.",
@@ -483,5 +481,7 @@
 "Finally, you can report your device in step 6.": "Son olarak cihazınızı 6. adımda bildirebilirsiniz.",
 "Report a device that is not supported yet": "Henüz desteklenmeyen bir cihazı bildirin",
 "Once the Venta ESPHome Firmware is running, you report on GitHub what works. The form is partly filled in.": "{E} çalıştığında neyin çalıştığını GitHub’da bildirirsiniz. Form kısmen doldurulmuştur.",
-"Report": "Bildirim"
+"Report": "Bildirim",
+"For an already supported device with the same firmware version, you can likely install the Venta ESPHome Firmware directly. For other devices, you should only install the Venta Diagnostic Firmware first.": "Zaten desteklenen ve aynı yazılım sürümüne sahip bir cihaza muhtemelen doğrudan {E} kurabilirsiniz. Diğer cihazlara önce yalnızca Venta Diagnostic Firmware kurmalısınız.",
+"So far it has run on a single AH510.": "Şimdiye kadar tek bir AH510’da çalıştı."
 }

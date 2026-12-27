@@ -1,8 +1,8 @@
-name: Idea / Idee
-description: Suggest a function or an improvement. / Eine Funktion oder Verbesserung vorschlagen.
+name: Idea
+description: Suggest a function or an improvement.
 labels: [enhancement]
 body:
   - type: textarea
     id: idea
-    attributes: {label: 'What would you like to do? / Was möchtest du tun können?'}
+    attributes: {label: 'What would you like to do?'}
     validations: {required: true}

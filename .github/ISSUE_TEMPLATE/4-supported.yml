@@ -1,52 +1,51 @@
-name: Report a supported device / Unterstütztes Gerät melden
-description: The Venta ESPHome Firmware runs on your device. Tell us what works. / Die Venta ESPHome Firmware läuft auf deinem Gerät. Berichte, was funktioniert.
+name: Report a supported device
+description: The Venta ESPHome Firmware runs on your device. Tell us what works.
 title: "Works: Venta "
 labels: [device]
 body:
   - type: markdown
     attributes:
       value: |
-        English or German, both are welcome. / Deutsch oder Englisch, beides ist willkommen.
+        You can write in English or German.
         This report is public. **Never upload a backup or the Venta Original Firmware.** Leave out passwords, serial number, MAC address and Wi-Fi names.
-        Diese Meldung ist öffentlich. **Bitte nie eine Sicherung oder die Venta Original Firmware hochladen.** Passwörter, Seriennummer, MAC-Adresse und WLAN-Namen bitte weglassen.
   - type: input
     id: model
-    attributes: {label: 'Model on the label / Modell auf dem Typenschild', placeholder: AH510}
+    attributes: {label: 'Model on the label', placeholder: AH510}
     validations: {required: true}
   - type: input
     id: version
-    attributes: {label: 'Previous version of the Venta Original Firmware / Vorherige Version der Venta Original Firmware', placeholder: 1.0.0.6}
+    attributes: {label: 'Previous version of the Venta Original Firmware', placeholder: 1.0.0.6}
     validations: {required: true}
   - type: input
     id: firmware
-    attributes: {label: 'Version of the Venta ESPHome Firmware / Version der Venta ESPHome Firmware', placeholder: 1.0.1}
+    attributes: {label: 'Version of the Venta ESPHome Firmware', placeholder: 1.0.1}
     validations: {required: true}
   - type: textarea
     id: result
     attributes:
-      label: What works, what does not? / Was funktioniert, was nicht?
-      description: Write yes, no or not tried after each point. / Schreibe hinter jeden Punkt ja, nein oder nicht probiert.
+      label: What works, what does not?
+      description: Write yes, no or not tried after each point.
       value: |
-        - Installation through the browser / Installation über den Browser:
-        - Joined the saved Wi-Fi by itself / Von selbst mit dem gespeicherten WLAN verbunden:
-        - All fan speeds / Alle Lüfterstufen:
-        - Fan stops when the upper part is removed / Lüfter stoppt beim Abnehmen des Oberteils:
-        - Keys and display / Tasten und Anzeige:
-        - Humidity and temperature / Luftfeuchte und Temperatur:
+        - Installation through the browser:
+        - Joined the saved Wi-Fi by itself:
+        - All fan speeds:
+        - Fan stops when the upper part is removed:
+        - Keys and display:
+        - Humidity and temperature:
         - Home Assistant:
-        - Return to the Venta Original Firmware / Rückkehr zur Venta Original Firmware:
-        - Longest running time so far / Bisher längste Laufzeit:
+        - Return to the Venta Original Firmware:
+        - Longest running time so far:
     validations: {required: true}
   - type: textarea
     id: differences
-    attributes: {label: 'Differences to the AH510 / Unterschiede zum AH510', description: 'Only if you noticed any: keys, symbols, number of fan speeds, additional functions. / Nur falls dir welche aufgefallen sind.'}
+    attributes: {label: 'Differences to the AH510', description: 'Only if you noticed any: keys, symbols, number of fan speeds, additional functions.'}
   - type: textarea
     id: report
-    attributes: {label: 'Technical report / Technischer Bericht', description: 'Optional: Settings, "Create a technical report". It contains no passwords. Please check it before you send it. / Freiwillig. Bitte vor dem Absenden prüfen.', render: markdown}
+    attributes: {label: 'Technical report', description: 'Optional: Settings, "Create a technical report". It contains no passwords. Please check it before you send it.', render: markdown}
   - type: checkboxes
     id: private
     attributes:
-      label: Private data / Private Daten
+      label: Private data
       options:
-        - label: No firmware, backup, password, serial number, MAC address or Wi-Fi name is attached. / Nichts davon ist angehängt.
+        - label: No firmware, backup, password, serial number, MAC address or Wi-Fi name is attached.
           required: true

@@ -419,7 +419,6 @@
 "Which chip is in your device can only be assumed beforehand. The installation page guides you step by step and names the risks.": "Який чип у вашому приладі, заздалегідь можна лише припускати. Сторінка встановлення проведе вас крок за кроком і розповість про ризики.",
 "Create the report and the backup": "Створення звіту й копії",
 "You put it into a private repository on GitHub that only you can see. The analysis with Ghidra starts there by itself. You can evaluate it yourself or ask for help privately.": "Ви кладете її в приватний репозиторій на GitHub, який бачите лише ви. Аналіз у Ghidra запускається там сам. Ви можете оцінити його самостійно або приватно попросити про допомогу.",
-"So far it has run on a single AH510. Joining the saved Wi-Fi is new and only simulated.": "Досі вона працювала на одному AH510. Під’єднання до збереженої мережі Wi-Fi нове й перевірене лише в симуляції.",
 "The files to install come with the first release on GitHub.": "Файли для встановлення з’являться з першим випуском на GitHub.",
 "This page does not contain files to install yet. On one AH510 the way through the browser worked with the Venta Diagnostic Firmware.": "На цій сторінці поки немає файлів для встановлення. На одному AH510 спосіб через браузер спрацював із Venta Diagnostic Firmware.",
 "<b>In the home network:</b> the firmware joins the Wi-Fi saved in the Venta Original Firmware. The device then usually has the same IP address as before.": "<b>У домашній мережі:</b> прошивка під’єднується до мережі Wi-Fi, збереженої в {M}. Після цього прилад зазвичай має ту саму IP-адресу, що й раніше.",
@@ -462,7 +461,6 @@
 "a device that is switched off and shows no warning": "вимкнений прилад, який не показує попереджень",
 "What happens": "Як це відбувається",
 "The MAC address and the installed version give clues, but no certainty.": "MAC-адреса та встановлена версія дають підказки, але не певність.",
-"For an AH510 with version 1.0.0.6 probably the Venta ESPHome Firmware, for other devices the Venta Diagnostic Firmware first.": "Для AH510 з версією 1.0.0.6, імовірно, {E}, для інших приладів спершу Venta Diagnostic Firmware.",
 "Only for devices that are not supported yet: you put it into a private repository on GitHub.": "Лише для ще не підтримуваних приладів: ви кладете її в приватний репозиторій на GitHub.",
 "It starts there by itself and shows how your device is built.": "Він запускається там сам і показує, як побудований ваш прилад.",
 "After that it is clear whether the Venta ESPHome Firmware can be extended or your model needs its own firmware.": "Після цього зрозуміло, чи можна розширити {E}, чи ваша модель потребує власної прошивки.",
@@ -483,5 +481,7 @@
 "Finally, you can report your device in step 6.": "Наприкінці ви можете повідомити про свій прилад у кроці 6.",
 "Report a device that is not supported yet": "Повідомити про прилад, який ще не підтримується",
 "Once the Venta ESPHome Firmware is running, you report on GitHub what works. The form is partly filled in.": "Коли {E} запрацює, ви повідомляєте на GitHub, що працює. Форма частково заповнена.",
-"Report": "Повідомлення"
+"Report": "Повідомлення",
+"For an already supported device with the same firmware version, you can likely install the Venta ESPHome Firmware directly. For other devices, you should only install the Venta Diagnostic Firmware first.": "На вже підтримуваний прилад із тією самою версією прошивки ви, імовірно, можете одразу встановити {E}. На інші прилади спершу слід установити лише Venta Diagnostic Firmware.",
+"So far it has run on a single AH510.": "Досі вона працювала на одному AH510."
 }
