@@ -4,10 +4,10 @@ This firmware is an independent hobby project without any warranty. You decide y
 
 ## What can go wrong
 
-- **The fan.** The firmware evaluates the same signals of the fan board as the Venta Original Firmware (water, housing, motor) and stops the fan if something is wrong. This is software, not a certified protection. Stopping when water is missing or the upper part is removed has been tested on the device; "housing open" and "motor overloaded" were checked by the owner of the test device, without a separate record.
+- **The fan.** The firmware evaluates the same signals of the fan board as the Venta Original Firmware (water, housing, motor) and stops the fan if something is wrong. This is software, not a certified protection. Stopping when water is missing or the upper part is removed has been tested on the device; "housing open" was checked by the owner of the test device, without a separate record. **"Motor overloaded" has only been simulated.**
 - **Continuing after refilling.** With this option the fan starts by itself, for a moment at intervals, to find out whether there is water again. It is off by default. **Unplug the device before you clean it, move it or reach into it.**
 - **Permanent operation.** If the firmware crashes immediately at power-on, before its crash counter runs, it could restart again and again. Then the device would not return by itself.
-- **No firmware starts any more.** Then only opening the device and writing the ESP32 with a serial adapter helps. This has not been tested, success is not guaranteed, and it is only possible with a backup.
+- **No firmware starts any more.** Then only flashing by cable helps, e.g. using PCBite + USB to TTL serial adapter: the device has to be opened for it and must be **unplugged from the mains** the whole time. This has not been tested, success is not guaranteed, and it is only possible with a backup.
 - **Warranty and support.** Claims may be lost, and Venta will probably not help with other firmware.
 
 Unplug the device immediately if it smells, smokes, makes unusual noises or the fan does not stop. Never open it while it is plugged in: parts inside carry mains voltage.
