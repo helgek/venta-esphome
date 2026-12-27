@@ -1,8 +1,8 @@
 # Test status
 
-As of 27 December 2026, version 1.0.0 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
+As of 27 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. **Version 1.0.0 itself has not run on any device yet**. The diagnostic firmware 1.0.0 has. A run of several days has not been completed.
+**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. **Version 1.0.1 has not run on any device yet.** The diagnostic firmware 1.0.0 has. A run of several days has not been completed.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -20,6 +20,7 @@ As of 27 December 2026, version 1.0.0 (development version B138). One device: Ve
 | Permanent operation switches itself on | ✓ | |
 | Venta Diagnostic Firmware 1.0.0: hotspot and use reported by the owner as working without problems | ✓ | |
 | Message E2 (motor overloaded): not confirmed on the device | | ✓ |
+| Joining the saved Wi-Fi without asking (1.0.1) | | ✓ |
 | Venta Diagnostic Firmware 1.0.1: connection to the home network | | ✓ |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
@@ -27,7 +28,7 @@ As of 27 December 2026, version 1.0.0 (development version B138). One device: Ve
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:
 
 - Message E1 (housing)
-- Choice of the Wi-Fi at the first start
+- Choice of the Wi-Fi in the hotspot
 - Key exchange with Home Assistant, version without personal data
 - Crash protection, restart in permanent operation
 - Button in Home Assistant for the return to the Venta Original Firmware

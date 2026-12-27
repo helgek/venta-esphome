@@ -24,7 +24,7 @@ An alternative firmware for Venta humidifiers with Wi-Fi. It is based on [ESPHom
 - **[ha-venta](https://github.com/Michsior14/ha-venta) keeps working**, so existing automations can be moved step by step
 - Switch-off timer, quiet Automatic, key lock, correction of the readings, fixed IP address
 
-What the Venta Original Firmware does better, for example its app and support by Venta, is listed in the [comparison](https://helgek.github.io/venta-esphome/#vergleich).
+What the Venta Original Firmware does better, for example its app and support by Venta, is listed in the [comparison](https://helgek.github.io/venta-esphome/#comparison).
 
 ## Which devices?
 

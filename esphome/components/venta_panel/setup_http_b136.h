@@ -397,7 +397,7 @@ class Http {
       MutationGate::Lease locked(venta_b136::lease_gate());bool ok=false;
       if(field(raw,"which",value,8)&&locked()&&venta_b136::setup_ready()){
         if(value=="last"&&wifi_b135::control().active()){wifi_b135::control().request_end();ok=true;}
-        else if(value=="none"){venta_b136::wifi_chosen.store(true);return answer(r,true,"Saved. The device keeps its hotspot.");}
+        else if(value=="none"){venta_b136::wifi_none.store(true);return answer(r,true,"Saved. The device keeps its hotspot.");}
         else if(value=="original"){
           wifi_import_b136::Credentials c;
           ok=wifi_import_b136::read(c)==wifi_import_b136::Outcome::Imported&&wifi_setup_b115::setup().request(c.ssid.data(),c.password.data(),true);

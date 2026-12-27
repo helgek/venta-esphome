@@ -30,7 +30,7 @@ Derived from the source and from the Venta Original Firmware 1.0.0.6. **Not trie
 | No second firmware partition, or smaller than about 1.3 MB | The file is normally rejected, nothing changes |
 | Other addresses, enough space | The firmware starts, the way back is normally available, the controls stay locked |
 | Memory larger than 4 MB with the Venta Original Firmware beyond 4 MB | The firmware starts, but there is no way back and no complete backup |
-| Crash before the way back is secured | The device restarts again and again; only opening it and a cable help |
+| Crash before the way back is secured | The device restarts again and again; only opening it and flashing by cable help |
 
 ## Help to support your device
 

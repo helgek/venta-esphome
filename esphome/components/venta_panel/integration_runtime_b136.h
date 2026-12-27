@@ -281,24 +281,33 @@ inline void key_offer(){
 }
 inline void key_tick(){if(key_reset.load()==1)key_reset.store(venta_b138::api_key_forget()?2:3);}
 inline const char *word_key(){return !venta_b138::api_key_exchange?"Fixed":chosen.api_key==venta_b138::ApiKey{}?"Open":"Set";}
-// The owner decides on the first start; until then the device only opens its hotspot.
-inline std::atomic<bool> wifi_chosen{false};
+// wifi_chosen: a network was joined, or the owner wants the hotspot only.
+// wifi_auto: the network saved by the manufacturer firmware is being tried without asking
+// (owner decision, 27 Dec 2026). It becomes the own setting only after it worked; until then
+// ESPHome opens the hotspot after a minute, and the page asks.
+inline std::atomic<bool> wifi_chosen{false},wifi_auto{false},wifi_none{false};
 // From here on the network is an own setting, independent of the manufacturer firmware.
-inline bool wifi_adopt(esphome::wifi::WiFiComponent *w){
-  if(wifi_import_b136::apply(w)!=wifi_import_b136::Outcome::Imported)return false;
-  const auto a=w->get_sta();chosen.ssid=a.get_ssid().c_str();chosen.key=a.get_password().c_str();wifi_chosen.store(true);return true;
+inline void wifi_keep(esphome::wifi::WiFiComponent *w){
+  const auto a=w->get_sta();chosen.ssid=a.get_ssid().c_str();chosen.key=a.get_password().c_str();wifi_auto.store(false);wifi_chosen.store(true);
+}
+inline void wifi_auto_tick(esphome::wifi::WiFiComponent *w,wifi_b136::Port &radio){
+  static uint32_t none_at=0;
+  if(wifi_none.exchange(false)){wifi_chosen.store(true);if(wifi_auto.exchange(false)){none_at=ms();if(!none_at)none_at=1;}}
+  if(wifi_setup_b115::setup().busy()){none_at=0;return;} // another network was entered meanwhile
+  // The answer to the page leaves first; the hotspot then restarts once without the network.
+  if(none_at&&uint32_t(ms()-none_at)>=1500){none_at=0;wifi_b135::control().handover_to_provisioning();radio.forget_station();}
+  if(wifi_auto.load()&&w->is_connected())wifi_keep(w);
 }
 // Before the radio starts: password and own Wi-Fi. Everything else follows after the model check.
 inline void wifi_start(esphome::wifi::WiFiComponent *w){
   const auto s=keeper.load(boot==Boot::Known&&flash_area.open());
   if(s){chosen=*s;stay_wish.store(s->stay);address.load(s->address);resume_wish.store(s->resume_power);overwrite_state.store(s->overwrite);
     if(!s->access.empty())web_access_b135::access().change(s->access);}
-  wifi_import_b136::look();
-  // Earlier versions took the network over without asking; devices set up with them stay connected.
-  if(chosen.model_confirmed&&!chosen.wifi_chosen&&chosen.ssid.empty())wifi_adopt(w);
+  if(chosen.wifi_chosen||!chosen.ssid.empty())wifi_import_b136::look();
+  else wifi_auto.store(wifi_import_b136::apply(w)==wifi_import_b136::Outcome::Imported);
   if(chosen.wifi_chosen||!chosen.ssid.empty())wifi_chosen.store(true);
   if(!chosen.ssid.empty()){esphome::wifi::WiFiAP a{};a.set_ssid(chosen.ssid.c_str());a.set_password(chosen.key.c_str());w->set_sta(a);}
-  else w->clear_sta(); // the compiled network is only a placeholder
+  else if(!wifi_auto.load())w->clear_sta(); // the compiled network is only a placeholder
 }
 // Running time chosen by the owner. good: everything needed for control works.
 inline void stay_tick(bool good){
@@ -640,7 +649,8 @@ inline void tick(esphome::wifi::WiFiComponent* wifi){
   wifi_setup_b115::setup().tick(radio,setup_allowed,ms());
   // These states last for one pass only.
   {const auto s=wifi_setup_b115::setup().state();using S=wifi_setup_b115::State;
-   if(s==S::Connected){join_result.store(1);wifi_chosen.store(true);const auto a=wifi->get_sta();if(chosen.ssid!=a.get_ssid().c_str())address.other_network();chosen.ssid=a.get_ssid().c_str();chosen.key=a.get_password().c_str();}else if(s==S::RolledBack||s==S::Failed)join_result.store(2);}
+   if(s==S::Connected){join_result.store(1);if(chosen.ssid!=wifi->get_sta().get_ssid().c_str())address.other_network();wifi_keep(wifi);}else if(s==S::RolledBack||s==S::Failed)join_result.store(2);}
+  wifi_auto_tick(wifi,radio);
   if(!wifi_setup_b115::setup().busy())
     wifi_b135::control().tick(radio,setup_allowed&&(unk||(panel_allowed&&panel_session.state()!=PanelState::Fault)),
       panel_session.state()==PanelState::Active&&panel_allowed,

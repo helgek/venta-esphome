@@ -326,7 +326,7 @@
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.": "Aparatul cunoaște deja această rețea Wi-Fi. Se conectează cu o atingere, fără să introduci parola. Aceasta rămâne pe aparat și nu este afișată niciodată.",
 "From the Venta Original Firmware": "Din Venta Original Firmware",
 "Which Wi-Fi should the device use?": "Ce Wi-Fi să folosească aparatul?",
-"It is not connected to your home network yet. Nothing is taken over without your choice.": "Nu este încă conectat la rețeaua ta de acasă. Nimic nu este preluat fără alegerea ta.",
+"It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.": "Nu este conectat la rețeaua ta de acasă. Nu există o rețea Wi-Fi salvată sau nu a putut fi accesată.",
 "Take over from the Venta Original Firmware:": "Preia din Venta Original Firmware:",
 "Choose another Wi-Fi": "Alege alt Wi-Fi",
 "Use the hotspot only": "Folosește doar hotspotul",

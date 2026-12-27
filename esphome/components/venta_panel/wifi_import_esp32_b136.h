@@ -14,7 +14,7 @@ inline Outcome read(Credentials &c){
   auto from=[p](uint32_t at,uint8_t *out,size_t n){return esp_partition_read(p,at,out,n)==ESP_OK;};
   return import(from,p->size,c);
 }
-// Only the name, so that the page can offer this network. Nothing is used without the owner's choice.
+// Only the name, so that the page can offer this network.
 inline Outcome look(){Credentials c;last()=read(c);saved_name()=last()==Outcome::Imported?c.ssid.data():"";return last();}
 // Takes the network over for this start. RAM only, never save_wifi_sta.
 inline Outcome apply(esphome::wifi::WiFiComponent *w){

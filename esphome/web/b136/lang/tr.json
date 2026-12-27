@@ -326,7 +326,7 @@
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.": "Cihaz bu Wi-Fi ağını zaten biliyor. Tek dokunuşla bağlanır, parolayı yazmanız gerekmez. Parola cihazda kalır ve asla gösterilmez.",
 "From the Venta Original Firmware": "Venta Original Firmware’den",
 "Which Wi-Fi should the device use?": "Cihaz hangi Wi-Fi’yi kullansın?",
-"It is not connected to your home network yet. Nothing is taken over without your choice.": "Henüz ev ağınıza bağlı değil. Siz seçmeden hiçbir şey devralınmaz.",
+"It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.": "Ev ağınıza bağlı değil. Kayıtlı bir Wi-Fi ağı yok veya ağa ulaşılamadı.",
 "Take over from the Venta Original Firmware:": "Venta Original Firmware’den devral:",
 "Choose another Wi-Fi": "Başka bir Wi-Fi seç",
 "Use the hotspot only": "Yalnızca erişim noktasını kullan",

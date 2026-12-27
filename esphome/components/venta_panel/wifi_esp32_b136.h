@@ -132,6 +132,8 @@ class Port {
     const char *name=w_->wifi_ssid_to(actual);
     return name&&std::strcmp(name,ssid)==0;
   }
+  // Hotspot only from now on.
+  void forget_station(){saved_.reset();prior_ap_only_=false;w_->disable();w_->clear_sta();w_->enable();}
   void finish_trial(){saved_.reset();prior_ap_only_=false;}
   bool rollback_trial(){
     if(prior_ap_only_){prior_ap_only_=false;w_->disable();w_->clear_sta();w_->enable();return true;}

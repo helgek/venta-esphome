@@ -326,7 +326,7 @@
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.": "El dispositivo ya conoce esta red Wi-Fi. Con un toque se conecta y no tienes que escribir la contraseña. Se queda en el dispositivo y nunca se muestra.",
 "From the Venta Original Firmware": "Del Venta Original Firmware",
 "Which Wi-Fi should the device use?": "¿Qué Wi-Fi debe usar el aparato?",
-"It is not connected to your home network yet. Nothing is taken over without your choice.": "Todavía no está conectado a tu red doméstica. No se adopta nada sin tu elección.",
+"It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.": "No está conectado a tu red doméstica. No hay ninguna red Wi-Fi guardada o no se pudo acceder a ella.",
 "Take over from the Venta Original Firmware:": "Adoptar del Venta Original Firmware:",
 "Choose another Wi-Fi": "Elegir otro Wi-Fi",
 "Use the hotspot only": "Usar solo el punto de acceso",

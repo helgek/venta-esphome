@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the built program into the format that the update page of the Venta Original Firmware accepts.
 
-  tools/package.py build/venta-ah510.bin site/firmware/venta-ah510-1.0.0.update --original my-backup.bin
+  tools/package.py build/venta-ah510.bin site/firmware/venta-ah510-1.0.1.update --original my-backup.bin
 
 The format is 32 bytes of checksums followed by the program. One checksum also covers 128 bytes that are part of the
 Venta Original Firmware 1.0.0.6. They are not published here, so the tool reads them from a backup of your own AH510

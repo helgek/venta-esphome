@@ -24,7 +24,7 @@ Eine alternative Firmware für Luftbefeuchter von Venta mit WLAN. Sie basiert au
 - **[ha-venta](https://github.com/Michsior14/ha-venta) funktioniert weiter**, vorhandene Automationen lassen sich nach und nach umstellen
 - Ausschalt-Timer, leise Automatik, Tastensperre, Messwertkorrektur, feste IP-Adresse
 
-Was die Venta Original Firmware besser kann, zum Beispiel die App und die Unterstützung durch Venta, steht im [Vergleich](https://helgek.github.io/venta-esphome/#vergleich).
+Was die Venta Original Firmware besser kann, zum Beispiel die App und die Unterstützung durch Venta, steht im [Vergleich](https://helgek.github.io/venta-esphome/#comparison).
 
 ## Welche Geräte?
 

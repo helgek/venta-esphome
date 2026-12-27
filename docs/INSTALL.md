@@ -39,12 +39,11 @@ The answer can time out although the transfer works. Check the device before you
 
 ## First start
 
-1. Connect your phone or PC to the hotspot of the device. The password is `venta-esphome`.
-2. The page opens by itself, otherwise open `http://4.3.2.1`. Sign in under Settings with the same password.
-3. Choose the Wi-Fi. The network used by the Venta Original Firmware can be taken over with one tap; nothing is taken over without your choice.
-4. Change the password.
-5. Download the **technical report** and a **complete backup** while the controls are still locked. Keep the backup private: with settings it contains your Wi-Fi password. Continue only if the report contains the two lines from [Risks and way back](SAFETY.md#what-protects-you).
-6. Confirm the model on the label. Until then fan and display stay locked.
+1. Open the page of the device. The firmware joins the Wi-Fi that is saved in the Venta Original Firmware, without asking. The device then usually has the same IP address as before.
+2. If that does not work, the hotspot "Venta AH510 Setup" opens after about a minute, password `venta-esphome`. Connect to it, open `http://4.3.2.1` and choose your Wi-Fi there.
+3. Sign in under Settings with the password `venta-esphome` and **set your own password right away**. Until then only this publicly known password protects the page in your home network.
+4. Download the **technical report** and a **complete backup** while the controls are still locked. Keep the backup private: with settings it contains your Wi-Fi password. Continue only if the report contains the two lines from [Risks and way back](SAFETY.md#what-protects-you).
+5. Confirm the model on the label. Until then fan and display stay locked.
 
 ## How long does it stay?
 

@@ -39,11 +39,11 @@ int main(int argc,char**argv){
   const char*rtc=std::getenv("SIM_RTC");if(rtc){std::ifstream f(rtc,std::ios::binary);f.read(reinterpret_cast<char*>(&venta_b136::crash_count),sizeof(venta_b136::crash_count));}
   auto keep_rtc=[rtc]{if(rtc){std::ofstream f(rtc,std::ios::binary);f.write(reinterpret_cast<const char*>(&venta_b136::crash_count),sizeof(venta_b136::crash_count));}};
   esphome::logger::global_logger->to=[](uint8_t l,const char*t,const char*m){venta_log_b138::ring().add(l,t,m,esphome::millis());};
+  if(const char*h=std::getenv("SIM_HOME"))sim::home=h; // name of the reachable network
   esphome::wifi::WiFiComponent wifi;
   venta_b136::prepare();keep_rtc();venta_b136::key_offer();const int key_at_start=esphome::api::sim_api.loaded();std::printf("boot=%u page=%d writes=%d next=0x%x\n",unsigned(venta_b136::boot),venta_b136::page_ready(),sim::boots.load(),sim::boot_at);std::fflush(stdout);
   if(venta_b136::page_ready()){
     venta_b136::wifi_start(&wifi);
-    if(!std::getenv("SIM_FIRST")&&!venta_b136::wifi_chosen.load())venta_b136::wifi_adopt(&wifi); // most tests begin after this choice
     wifi.enable();}
   venta_b136::init();
   for(const char*ip:{"4.3.2.1","192.168.77.10","192.168.77.20"}){const int s=listener(ip,80);std::thread([s]{for(;;){const int c=::accept(s,nullptr,nullptr);if(c<0)continue;if(!serving){::close(c);continue;}std::thread(one_request,c).detach();}}).detach();}

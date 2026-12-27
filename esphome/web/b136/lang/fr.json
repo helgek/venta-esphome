@@ -326,7 +326,7 @@
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.": "L'appareil connaît déjà ce Wi-Fi. Une touche suffit pour le connecter, sans saisir le mot de passe. Celui-ci reste sur l'appareil et n'est jamais affiché.",
 "From the Venta Original Firmware": "Du Venta Original Firmware",
 "Which Wi-Fi should the device use?": "Quel Wi-Fi l'appareil doit-il utiliser ?",
-"It is not connected to your home network yet. Nothing is taken over without your choice.": "Il n'est pas encore connecté à votre réseau domestique. Rien n'est repris sans votre choix.",
+"It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.": "Il n’est pas connecté à votre réseau domestique. Aucun Wi-Fi n’est enregistré, ou il était inaccessible.",
 "Take over from the Venta Original Firmware:": "Reprendre du Venta Original Firmware :",
 "Choose another Wi-Fi": "Choisir un autre Wi-Fi",
 "Use the hotspot only": "Utiliser seulement le point d'accès",

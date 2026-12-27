@@ -326,7 +326,7 @@
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.": "Пристрій уже знає цю мережу Wi-Fi. Він під’єднається одним натисканням, пароль вводити не потрібно. Пароль залишається на пристрої й ніколи не показується.",
 "From the Venta Original Firmware": "З Venta Original Firmware",
 "Which Wi-Fi should the device use?": "Який Wi-Fi має використовувати пристрій?",
-"It is not connected to your home network yet. Nothing is taken over without your choice.": "Він ще не підключений до домашньої мережі. Без вашого вибору нічого не переноситься.",
+"It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.": "Прилад не під’єднано до вашої домашньої мережі. Збереженої мережі Wi-Fi немає, або вона була недоступна.",
 "Take over from the Venta Original Firmware:": "Перенести з Venta Original Firmware:",
 "Choose another Wi-Fi": "Вибрати інший Wi-Fi",
 "Use the hotspot only": "Використовувати лише точку доступу",
