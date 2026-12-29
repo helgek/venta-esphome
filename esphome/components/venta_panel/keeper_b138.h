@@ -18,7 +18,12 @@ template<class Flash> class Keeper {
   bool pending()const{return since_.has_value();}
   const Settings &kept()const{return kept_;}
   // Also stops further writing until the next start.
-  bool forget(){frozen_=true;since_.reset();if(!usable_)return false;const bool ok=store_.forget();if(ok){kept_=Settings{};known_=false;}return ok;}
+  // rest: what has to survive, because the next start depends on it.
+  bool forget(const std::optional<Settings> &rest={}){
+    frozen_=true;since_.reset();if(!usable_)return false;
+    const bool ok=store_.forget();if(ok){kept_=Settings{};known_=false;}
+    return ok&&(!rest||store_.save(*rest)==Save::Saved);
+  }
   bool frozen()const{return frozen_;}
   // still: the fan stands, a longer pause of the processor does no harm.
   void tick(const Settings &wish,bool still,uint32_t now){

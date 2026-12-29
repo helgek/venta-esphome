@@ -1,0 +1,145 @@
+# Venta ESPHome Firmware for the AH510: the part that every build shares. Used by ../venta-ah510.yaml and
+# ../venta-update.yaml, which add venta_guard: it brings the firmware sources and protects the Venta Original Firmware.
+esphome:
+  name: venta-ah510
+  friendly_name: Venta AH510
+  name_add_mac_suffix: true
+  min_version: 2026.12.0
+  on_boot:
+    - priority: 1001
+      then:
+        - lambda: 'venta_b136::prepare();venta_b136::key_offer();'
+    - priority: 700
+      then:
+        - lambda: 'venta_log_b138::watch();'
+    - priority: -100
+      then:
+        - if:
+            condition:
+              lambda: 'return venta_b136::page_ready();'
+            then:
+              - lambda: 'venta_b136::wifi_start(id(b108_wifi));'
+              - wifi.enable:
+    - priority: -110
+      then:
+        - lambda: venta_b136::init();
+esp32:
+  variant: esp32
+  flash_size: 4MB
+  flash_mode: dio
+  flash_frequency: 80MHz
+  framework:
+    type: esp-idf
+    version: 5.5.6
+    advanced:
+      enable_ota_rollback: false
+      include_builtin_idf_components:
+        - esp_driver_i2c
+        - esp_driver_ledc
+        - esp_http_server
+      disable_mbedtls_tls: false
+      disable_mbedtls_tls_server: true
+      disable_mbedtls_tls_extras: false
+    sdkconfig_options:
+      CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE: "n"
+      # Setup server (4 clients), its listener/control socket and hotspot name replies.
+      CONFIG_LWIP_MAX_SOCKETS: "24"
+      # Settings are stored behind this program in its own slot; only store_esp32_b138.h writes there.
+      CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED: "y"
+# Compiled up to DEBUG on purpose: more detailed levels could print passwords.
+logger:
+  baud_rate: 0
+  level: DEBUG
+  initial_level: INFO
+  on_message:
+    - level: DEBUG
+      then:
+        - lambda: 'venta_log_b138::ring().add(uint8_t(level), tag, message, millis());'
+# This firmware has its own way back to the previous version, see docs/UPDATES.md.
+safe_mode:
+  disabled: true
+# No key here: Home Assistant creates one for each device and hands it over once.
+api:
+  encryption: {}
+  reboot_timeout: 0s
+  actions:
+    - action: restore_standby_settings
+      variables:
+        token: string
+      then:
+        - lambda: |-
+            venta_b136::command([&](){return esphome::venta_panel::settings_b136::import_token(venta_b136::bridge(), std::string_view(token.c_str(), token.length()), millis());});
+wifi:
+  id: b108_wifi
+  enable_on_boot: false
+  # Never joined: replaced by the saved home Wi-Fi of the original firmware or removed.
+  ssid: "venta-no-network"
+  password: "not-a-real-network"
+  reboot_timeout: 0s
+  ap:
+    ssid: "Venta AH510 Setup"
+    password: "venta-esphome"
+    ap_timeout: 60s
+    manual_ip:
+      static_ip: 4.3.2.1
+      gateway: 4.3.2.1
+      subnet: 255.255.255.0
+# Details only; the Venta pages own port 80. Controls need no login by owner decision.
+web_server:
+  id: b138_dashboard
+  port: 8080
+  version: 3
+  local: true
+  include_internal: false
+  ota: false
+packages:
+  entities: !include b138-entities.yaml
+text_sensor:
+  - platform: template
+    name: "Trial status"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: |-
+      venta_b136::update_diagnostics();
+      return std::string(venta_b136::initialized?"B138 / fan active":"Starting");
+  - platform: template
+    name: "Return timer"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return venta_b138::staying?std::string("Off"):std::to_string(venta_b136::remaining()/1000)+" s";
+  - platform: template
+    name: "Display status"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(venta_b136::panel_session.state()==venta_b138_panel::PanelState::Active?"Active":"Not active");
+  - platform: template
+    name: "Settings code"
+    entity_category: diagnostic
+    update_interval: 2s
+    lambda: return esphome::venta_panel::settings_b136::export_token(venta_b136::bridge());
+interval:
+  - interval: 250ms
+    then:
+      - lambda: 'venta_b136::tick();'
+  - interval: 100ms
+    then:
+      - lambda: 'venta_log_b138::replay_tick(id(b138_dashboard), millis());'
+  - interval: 20s
+    then:
+      - lambda: 'venta_b136::storage_tick();'
+  - interval: 20ms
+    then:
+      - lambda: 'venta_b136::tick(id(b108_wifi));'
+  - interval: 1s
+    then:
+      - lambda: 'venta_b136_setup::server_tick(id(b108_wifi).is_connected(), id(b108_wifi).is_ap_active());'
+  - interval: 100ms
+    then:
+      - if:
+          condition:
+            api.connected:
+              state_subscription_only: true
+          then:
+            - lambda: venta_b136::bridge().network(!id(b108_wifi).is_disabled(), id(b108_wifi).is_connected(), true, id(b108_wifi).is_ap_active(), millis(), venta_b136::hotspot_client.load(), esphome::venta_panel::wifi_setup_b115::setup().busy());
+          else:
+            - lambda: venta_b136::bridge().network(!id(b108_wifi).is_disabled(), id(b108_wifi).is_connected(), false, id(b108_wifi).is_ap_active(), millis(), venta_b136::hotspot_client.load(), esphome::venta_panel::wifi_setup_b115::setup().busy());

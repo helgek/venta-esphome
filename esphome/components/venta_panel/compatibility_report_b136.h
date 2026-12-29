@@ -9,7 +9,7 @@
 namespace esphome::venta_panel::report_b136 {
 struct Part {std::string label;unsigned type,subtype;uint32_t address,size;bool encrypted=false;};
 struct Facts {
-  bool recognized=false,confirmed=false,reference_layout=false,own_risk=false,can_return=false;
+  bool recognized=false,confirmed=false,reference_layout=false,own_risk=false,can_return=false,replaced=false;
   std::string version,project,idf,built,sha256;uint32_t image_bytes=0,flash_bytes=0;
   unsigned chip_model=0,chip_revision=0,cores=0,features=0;std::vector<Part> parts;
   bool flash_encrypted=false,secure_boot=false,touched=false,display=false,climate=false;uint32_t flash_id=0,running_at=0,next_at=0;
@@ -35,7 +35,7 @@ inline std::string draft(const Facts &f){
      "\n- Differences to the AH510 (size, keys, symbols, additional functions such as an air purifier): please add"
      "\n- Number of fan speeds: please add"
      "\n- DeviceType and HwIndexMB, shown by the Venta Original Firmware at /api/telemetry (leave out MacAdress): please add";
-  o+="\n\n## Venta Original Firmware\n\n- Version: ";o+=f.recognized?"1.0.0.6 (recognised)":clean(f.version)+" (not recognised)";
+  o+="\n\n## Venta Original Firmware\n\n- Version: ";o+=f.replaced?"1.0.0.6 before, replaced by updates of the Venta ESPHome Firmware":f.recognized?"1.0.0.6 (recognised)":clean(f.version)+" (not recognised)";
   if(!f.recognized)o+="\n- Program name: "+clean(f.project)+"\n- Built with ESP-IDF: "+clean(f.idf)+"\n- Built on: "+clean(f.built);
   std::snprintf(b,sizeof(b),"\n- Program size: %lu bytes\n- Program check sum (SHA-256): ",(unsigned long)f.image_bytes);
   o+=b;o+=f.sha256.empty()?"not available":f.sha256;

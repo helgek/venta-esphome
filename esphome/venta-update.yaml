@@ -1,0 +1,8 @@
+# Remote package for your own ESPHome: brings the current Venta ESPHome Firmware. Not a complete configuration.
+# Name, address and update password belong into your own file. The installation page fills them in, see docs/UPDATES.md.
+packages:
+  firmware: !include packages/venta-ah510.yaml
+external_components:
+  - source: github://helgek/venta-esphome@main
+    components: [venta_guard]
+venta_guard:

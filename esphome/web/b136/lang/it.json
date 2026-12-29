@@ -426,5 +426,18 @@
 "Other model, own risk": "Altro modello, a tuo rischio",
 "The label shows another model": "Sull'etichetta c'è un altro modello",
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Puoi provare i comandi per 30 minuti al massimo. Le impostazioni non vengono salvate e l'uso permanente non è possibile.",
-"Analysis guide": "Guida all'analisi"
+"Analysis guide": "Guida all'analisi",
+"Updates with ESPHome": "Aggiornamenti con ESPHome",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.": "Le nuove versioni arrivano via Wi-Fi dal tuo ESPHome. Il primo aggiornamento sostituisce il Venta Original Firmware sul dispositivo. Dopo, solo il flash via cavo permette di tornarvi.",
+"This is needed before the first update:": "Serve prima del primo aggiornamento:",
+"Create ESPHome configuration": "Crea configurazione ESPHome",
+"Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.": "Apre la pagina del progetto. L'indirizzo e il nome di questo dispositivo sono già inseriti e non vengono inviati da nessuna parte.",
+"Updates have replaced the Venta Original Firmware. The previous version stays stored as a safety net.": "Gli aggiornamenti hanno sostituito il Venta Original Firmware. La versione precedente resta salvata come rete di sicurezza.",
+"Hold Power on the device for 10 seconds to start the previous version.": "Tieni premuto Power sul dispositivo per 10 secondi per avviare la versione precedente.",
+"Holding Power for 10 seconds always works, even with all keys locked. It starts the previous version.": "Tenere premuto Power per 10 secondi funziona sempre, anche con tutti i tasti bloccati. Così si avvia la versione precedente.",
+"This version is being checked. Until it has run for one minute without faults, the previous version starts after a power failure.": "Questa versione è in verifica. Finché non ha funzionato un minuto senza errori, dopo un'interruzione di corrente parte la versione precedente.",
+"This version stays selected as soon as the device is switched off. Until then, the previous version starts after a power failure.": "Questa versione resta selezionata appena il dispositivo viene spento. Fino ad allora, dopo un'interruzione di corrente parte la versione precedente.",
+"This version could not be selected. The previous version starts next time.": "Impossibile selezionare questa versione. Al prossimo avvio parte la versione precedente.",
+"An update is being installed": "Installazione di un aggiornamento in corso",
+"Do not unplug the device. It restarts by itself.": "Non staccare la spina. Il dispositivo si riavvia da solo."
 }

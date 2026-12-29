@@ -1,0 +1,16 @@
+# Venta ESPHome Firmware: updates from your own ESPHome.
+# The first installation replaces the Venta Original Firmware for good.
+esphome:
+  name: @NAME@
+  friendly_name: Venta AH510
+  name_add_mac_suffix: false
+
+packages:
+  venta: github://helgek/venta-esphome/esphome/venta-update.yaml@main
+
+wifi:
+  use_address: @IP@
+
+ota:
+  - platform: esphome
+    password: "@PASSWORD@"

@@ -426,5 +426,18 @@
 "Other model, own risk": "Alt model, pe propriul risc",
 "The label shows another model": "Pe etichetă scrie alt model",
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Poți încerca comenzile cel mult 30 de minute. Setările nu se salvează, iar folosirea permanentă nu este posibilă.",
-"Analysis guide": "Ghid de analiză"
+"Analysis guide": "Ghid de analiză",
+"Updates with ESPHome": "Actualizări cu ESPHome",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.": "Versiunile noi vin prin Wi-Fi din ESPHome-ul tău. Prima actualizare înlocuiește Venta Original Firmware de pe dispozitiv. După aceea, doar scrierea prin cablu duce înapoi la el.",
+"This is needed before the first update:": "Este necesar înainte de prima actualizare:",
+"Create ESPHome configuration": "Creează configurația ESPHome",
+"Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.": "Deschide pagina proiectului. Adresa și numele acestui dispozitiv sunt deja completate acolo și nu sunt trimise nicăieri.",
+"Updates have replaced the Venta Original Firmware. The previous version stays stored as a safety net.": "Actualizările au înlocuit Venta Original Firmware. Versiunea anterioară rămâne salvată ca plasă de siguranță.",
+"Hold Power on the device for 10 seconds to start the previous version.": "Ține apăsat Power pe dispozitiv timp de 10 secunde pentru a porni versiunea anterioară.",
+"Holding Power for 10 seconds always works, even with all keys locked. It starts the previous version.": "Apăsarea Power timp de 10 secunde funcționează mereu, chiar și cu toate tastele blocate. Pornește versiunea anterioară.",
+"This version is being checked. Until it has run for one minute without faults, the previous version starts after a power failure.": "Această versiune este în curs de verificare. Până când rulează un minut fără erori, după o pană de curent pornește versiunea anterioară.",
+"This version stays selected as soon as the device is switched off. Until then, the previous version starts after a power failure.": "Această versiune rămâne selectată imediat ce dispozitivul este oprit. Până atunci, după o pană de curent pornește versiunea anterioară.",
+"This version could not be selected. The previous version starts next time.": "Această versiune nu a putut fi selectată. La următoarea pornire rulează versiunea anterioară.",
+"An update is being installed": "Se instalează o actualizare",
+"Do not unplug the device. It restarts by itself.": "Nu scoate dispozitivul din priză. Repornește singur."
 }

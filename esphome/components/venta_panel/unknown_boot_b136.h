@@ -2,7 +2,7 @@
 #include <cstdint>
 // What to do when the original firmware is not the reviewed AH510 image.
 namespace venta_b136 {
-enum class Boot:uint8_t {NotStarted,Known,UnknownReturn,UnknownStay,Refused};
+enum class Boot:uint8_t {NotStarted,Known,UnknownReturn,UnknownStay,Refused,Alone}; // Alone: replaced by updates of this firmware
 constexpr bool unknown(Boot b){return b==Boot::UnknownReturn||b==Boot::UnknownStay;}
 // known_ready: the unchanged AH510 start succeeded. known_selected: it already chose the
 // reviewed original for the next start and armed its own timer; then nothing is added here.

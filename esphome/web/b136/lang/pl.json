@@ -426,5 +426,18 @@
 "Other model, own risk": "Inny model, na własne ryzyko",
 "The label shows another model": "Na tabliczce jest inny model",
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Sterowanie można wypróbować najwyżej przez 30 minut. Ustawienia nie są zapisywane, a praca stała nie jest możliwa.",
-"Analysis guide": "Instrukcja analizy"
+"Analysis guide": "Instrukcja analizy",
+"Updates with ESPHome": "Aktualizacje przez ESPHome",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.": "Nowe wersje przychodzą przez Wi-Fi z Twojego ESPHome. Pierwsza aktualizacja zastępuje Venta Original Firmware w urządzeniu. Potem powrót do niego jest możliwy tylko przez wgranie kablem.",
+"This is needed before the first update:": "To jest potrzebne przed pierwszą aktualizacją:",
+"Create ESPHome configuration": "Utwórz konfigurację ESPHome",
+"Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.": "Otwiera stronę projektu. Adres i nazwa tego urządzenia są tam już wpisane i nie są nigdzie wysyłane.",
+"Updates have replaced the Venta Original Firmware. The previous version stays stored as a safety net.": "Aktualizacje zastąpiły Venta Original Firmware. Poprzednia wersja pozostaje zapisana jako zabezpieczenie.",
+"Hold Power on the device for 10 seconds to start the previous version.": "Przytrzymaj Power na urządzeniu przez 10 sekund, aby uruchomić poprzednią wersję.",
+"Holding Power for 10 seconds always works, even with all keys locked. It starts the previous version.": "Przytrzymanie Power przez 10 sekund działa zawsze, nawet gdy wszystkie przyciski są zablokowane. Uruchamia poprzednią wersję.",
+"This version is being checked. Until it has run for one minute without faults, the previous version starts after a power failure.": "Ta wersja jest sprawdzana. Dopóki nie działa minutę bez błędów, po zaniku prądu uruchomi się poprzednia wersja.",
+"This version stays selected as soon as the device is switched off. Until then, the previous version starts after a power failure.": "Ta wersja pozostanie wybrana, gdy tylko wyłączysz urządzenie. Do tego czasu po zaniku prądu uruchomi się poprzednia wersja.",
+"This version could not be selected. The previous version starts next time.": "Nie udało się wybrać tej wersji. Przy następnym starcie uruchomi się poprzednia wersja.",
+"An update is being installed": "Trwa instalowanie aktualizacji",
+"Do not unplug the device. It restarts by itself.": "Nie odłączaj urządzenia od prądu. Uruchomi się ponownie samo."
 }
