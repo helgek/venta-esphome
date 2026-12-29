@@ -59,7 +59,7 @@ def control(k,v):return json.load(urllib.request.urlopen(urllib.request.Request(
 def first():
     prepared();control('mode',1);ck('fan runs',until(lambda:val('stage')!='0',20))
     ck('first update accepted',update()=='begun',log()[-300:]);ck('fan stopped before',val('stage')=='0')
-    s=state();ck('original gone, own version selected',s['alone'] and not s['can_return'] and nxt()==APP1)
+    ck('own version selected at once',nxt()==APP1,nxt());ck('page shows that the original is gone',until(lambda:state()['alone'] and not state()['can_return'],3),state())
     ck('only one at a time',update()=='refused')
     ctl('updateend=0');ck('failed transfer: goes on',until(lambda:val('update')=='failed',5) and state()['stay_state']=='On' and nxt()==APP1)
     r=setup('/setup/overwrite',value=0);ck('protection is over',not r['ok'],r)

@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <string_view>
 namespace venta_b136_web {
-inline constexpr char etag[]="\"509334f8f3ab9253\"";
+inline constexpr char etag[]="\"7143484efc97aac0\"";
 struct File {std::string_view path;const char *type;const std::string_view *parts;size_t count;};
 inline constexpr std::string_view part0[]={R"~~(<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta AH510</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"></head><body>
 <header><div class="bar"><h1>Venta AH510</h1><span id="conn" class="pill">…</span><select id="lang" aria-label="Language"></select></div>
@@ -264,7 +264,7 @@ const haKey=()=>part(t('Connection to Home Assistant'),s.ha_key=='Fixed'?t('This
 const PAGE='https://helgek.github.io/venta-esphome/setup.html';
 const upd=()=>!s.updates||s.risk||s.confirm_model||s.kept=='Not available'?'':group('soft2',t('Updates with ESPHome'),'',part('',s.alone?t('Updates have replaced the Venta Original Firmware. The previous version stays stored as a safety net.')+' '+t('Hold Power on the device for 10 seconds to start the previous version.'):t('New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.'),
  s.alone?'':`<p class="dim">${t('This is needed before the first update:')}</p>`+rows([[t('Permanent operation'),yes(s.stay_state=='On')],[t('Overwriting allowed'),yes(s.overwrite)]]))+
- part('',t('Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.'),`<a class="btn main" id="cfg" target="_blank" rel="noopener" href="${PAGE}?lang=${lang}#esphome=${encodeURIComponent([s.hotspot||!s.link?'':s.link.ip,s.name].join())}">${t('Create ESPHome configuration')}</a>`),'','upd');
+ (s.alone?'':part('',t('Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.'),`<a class="btn main" id="cfg" target="_blank" rel="noopener" href="${PAGE}?lang=${lang}#esphome=${encodeURIComponent([s.hotspot||!s.link?'':s.link.ip,s.name].join())}">${t('Create ESPHome configuration')}</a>`)),'','upd');
 // Another model at own risk: nothing is stored, so there is nothing to show or erase.
 const store=off=>s.risk&&s.identity=='known'?'':group('keep',t('Settings on the device'),'',part('',s.kept=='Not available'?t('Your settings cannot be saved on this device. They are lost after a restart.'):t('Your settings are saved on the device and stay after a power failure.'),rows([[t('Status'),w(s.kept)]]),'')+haKey()+(s.kept=='Not available'?'':part(t('Erase all settings'),t('Fan, target humidity, display, Wi-Fi, password and the permission to overwrite go back to their initial state. The firmware itself stays.'),form('/setup/erase',t('Erase'),check('accept','erase',t('Yes, erase all my settings.')),{cls:'danger',off}),'warn')),'','keep',[[t('Status'),w(s.kept),s.kept=='Error']]);
 const danger=()=>`<p>${t('On another model, the fan, display or sensors may be wired differently. The protection when water runs out or the housing is open may fail, and the device may be damaged.')}</p><p><b>${t('Stay with the device and pull the plug if something seems wrong.')}</b></p>${form('/setup/risk',t('Unlock controls'),hid('value','1')+check('accept','own-risk',t('I understand the danger and use the controls at my own risk.')),{wait:t('Please wait…')})}`;
