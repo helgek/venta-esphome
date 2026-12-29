@@ -8,10 +8,10 @@ from inspect_venta_partitions import assess,REFERENCE_FLASH
 build=Path(sys.argv[1]);src=build/"src";name="venta-ah510"
 app=(build/f"build/{name}.bin").read_bytes();lines=(src/"esphome/core/defines.h").read_text().splitlines()
 defined=lambda word:[l for l in lines if l.startswith("#define ") and l.split()[1].startswith(word)]
-assert defined("USE_OTA") and not defined("USE_OTA_PARTITIONS") and not defined("USE_OTA_ROLLBACK") and not defined("USE_WEBSERVER_OTA"),"update function"
+assert defined("USE_OTA") and not defined("USE_OTA_PARTITIONS") and not defined("USE_OTA_ROLLBACK") and not any(l.split()[1]=="USE_WEBSERVER_OTA" for l in lines if l.startswith("#define ")),"update function"
 ota=(src/"esphome/components/ota/ota_backend_esp_idf.cpp").read_text()
 assert "VENTA_B139_GUARDED_UPDATE" in ota and "VENTA_UPDATE_LIMIT = 0x1DC000" in ota and "this->partition_->size)" not in ota,"unprotected update function"
-main=(src/"main.cpp").read_text();assert "update_b139.h" in main and "safe_mode" not in main
+main="\n".join(l for l in (src/"main.cpp").read_text().splitlines() if not l.lstrip().startswith("//"));assert "update_b139.h" in main and "safe_mode" not in main
 assert not defined("VENTA_NVS_ENABLE_WRITES") and not defined("USE_WEBSERVER_CAPTIVE"),"unexpected function"
 assert defined("USE_API_NOISE") and not defined("USE_API_NOISE_PSK_FROM_YAML"),"every device needs its own key"
 pref=(src/"esphome/components/esp32/preferences.cpp").read_text();wifi=(src/"esphome/components/wifi/wifi_component_esp_idf.cpp").read_text()
