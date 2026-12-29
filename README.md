@@ -50,6 +50,7 @@ The [installation page](https://helgek.github.io/venta-esphome/setup.html) leads
 | [Risks and way back](docs/SAFETY.md) | [Hardware of the AH510](docs/HARDWARE.md) |
 | [Home Assistant](docs/HOME_ASSISTANT.md) | [Build, test, simulate](docs/DEVELOPMENT.md) |
 | [Help with problems](docs/TROUBLESHOOTING.md) | [Contribute](CONTRIBUTING.md) |
+| [Updates from ESPHome](docs/UPDATES.md) | |
 | [Test status](docs/TEST_STATUS.md) | [Publish a version](docs/RELEASING.md) |
 
 ## Licence

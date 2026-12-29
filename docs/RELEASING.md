@@ -20,6 +20,8 @@ The workflow tests, builds, makes the installation files of both firmwares, adds
 
 The first files (1.0.1, diagnostic firmware 1.0.1) were built from this source with `tools/build.sh` and `tools/build_diagnostic.sh` and added by hand before the project was published on 27 December 2026, so there is no GitHub release for them. The next version uses the workflow.
 
+From 1.1.0 on, people who use [updates from ESPHome](UPDATES.md) build from `main`. Merge changes to `esphome/` only after they have run on a device.
+
 Every push to `main` that changes `site/` or `esphome/web/` updates the public project page right away.
 
 To withdraw a version, set `site/release.json` back to the previous content, or to `null`.

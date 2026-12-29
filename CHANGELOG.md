@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+Planned as 1.1.0, only simulated so far.
+
+- Updates over Wi-Fi from your own ESPHome, after permanent operation is on and overwriting is allowed. The first update replaces the Venta Original Firmware for good.
+- Operation without the Venta Original Firmware: full controls, way back to the previous version after three crashes or by holding Power for 10 seconds
+- The installation page creates a filled-in ESPHome configuration
+
 ## [1.0.1]
 
 First public version, development version B138. This build has only been simulated so far; earlier builds ran on one AH510. Supported device: Venta AH510 with the Venta Original Firmware 1.0.0.6.

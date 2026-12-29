@@ -30,15 +30,16 @@ A suffix such as `_b138` is the development step in which the file was created o
 2. **Only one file writes to the flash**, and only to the last 16 KB of the second firmware partition. Settings are appended with a checksum, so that a power failure leaves either the old or the new state.
 3. **The areas of the Venta Original Firmware are only read.**
 4. **The next start** is changed in few, known places. The Venta Original Firmware is verified before it is selected.
-5. **No update function.** The component `venta_guard` stops the build.
+5. **Only the guarded update function.** It refuses every update unless permanent operation is on and overwriting is allowed, see [Updates](UPDATES.md). The component `venta_guard` stops the build if the protection is missing or a second way to update is added.
 
 ## Changes to ESPHome
 
-An unchanged ESPHome opens the settings area (NVS) of the Venta Original Firmware and could format it. [`tools/build.sh`](../tools/build.sh) therefore changes the fixed ESPHome version in the container before compiling:
+An unchanged ESPHome opens the settings area (NVS) of the Venta Original Firmware and could format it. The component [`venta_guard`](../esphome/components/venta_guard/__init__.py) therefore puts changed copies of three ESPHome files into the build. The installed ESPHome stays as it is:
 
 | Script in `esphome/tools` | Effect |
 |---|---|
-| `protect_esphome.py`, `protect_no_nvs_init.py` | NVS is not opened, Wi-Fi data stay in RAM, the update code is disabled |
+| `protect_esphome.py`, `protect_no_nvs_init.py` | NVS is not opened, Wi-Fi data stay in RAM, the settings area is never formatted |
+| `guard_updates.py` | updates are asked for first, keep the own settings and stay unproven until they have run for a minute |
 | `keep_api_key.py` | the key for Home Assistant is stored in the own area instead of NVS |
 
-They only accept the exact, reviewed ESPHome source. A newer ESPHome version therefore always needs a review. If the changes are missing, the build stops.
+If one of the places to change is missing or different, the build stops. If only other parts of these files differ from the reviewed version, it continues with a warning, so that a newer ESPHome usually works.
