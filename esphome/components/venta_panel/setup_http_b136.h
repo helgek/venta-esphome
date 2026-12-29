@@ -263,7 +263,7 @@ class Http {
     const auto self=peer(r);bool first=true;
     for(const auto &c:venta_b136::client_snapshot()){if(!first)j+=',';first=false;j+=client_b136::json(c,seen_.find(c.ip),self);}
     j+=']';j+=std::string(",\"checked\":")+(open&&checked()?"true":"false")+",\"updates\":"+(venta_b139::built()?"true":"false");
-    if(venta_b139::built())j+=",\"updating\":"+std::string(venta_b136::updating.load()?"true":"false")+",\"name\":\""+client_b136::escape(esphome::App.get_name())+"\"";
+    if(venta_b139::built())j+=",\"updating\":"+std::string(venta_b136::updating.load()?"true":"false")+",\"name\":\""+client_b136::escape(esphome::App.get_name().c_str())+"\"";
     if(open)j+=",\"original_network\":\""+client_b136::escape(wifi_import_b136::saved_name())+"\"";
     if(open&&venta_b136::is_unknown()){
       j+=",\"report\":\"";for(char c:report()){if(c=='\n')j+="\\n";else if(c!='"'&&c!='\\'&&uint8_t(c)>=32)j+=c;}j+='"';
