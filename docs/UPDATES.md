@@ -1,10 +1,10 @@
 # Updates from your own ESPHome
 
-> **Done once so far**, on one AH510 on 31 December 2026. The way back to the previous version is only simulated. Current state: [Test status](TEST_STATUS.md).
+> **Done twice so far**, on one AH510 on 31 December 2026. The way back to the previous version is only simulated. Current state: [Test status](TEST_STATUS.md).
 
 From version 1.1.0 on, the Venta ESPHome Firmware accepts updates over Wi-Fi from your own ESPHome. Versions 1.0.x have no update function: [transfer 1.1.0 or newer](INSTALL.md#new-versions) through the Venta Original Firmware first.
 
-**The first update replaces the Venta Original Firmware for good.** ESPHome always writes into the firmware partition that is not running, and that is where the Venta Original Firmware is stored. After that, only flashing by cable leads back to it, and this has not been tried yet. If you do not need updates from ESPHome, stay with the transfer through the Venta Original Firmware.
+**The first update replaces the Venta Original Firmware for good.** ESPHome always writes into the firmware partition that is not running, and that is where the Venta Original Firmware is stored. After that, only flashing by cable leads back to it. The owner of this project has tested that on an AH510. If you do not need updates from ESPHome, stay with the transfer through the Venta Original Firmware.
 
 ## Prepare
 

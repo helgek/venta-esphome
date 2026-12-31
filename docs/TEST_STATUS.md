@@ -1,10 +1,8 @@
 # Test status
 
-As of 27 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
+As of 31 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest recorded run up to version 1.0.1: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds. A run of several days has not been completed.
-
-The test build 1.1.0-test1 has run for more than 47 hours without a restart or fault (29 to 31 December 2026), switched off all the time, so without the fan.
+**Longest uninterrupted run on the device: about 48 hours** (29 to 31 December 2026), with a test build of the coming version 1.1.0: no restart, no fault. The fan was off almost all the time. An earlier build ran for about 17.5 hours. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -25,11 +23,11 @@ The test build 1.1.0-test1 has run for more than 47 hours without a restart or f
 | Venta ESPHome Firmware joins the saved Wi-Fi without asking, confirmed by the owner | ✓ | |
 | Venta Diagnostic Firmware joins the saved Wi-Fi, confirmed by the owner | ✓ | |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
+| Flashing by cable (e.g. using PCBite + USB to TTL serial adapter), confirmed by the owner | ✓ | |
+| [Updates from ESPHome](UPDATES.md) with test builds of 1.1.0 (31 December 2026): refused while overwriting is not allowed; first and second update started by the owner; settings, counters and permanent operation kept | ✓ | |
+| Operation without the Venta Original Firmware: since 31 December 2026, not yet for a day | ✓ | |
+| Updates from ESPHome: the other refusals, new version that crashes and way back to the previous version, power failure while writing | | ✓ |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
-| [Updates from ESPHome](UPDATES.md): an update is refused while overwriting is not allowed (31 December 2026, test build 1.1.0-test1) | ✓ | |
-| First update from ESPHome, started by the owner: restart, settings, counters and permanent operation (31 December 2026, test build) | ✓ | |
-| Updates from ESPHome (from version 1.1.0, not published yet): the other refusals, new version that crashes, power failure while writing | | ✓ |
-| Operation without the Venta Original Firmware: running since 31 December 2026, not yet for a day | ✓ | |
 
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:
 
@@ -44,4 +42,4 @@ The test build 1.1.0-test1 has run for more than 47 hours without a restart or f
 - Switch-off timer, key lock, quiet Automatic, correction of the readings
 - Continuing after the water really ran out and was refilled
 
-Open: a run of several days, message E2, flashing by cable (e.g. using PCBite + USB to TTL serial adapter), any other device.
+Open: message E2, way back to the previous version after an update, any other device.
