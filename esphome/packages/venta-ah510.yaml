@@ -44,6 +44,9 @@ esp32:
       CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE: "n"
       # Setup server (4 clients), its listener/control socket and hotspot name replies.
       CONFIG_LWIP_MAX_SOCKETS: "24"
+      # The check of the router's offer counts any answer as another device, even one that still names this
+      # device itself. After a restart it can then refuse its own previous address and get a new one.
+      CONFIG_LWIP_DHCP_DOES_NOT_CHECK_OFFERED_IP: "y"
       # Settings are stored behind this program in its own slot; only store_esp32_b138.h writes there.
       CONFIG_SPI_FLASH_DANGEROUS_WRITE_ALLOWED: "y"
 # Compiled up to DEBUG on purpose: more detailed levels could print passwords.

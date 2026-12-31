@@ -27,7 +27,9 @@ The test build 1.1.0-test1 has run for more than 47 hours without a restart or f
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 | [Updates from ESPHome](UPDATES.md): an update is refused while overwriting is not allowed (31 December 2026, test build 1.1.0-test1) | ✓ | |
-| Updates from ESPHome (from version 1.1.0, not published yet): the other refusals, first update, operation without the Venta Original Firmware, new version that crashes, power failure while writing | | ✓ |
+| First update from ESPHome, started by the owner: restart, settings, counters and permanent operation (31 December 2026, test build) | ✓ | |
+| Updates from ESPHome (from version 1.1.0, not published yet): the other refusals, new version that crashes, power failure while writing | | ✓ |
+| Operation without the Venta Original Firmware: running since 31 December 2026, not yet for a day | ✓ | |
 
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:
 
