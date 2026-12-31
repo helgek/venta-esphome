@@ -40,10 +40,8 @@ docker run --rm --entrypoint /bin/bash -e CHECK="$CHECK" ${DOCKER_ARGS:-} \
   esphome compile venta-ah510.yaml >compile.log 2>&1 || { show compile.log; exit 1; }
   python3 tools/check_build.py .esphome/build/venta-ah510
   # The final settings of ESP-IDF, not only the wish in the configuration.
-  h="$(find .esphome/build/venta-ah510 -name sdkconfig.h | head -n 1)"
-  if ! grep -q "define CONFIG_LWIP_DHCP_DOES_NOT_CHECK_OFFERED_IP 1" "$h"; then
-    echo "The check of the offered address is still on ($h)"; grep -rn "DHCP_DOES" .esphome/build/venta-ah510 --include="sdkconfig*" | head; exit 1
-  fi
+  grep -q "define CONFIG_LWIP_DHCP_DOES_NOT_CHECK_OFFERED_IP 1" .esphome/build/venta-ah510/build/config/sdkconfig.h ||
+    { echo "The check of the offered address is still on"; exit 1; }
   cp .esphome/build/venta-ah510/build/venta-ah510.bin /out/venta-ah510.bin
   chown "$(stat -c %u:%g /out)" /out/venta-ah510.bin
 '
