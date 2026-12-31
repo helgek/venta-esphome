@@ -1,6 +1,6 @@
 # Updates from your own ESPHome
 
-> **Done twice so far**, on one AH510 on 31 December 2026. The way back to the previous version is only simulated. Current state: [Test status](TEST_STATUS.md).
+> **Done twice so far**, on one AH510 on 31 December 2026. Going back to the previous version with the Power key worked too; the automatic way back after crashes is only simulated. Current state: [Test status](TEST_STATUS.md).
 
 From version 1.1.0 on, the Venta ESPHome Firmware accepts updates over Wi-Fi from your own ESPHome. Versions 1.0.x have no update function: [transfer 1.1.0 or newer](INSTALL.md#new-versions) through the Venta Original Firmware first.
 
