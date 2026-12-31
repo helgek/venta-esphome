@@ -9,6 +9,7 @@ What ran on the device is listed in the [test status](https://github.com/helgek/
 - The installation page creates a filled-in ESPHome configuration
 - The device no longer checks by itself whether an address offered by the router is in use. The check could mistake an old entry of the device for another one, which is the likely reason for changing addresses (not confirmed yet). A fixed address is still checked.
 - Fewer values in the Advanced view: fan, display, water and cleaning show only what can be used
+- Demo on the project page: the real program with a simulated device in the browser
 
 ## [1.0.1]
 

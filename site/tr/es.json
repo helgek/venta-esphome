@@ -493,5 +493,7 @@
 "one device, longest run about 48 hours": "un aparato, funcionamiento más largo de unas 48 horas",
 "31 December 2026": "31 de diciembre de 2026",
 "In the worst cases the only remedy is to open the device and flash it by cable, for example using PCBite and a USB to TTL serial adapter. This has been tested on an AH510.": "En los peores casos solo queda abrir el aparato y flashearlo por cable, por ejemplo con PCBite y un adaptador serie USB a TTL. Se ha probado en un AH510.",
-"The built-in way back is gone": "Se pierde la vuelta atrás integrada"
+"The built-in way back is gone": "Se pierde la vuelta atrás integrada",
+"Try the web interface": "Prueba la interfaz web",
+"In the demo, the real program runs in your browser with a simulated device.": "En la demo, el programa real funciona en tu navegador con un aparato simulado."
 }

@@ -21,15 +21,29 @@
 #define ESP_IDF_VERSION_MAJOR 5
 using esp_err_t=int;constexpr int ESP_OK=0,ESP_FAIL=-1,ESP_ERR_NVS_NOT_FOUND=0x1102;
 namespace sim {
+inline const char*shown="Net \"x\" \xc3\xa4"; // name that the router reports
+inline int phones=3; // devices in the hotspot
 inline std::vector<uint8_t> flash;inline std::atomic<bool> ap{false},sta{false},restarted{false};inline std::atomic<int> mask{0},boots{0};
 inline std::atomic<bool> image_ok{true},layout_ok{true};inline std::string home="goodnet";
 inline std::string net,pass;
 }
 namespace sim{inline int64_t uptime=0;}
+#ifdef VENTA_DEMO // demo/device.cpp: one thread, and a clock that only the demo moves
+namespace sim{inline int64_t clock_us=0;struct TaskPause{};void wait(int ms);void timer(void(*f)(void*),void*a,uint64_t us);void task(void(*f)(void*),void*a);}
+inline int64_t esp_timer_get_time(){return sim::clock_us+sim::uptime;}
+#else
 inline int64_t esp_timer_get_time(){static auto t=std::chrono::steady_clock::now();return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-t).count()+sim::uptime;}
+#endif
 using esp_timer_handle_t=void*;struct esp_timer_create_args_t{void(*callback)(void*);void*arg;int dispatch_method;const char*name;};enum{ESP_TIMER_TASK};
 // Only the fan pulse timer exists here; everything else keeps its fallback.
-inline int esp_timer_create(const esp_timer_create_args_t*a,void**h){if(std::strcmp(a->name,"venta_fan"))return -1;*h=new esp_timer_create_args_t(*a);return 0;}inline int esp_timer_start_once(void*h,uint64_t us){auto*a=static_cast<esp_timer_create_args_t*>(h);if(!a)return -1;std::thread([a,us]{std::this_thread::sleep_for(std::chrono::microseconds(us));a->callback(a->arg);}).detach();return 0;}inline int esp_timer_delete(void*){return 0;}inline bool esp_timer_is_active(void*){return false;}
+inline int esp_timer_create(const esp_timer_create_args_t*a,void**h){if(std::strcmp(a->name,"venta_fan"))return -1;*h=new esp_timer_create_args_t(*a);return 0;}inline int esp_timer_start_once(void*h,uint64_t us){auto*a=static_cast<esp_timer_create_args_t*>(h);if(!a)return -1;
+#ifdef VENTA_DEMO
+  sim::timer(a->callback,a->arg,us);
+#else
+  std::thread([a,us]{std::this_thread::sleep_for(std::chrono::microseconds(us));a->callback(a->arg);}).detach();
+#endif
+  return 0;}
+inline int esp_timer_delete(void*){return 0;}inline bool esp_timer_is_active(void*){return false;}
 inline void esp_restart(){sim::restarted=true;}
 inline void esp_fill_random(void*p,size_t n){static std::random_device r;for(size_t i=0;i<n;++i)static_cast<uint8_t*>(p)[i]=uint8_t(r());}
 // partitions
@@ -102,10 +116,19 @@ using portMUX_TYPE=int;
 #define portENTER_CRITICAL_ISR(x) (void)(x)
 #define portEXIT_CRITICAL_ISR(x) (void)(x)
 #define pdMS_TO_TICKS(x) (x)
-inline void vTaskDelay(int n){std::this_thread::sleep_for(std::chrono::milliseconds(n>1?n:0));}inline int xPortGetCoreID(){return 0;}
-using TickType_t=uint32_t;enum{pdPASS=1};inline TickType_t xTaskGetTickCount(){return TickType_t(esp_timer_get_time()/1000);}inline void vTaskDelayUntil(TickType_t*l,TickType_t n){*l+=n;const int d=int(*l-xTaskGetTickCount());if(d>0)vTaskDelay(d);else *l=xTaskGetTickCount();}
+inline int xPortGetCoreID(){return 0;}
+using TickType_t=uint32_t;enum{pdPASS=1};inline TickType_t xTaskGetTickCount(){return TickType_t(esp_timer_get_time()/1000);}
+#ifdef VENTA_DEMO
+inline void vTaskDelay(int n){sim::wait(n);}
+inline void vTaskDelayUntil(TickType_t*,TickType_t){throw sim::TaskPause{};} // the demo calls the task again
+inline int xTaskCreatePinnedToCore(void(*f)(void*),const char*,int,void*a,int,void*,int){sim::task(f,a);return pdPASS;}
+#else
+inline void vTaskDelay(int n){std::this_thread::sleep_for(std::chrono::milliseconds(n>1?n:0));}
+inline void vTaskDelayUntil(TickType_t*l,TickType_t n){*l+=n;const int d=int(*l-xTaskGetTickCount());if(d>0)vTaskDelay(d);else *l=xTaskGetTickCount();}
 inline int xTaskCreatePinnedToCore(void(*f)(void*),const char*,int,void*a,int,void*,int){std::thread(f,a).detach();return pdPASS;}
-// i2c with a sensor that answers 23.4 °C and 46.3 %
+#endif
+// i2c with a sensor that answers 23.4 °C and 46.3 % unless a test changes it
+namespace sim{inline std::atomic<int> raw_t{25614},raw_h{30343};}
 using i2c_master_bus_handle_t=void*;using i2c_master_dev_handle_t=void*;enum{I2C_CLK_SRC_DEFAULT,I2C_ADDR_BIT_LEN_7};
 struct i2c_master_bus_config_t{int i2c_port;gpio_num_t sda_io_num,scl_io_num;int clk_source,glitch_ignore_cnt;struct{bool enable_internal_pullup;}flags;};
 struct i2c_device_config_t{int dev_addr_length,device_address,scl_speed_hz;};
@@ -115,7 +138,7 @@ inline int i2c_master_transmit(void*,const uint8_t*,size_t,int){return 0;}
 inline int i2c_master_receive(void*d,uint8_t*p,size_t n,int){
   auto crc=[](uint8_t a,uint8_t b){uint8_t v=0xff;for(uint8_t x:{a,b}){v^=x;for(int i=0;i<8;++i)v=uint8_t((v&0x80)?(v<<1)^0x31:v<<1);}return v;};
   if(reinterpret_cast<intptr_t>(d)!=0x70){std::memset(p,sim::key,n);return 0;}
-  const uint16_t w[2]={uint16_t(n==3?0x0887:25614),30343};for(size_t i=0;i<n/3;++i){p[3*i]=uint8_t(w[i]>>8);p[3*i+1]=uint8_t(w[i]);p[3*i+2]=crc(p[3*i],p[3*i+1]);}return 0;}
+  const uint16_t w[2]={uint16_t(n==3?0x0887:sim::raw_t.load()),uint16_t(sim::raw_h.load())};for(size_t i=0;i<n/3;++i){p[3*i]=uint8_t(w[i]>>8);p[3*i+1]=uint8_t(w[i]);p[3*i+2]=crc(p[3*i],p[3*i+1]);}return 0;}
 // network
 struct esp_ip4_addr_t{uint32_t addr;};struct esp_netif_ip_info_t{esp_ip4_addr_t ip,netmask,gw;};struct esp_netif_t{bool ap;};
 struct esp_netif_pair_mac_ip_t{uint8_t mac[6];esp_ip4_addr_t ip;};
@@ -134,11 +157,18 @@ inline int esp_netif_dhcps_get_clients_by_mac(esp_netif_t*,int n,esp_netif_pair_
 enum{WIFI_IF_STA=0,WIFI_IF_AP=1,WIFI_AUTH_WPA2_PSK=3,WIFI_AUTH_WPA2_WPA3_PSK=7};struct wifi_config_t{struct{int authmode;}ap;};inline int esp_wifi_get_config(int,wifi_config_t*c){c->ap.authmode=3;return 0;}
 struct wifi_ap_record_t{uint8_t bssid[6],ssid[33];uint8_t primary;int8_t rssi;int authmode;uint32_t phy_11b:1,phy_11g:1,phy_11n:1;};
 inline int esp_wifi_get_mac(int i,uint8_t*m){const uint8_t x[6]={0x02,0,0,0,0,uint8_t(i)};std::memcpy(m,x,6);return 0;}
-inline int esp_wifi_sta_get_ap_info(wifi_ap_record_t*r){*r={{0xc8,0x0e,0x14,1,2,3},{},6,-57,3,1,1,1};std::strcpy(reinterpret_cast<char*>(r->ssid),"Net \"x\" \xc3\xa4");return 0;}
+inline int esp_wifi_sta_get_ap_info(wifi_ap_record_t*r){*r={{0xc8,0x0e,0x14,1,2,3},{},6,-57,3,1,1,1};std::strcpy(reinterpret_cast<char*>(r->ssid),sim::shown);return 0;}
 struct wifi_sta_info_t{uint8_t mac[6];int8_t rssi;uint32_t phy_11b:1,phy_11g:1,phy_11n:1;};struct wifi_sta_list_t{wifi_sta_info_t sta[15];int num;};
-inline int esp_wifi_ap_get_sta_list(wifi_sta_list_t*l){*l={};if(!sim::ap)return 0;l->num=3;const wifi_sta_info_t s[3]={{{0x6a,0x1f,0x0c,0x52,0x3a,0x7f},-48,1,1,1},{{0xd2,0x77,0x41,0x0e,0xc1,0x09},-66,1,1,1},{{0x3c,0x22,0xfb,0x90,0x55,0xe2},-79,1,1,0}};std::memcpy(l->sta,s,sizeof(s));return 0;}
+inline int esp_wifi_ap_get_sta_list(wifi_sta_list_t*l){*l={};if(!sim::ap)return 0;l->num=sim::phones;const wifi_sta_info_t s[3]={{{0x6a,0x1f,0x0c,0x52,0x3a,0x7f},-48,1,1,1},{{0xd2,0x77,0x41,0x0e,0xc1,0x09},-66,1,1,1},{{0x3c,0x22,0xfb,0x90,0x55,0xe2},-79,1,1,0}};std::memcpy(l->sta,s,sizeof(s));return 0;}
 // The PC talks to itself: report a neighbour address instead of its own.
+#ifdef VENTA_DEMO
+int sim_name(int,sockaddr*,socklen_t*);int sim_peer(int,sockaddr*,socklen_t*);
+#define getsockname sim_name
+inline int sim_socket(int,int,int){return -1;} // no name server for the sign-in window of a real phone
+#define socket sim_socket
+#else
 inline int sim_peer(int fd,sockaddr*a,socklen_t*n){const int r=::getpeername(fd,a,n);auto*i=reinterpret_cast<sockaddr_in*>(a);const auto h=ntohl(i->sin_addr.s_addr);i->sin_addr.s_addr=htonl((h&0xffffff00u)|((h&255)==1?2:25));return r;}
+#endif
 #define getpeername sim_peer
 #define LWIP_IPV6 0
 // http
@@ -163,7 +193,11 @@ int sim_raw(int,const char*,size_t);
 inline int sim_begin(httpd_req_t*r,const std::string&len){if(r->sent)return 0;r->sent=true;const auto h="HTTP/1.1 "+(r->status.empty()?"200 OK":r->status)+"\r\n"+r->out+len+"Connection: close\r\n\r\n";return sim_raw(r->fd,h.data(),h.size());}
 inline int httpd_resp_send(httpd_req_t*r,const char*b,ssize_t n){if(sim_begin(r,"Content-Length: "+std::to_string(n)+"\r\n"))return -1;return n?sim_raw(r->fd,b,size_t(n)):0;}
 inline int httpd_resp_sendstr(httpd_req_t*r,const char*s){return httpd_resp_send(r,s,ssize_t(std::strlen(s)));}
-inline int httpd_resp_send_chunk(httpd_req_t*r,const char*b,ssize_t n){if(sim_begin(r,"Transfer-Encoding: chunked\r\n"))return -1;char h[20];const int k=std::snprintf(h,sizeof(h),"%zx\r\n",size_t(n));return sim_raw(r->fd,h,size_t(k))||(n&&sim_raw(r->fd,b,size_t(n)))||sim_raw(r->fd,"\r\n",2)?-1:0;}
+inline int httpd_resp_send_chunk(httpd_req_t*r,const char*b,ssize_t n){if(sim_begin(r,"Transfer-Encoding: chunked\r\n"))return -1;
+#ifdef VENTA_DEMO
+  return n?sim_raw(r->fd,b,size_t(n)):0;
+#endif
+  char h[20];const int k=std::snprintf(h,sizeof(h),"%zx\r\n",size_t(n));return sim_raw(r->fd,h,size_t(k))||(n&&sim_raw(r->fd,b,size_t(n)))||sim_raw(r->fd,"\r\n",2)?-1:0;}
 // ESPHome Wi-Fi component: joins "goodnet" with any password after one second
 namespace esphome {inline uint32_t millis(){return uint32_t(esp_timer_get_time()/1000);}
 namespace wifi {constexpr size_t SSID_BUFFER_SIZE=33;

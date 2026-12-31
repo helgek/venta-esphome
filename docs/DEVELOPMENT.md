@@ -7,8 +7,20 @@ Needs g++ and Python 3 on Linux or WSL.
 ```sh
 python3 -m pip install esp-idf-nvs-partition-gen==0.4.0
 tools/test.sh     # logic, source rules, web files
-tools/site.sh     # project page into build/site
+tools/site.sh     # project page and demo into build/site
 ```
+
+## Demo on the project page
+
+`demo/` compiles the real program of the firmware for the browser (WebAssembly, Emscripten) and shows the unchanged web interface in a frame. `device.cpp` invents what lies outside the program: memory, radio, sensor, fan board and the room. It uses the same stand-ins as the device simulator below. The demo therefore follows every change of the firmware by itself; it contains nothing of the Venta Original Firmware.
+
+```sh
+demo/build.sh                                   # into build/demo, fetches Emscripten once
+python3 -m http.server 8123 -d build/demo &
+node demo/test.js http://127.0.0.1:8123/        # clicks through everything, needs Playwright
+```
+
+New texts of the page around it go into `demo/words.json` in all languages; `demo/page.py` stops if one is missing. The demo uses `window.` functions of its own for the network; `page.py` stops if the web interface starts to use others.
 
 ## Build the firmware
 

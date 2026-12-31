@@ -493,5 +493,7 @@
 "one device, longest run about 48 hours": "un aparat, cea mai lungă funcționare circa 48 de ore",
 "31 December 2026": "31 decembrie 2026",
 "In the worst cases the only remedy is to open the device and flash it by cable, for example using PCBite and a USB to TTL serial adapter. This has been tested on an AH510.": "În cele mai rele cazuri nu rămâne decât să deschizi aparatul și să îl rescrii prin cablu, de exemplu cu PCBite și un adaptor serial USB la TTL. Acest lucru a fost testat pe un AH510.",
-"The built-in way back is gone": "Calea de întoarcere integrată dispare"
+"The built-in way back is gone": "Calea de întoarcere integrată dispare",
+"Try the web interface": "Încearcă interfața web",
+"In the demo, the real program runs in your browser with a simulated device.": "În demonstrație, programul real rulează în browserul tău cu un aparat simulat."
 }
