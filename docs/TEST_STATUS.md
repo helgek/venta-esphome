@@ -2,7 +2,9 @@
 
 As of 27 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds. A run of several days has not been completed.
+**Longest recorded run up to version 1.0.1: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds. A run of several days has not been completed.
+
+The test build 1.1.0-test1 has run for more than 47 hours without a restart or fault (29 to 31 December 2026), switched off all the time, so without the fan.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -24,7 +26,8 @@ As of 27 December 2026, version 1.0.1 (development version B138). One device: Ve
 | Venta Diagnostic Firmware joins the saved Wi-Fi, confirmed by the owner | ✓ | |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
-| [Updates from ESPHome](UPDATES.md), operation without the Venta Original Firmware (from version 1.1.0, not published yet): refusals, first update, new version that crashes, power failure while writing | | ✓ |
+| [Updates from ESPHome](UPDATES.md): an update is refused while overwriting is not allowed (31 December 2026, test build 1.1.0-test1) | ✓ | |
+| Updates from ESPHome (from version 1.1.0, not published yet): the other refusals, first update, operation without the Venta Original Firmware, new version that crashes, power failure while writing | | ✓ |
 
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:
 
