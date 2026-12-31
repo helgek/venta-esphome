@@ -7,6 +7,7 @@
 #include "demo_nvs.h"
 #include <emscripten.h>
 #include <list>
+#include "dashboard.h"
 namespace esphome::ota{bool (*venta_update_begin)(size_t)=nullptr;void (*venta_update_failed)()=nullptr;}
 namespace esphome::esp32{bool (*venta_keep_preference)(uint32_t,const uint8_t*,size_t)=nullptr;}
 
@@ -27,6 +28,8 @@ std::string sim_header(httpd_req_t *r,const char *name){
 static int address(sockaddr *a,socklen_t *n,uint32_t ip){sockaddr_in i{};i.sin_family=AF_INET;i.sin_addr.s_addr=ip;std::memcpy(a,&i,sizeof(i));*n=sizeof(i);return 0;}
 int sim_name(int,sockaddr *a,socklen_t *n){return address(a,n,from_hotspot?inet_addr("4.3.2.1"):sim_ip);}
 int sim_peer(int,sockaddr *a,socklen_t *n){return address(a,n,inet_addr(from_hotspot?"4.3.2.2":"192.168.77.25"));}
+
+#include "entities.h"
 
 // Clock, timers and the fan task.
 struct Timer {int64_t at;void(*f)(void*);void *a;};
@@ -61,9 +64,10 @@ static void turn(){ // 20 ms of the main loop
   if(const bool h=radio.st.s=="Home-WiFi";(h&&home_near)||radio.st.s=="Guest-WiFi"){if(sim::home!=radio.st.s)radio.since=t;sim::home=radio.st.s;sim::shown=h?"Home-WiFi":"Guest-WiFi";}
   radio.loop();venta_b136::tick(&radio);
   if(t-a>=100){a=t;venta_b136::bridge().network(!radio.is_disabled(),radio.is_connected(),radio.is_connected(),radio.is_ap_active(),t,venta_b136::hotspot_client.load(),venta_panel::wifi_setup_b115::setup().busy());}
-  if(t-b>=250){b=t;venta_b136::tick();}
+  if(t-b>=250){b=t;venta_b136::tick();venta_panel::entity_b108::shared().refresh(t);}
   if(t-c>=1000){c=t;venta_b136_setup::server_tick(radio.is_connected(),radio.is_ap_active());venta_b136::update_diagnostics();}
   if(t-d>=20000){d=t;venta_b136::storage_tick();}
+  dash::loop(t);
 }
 // Waiting inside a request lets the device go on meanwhile; waiting inside the main loop only takes time.
 void sim::wait(int ms){
@@ -102,7 +106,8 @@ EMSCRIPTEN_KEEPALIVE void demo_start(int known,int replaced,int home,int reset,i
   sim::reset=reset;sim::run_at=run;sim::boot_at=next;sim::build=uint8_t(run==0x10000?8:7);sim::phones=1;
   std::strcpy(sim::own.project_name,"venta-ah510");std::strcpy(sim::own.version,"1.1.0");home_near=home;sim::home="-";sim::shown="Home-WiFi";
   venta_b136::crash_count.set(uint32_t(crashes));
-  esphome::logger::global_logger->to=[](uint8_t l,const char *t,const char *m){venta_log_b138::ring().add(l,t,m,esphome::millis());};
+  esphome::logger::global_logger->to=[](uint8_t l,const char *t,const char *m){venta_log_b138::ring().add(l,t,m,esphome::millis());dash::log(l,m);};
+  fill_entities();dash::start();
   climate(0);venta_b136::prepare();venta_b136::key_offer();
   if(venta_b136::page_ready()){venta_b136::wifi_start(&radio);radio.enable();}
   venta_b136::init();
@@ -132,6 +137,14 @@ EMSCRIPTEN_KEEPALIVE float demo_get(const char *what){
   if(w=="stage")return sim::stage;if(w=="humidity")return air;if(w=="temperature")return celsius;if(w=="crashes")return float(venta_b136::crash_count.get());if(w=="seconds")return float(sim::clock_us/1000000);
   return -1;
 }
+// The ESPHome page: opened, its new messages (event 0x1f data 0x1e ...), and one of its requests.
+static bool dash_reached(int hotspot){return !sim::restarted&&(hotspot?sim::ap:sim::sta);}
+EMSCRIPTEN_KEEPALIVE int demo_dash_open(int hotspot){if(!dash_reached(hotspot))return 0;dash::connect(esphome::millis());return 1;}
+EMSCRIPTEN_KEEPALIVE void demo_dash_close(){dash::open=false;}
+EMSCRIPTEN_KEEPALIVE const char *demo_dash_events(){return dash::take(esphome::millis());}
+static std::string dash_reply;
+EMSCRIPTEN_KEEPALIVE int demo_dash(const char *domain,const char *name,const char *action,const char *value,int hotspot){dash_reply.clear();return dash_reached(hotspot)?dash::request(domain,name,action,value,dash_reply):0;}
+EMSCRIPTEN_KEEPALIVE const char *demo_dash_reply(){return dash_reply.c_str();}
 EMSCRIPTEN_KEEPALIVE uint32_t demo_ip(){return ntohl(sim_ip);}
 // A day of readings that this device never measured, so that the curves are not empty.
 EMSCRIPTEN_KEEPALIVE void demo_past(){

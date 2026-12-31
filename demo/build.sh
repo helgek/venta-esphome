@@ -12,8 +12,12 @@ if ! command -v em++ >/dev/null; then
 fi
 mkdir -p build/demo-tmp build/demo
 python3 demo/make_nvs.py build/demo-tmp/demo_nvs.h
+python3 demo/make_entities.py build/demo-tmp/entities.h
+# The page of ESPHome itself, from the same version that builds the firmware.
+esphome="$(sed -n 's|.*ghcr.io/esphome/esphome:\([0-9.]*\)@.*|\1|p' tools/build.sh)"
+[ -f build/esphome-"$esphome"-py3-none-any.whl ] || python3 -m pip download --quiet --no-deps --dest build "esphome==$esphome"
 em++ -std=c++17 -O2 -fwasm-exceptions -DVENTA_DEMO -Wno-format-security \
   -I demo/stubs -I build/demo-tmp -I esphome/tests/device_sim -I esphome/components/venta_panel -I esphome demo/device.cpp -o build/demo/device.js \
   -sMODULARIZE -sEXPORT_NAME=ventaDevice -sENVIRONMENT=web,node -sINITIAL_MEMORY=48MB -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=1MB \
   -sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=ccall,HEAPU8
-python3 demo/page.py build/demo
+python3 demo/page.py build/demo build/esphome-"$esphome"-py3-none-any.whl

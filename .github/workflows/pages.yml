@@ -2,7 +2,7 @@ name: Project page
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'esphome/web/**', 'esphome/components/venta_panel/**', 'esphome/tests/device_sim/**', 'demo/**', 'tools/site.sh', '.github/workflows/pages.yml']
+    paths: ['site/**', 'esphome/web/**', 'esphome/components/venta_panel/**', 'esphome/tests/device_sim/**', 'esphome/packages/**', 'demo/**', 'tools/site.sh', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -25,7 +25,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0
+      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0 pyyaml==6.0.3
       - run: tools/site.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

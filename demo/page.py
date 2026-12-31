@@ -1,6 +1,6 @@
 """Puts the demo page together: the web interface of the firmware, unchanged, and the page around it.
-Usage: page.py <folder that already holds device.js and device.wasm>"""
-import json,re,sys
+Usage: page.py <folder that already holds device.js and device.wasm> <esphome-....whl>"""
+import gzip,json,re,sys,zipfile
 from pathlib import Path
 D=Path(__file__).resolve().parent;W=D.parent/'esphome/web/b136';OUT=Path(sys.argv[1])
 NAMES=dict(re.findall(r"(\w\w):'([^']+)'",re.search(r'const LANGS=\{(.*?)\};',(W/'app.js').read_text())[1]))
@@ -23,5 +23,11 @@ langs=''.join(f'<option value="{k}">{v}</option>' for k,v in sorted(NAMES.items(
 app=(W/'app.js').read_text();assert not re.search(r'window\.|\btop\.|WebSocket|EventSource|sendBeacon',app)
 (OUT/'app.js').write_text('((location,history,fetch,XMLHttpRequest)=>{'+app+'\n})(demoLocation,demoHistory,demoFetch,DemoRequest);\n')
 (OUT/'app.css').write_text((W/'app.css').read_text());(OUT/'portal.js').write_text((W/'portal.js').read_text())
-for n in('demo.js','frame.js'):(OUT/n).write_text((D/n).read_text())
+# The page of ESPHome (GPL-3.0/MIT), unchanged, with its icons: a real one fetches them from the internet, the demo does not.
+source=zipfile.ZipFile(sys.argv[2]).read('esphome/components/web_server/server_index_v3.h').decode();source=source[source.index('INDEX_GZ[] PROGMEM = {'):]
+dash=gzip.decompress(bytes(int(x,16) for x in re.findall('0x([0-9a-f]{2})',source[:source.index('}')]))).decode()
+icons=json.loads((D/'icons.json').read_text());named=set(re.findall(r'mdi:([a-z0-9-]*[a-z0-9])(?![-\w$])',dash+(D.parent/'build/demo-tmp/entities.h').read_text()))
+assert not named-set(icons['icons']),named-set(icons['icons']);assert dash.count('EventSource')==1 and not re.search('XMLHttpRequest|WebSocket|sendBeacon|localStorage',dash)
+(OUT/'dash.html').write_text(swap(dash,('<meta charset=UTF-8>','<meta charset=UTF-8><script>window.IconifyPreload='+json.dumps(icons,separators=(',',':'))+'</script><script src="dash.js"></script>')))
+for n in('demo.js','frame.js','dash.js'):(OUT/n).write_text((D/n).read_text())
 print('demo page',len(used|quoted&set(words['de'])),'texts,',len(words)+1,'languages')

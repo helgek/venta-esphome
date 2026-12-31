@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0
+      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0 pyyaml==6.0.3
       - run: tools/test.sh
       - run: tools/site.sh
       - name: No backups or firmware of the manufacturer

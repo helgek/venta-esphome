@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the project page, the installation page and the demo into build/site.
-# The demo needs: pip install esp-idf-nvs-partition-gen==0.4.0
+# The demo needs: pip install esp-idf-nvs-partition-gen==0.4.0 pyyaml==6.0.3
 set -euo pipefail
 cd "$(dirname "$0")/../site"
 python3 -W ignore build.py; python3 -W ignore setup.py

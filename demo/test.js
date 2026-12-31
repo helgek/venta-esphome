@@ -1,5 +1,5 @@
 // Clicks through the finished demo in build/demo. Usage: node demo/test.js <address> [part ...]
-// Needs Playwright. Parts: control settings network starts
+// Needs Playwright. Parts: control settings network starts dashboard
 const {chromium}=require('playwright');const [,,base,...parts]=process.argv;let bad=0,n=0;
 const ck=(name,ok,info='')=>{++n;if(!ok){++bad;console.log('FAIL',name,typeof info=='string'?info:JSON.stringify(info))}};
 const visit=async(browser,scene)=>{
@@ -32,7 +32,7 @@ const all={
     await p.fill('#humidity','70');await h.is('damp room',s=>s.humidity>68);await p.fill('#temperature','30');await h.is('warm room',s=>s.temperature>29);
     await f.locator('[data-k=timer][data-v="1"]').click();await h.is('timer again',s=>s.timer==1);await p.click('[data-min="60"]');await h.is('timer switched off',s=>s.mode=='Off',12000);
     await f.locator('a[href="/venta/diagnostics"]').click();ck('raw data',/B138/.test(await p.innerText('#text pre')));await p.click('#text button');
-    await f.locator('[data-view=esphome]').click();await f.locator('#esp').click();ck('note for ESPHome',/ESPHome selbst/.test(await p.innerText('#note')));
+    await f.locator('[data-view=esphome]').click();await f.locator('#esp').click();await h.till('ESPHome opens',async()=>/:8080/.test(await p.innerText('#url')));await p.click('#open');await h.till('and closes',async()=>!/:8080/.test(await p.innerText('#url')));await f.locator('[data-view=esphome]').waitFor();
     for(const l of['fr','uk','en']){await p.selectOption('.top #lang',l);await h.till('language '+l,async()=>await f.locator('#lang').inputValue()==l);}await f.locator('#lang').selectOption('de');await h.till('language back',async()=>/Netzstecker/.test(await p.innerText('#cut')));
     return h},
   async settings(b){
@@ -62,6 +62,21 @@ const all={
     const enter=async x=>{await f.locator('[name=ssid]').fill(x);await f.locator('form[action="/setup/wifi"] [name=password]').fill('any-password');await f.locator('form[action="/setup/wifi"] button').click()};
     await enter('Wrong-WiFi');await p.waitForTimeout(1500);await p.click('[data-min="1"]');await h.cover(/Hotspot ist aus/);await p.click('#cover .main');await h.is('wrong name: back in the previous Wi-Fi',s=>s.join_failed&&s.link.ssid=='Home-WiFi',12000);
     await p.waitForTimeout(1500);await h.is('still unlocked at the old address',s=>s.unlocked);await f.locator('[data-tab=settings]').click();await h.fold('wifi');await enter('Guest-WiFi');await h.cover(/andere Adresse/);await p.click('#cover .main');await h.is('in the other Wi-Fi',s=>s.link&&s.link.ssid=='Guest-WiFi',12000);return h},
+  async dashboard(b){
+    const h=await visit(b),{p,f}=h;await f.locator('[data-view=esphome]').click();await f.locator('#esp').click();
+    const row=n=>f.locator('.entity-row').filter({has:p.locator(`xpath=.//div[normalize-space()="${n}"]`)}).first(),shows=(n,re,ms)=>h.till(n+' '+re,async()=>re.test(await row(n).innerText({timeout:300})),ms);
+    await h.till('all entities',async()=>await f.locator('.entity-row').count()==49);await shows('Humidity',/4\d\.\d %/);await shows('IP address',/192\.168\.77\.10/);
+    const log=re=>h.till('log '+re,async()=>re.test(await f.locator('esp-log').evaluate(e=>e.shadowRoot.textContent)),6000);await log(/ago\)/);
+    await row('Mode').locator('select').selectOption('Manual');await h.is('mode',s=>s.mode=='Manual');await row('Fan speed').locator('input').evaluate(e=>{e.value=3;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});await h.is('fan speed',s=>s.observed_stage==3);await shows('Actual fan speed',/3/);
+    await row('Switch-off timer').locator('input').evaluate(e=>{e.value=1.5;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});await h.is('timer',s=>s.timer==1.5);await shows('Time until switch-off',/(89|90) min/,12000);
+    await row('Display black while running').locator('input,[role=switch],esp-switch').first().click();await h.is('black',s=>s.running_black);await h.till('Display on follows',async()=>await row('Display on').locator('.binary_sensor_off').count(),18000);
+    await row('Lock keys on the device').locator('select').selectOption('Only Power works');await shows('Lock keys on the device',/Free/);await row('Log level').locator('select').selectOption('WARN');await h.till('level kept',async()=>await row('Log level').locator('select').inputValue()=='WARN');
+    await p.check('#dry');await h.till('Refill water',async()=>await row('Refill water').locator('.binary_sensor_on').count(),15000);await p.uncheck('#dry');
+    await row('Switch off').locator('button').click();await h.is('off',s=>s.mode=='Off'&&s.observed_stage===0);
+    await p.waitForTimeout(3500);await p.click('#cut');await h.cover(/keinen Strom/);await h.free();await h.till('connects again',async()=>await f.locator('#beat.connected').count()&&/seconds/.test(await f.locator('header').innerText()));await shows('Reason of the last restart',/Power/);
+    ck('stays on the page',/:8080/.test(await p.innerText('#url')));await h.is('settings kept',s=>s.running_black);
+    const back=row('Return to Venta Original Firmware (press twice)').locator('button'),notice=re=>shows('Return to Venta Original Firmware',re);
+    await h.till('return possible',async()=>!/Not possible/.test(await row('Return to Venta Original Firmware').innerText()),9000);await back.click();await notice(/again within/);await p.waitForTimeout(2500);await back.click();await h.cover(/läuft/);return h},
   async starts(b){
     const h=await visit(b,'first'),{p,f}=h;await h.is('first start',s=>s.confirm_model&&s.stay_state=='Trial');await h.login();await h.send('/setup/model');await h.is('confirmed',s=>!s.confirm_model&&s.fan=='ready');
     await p.click('[data-min="60"]');await h.cover(/Venta Original Firmware läuft|läuft die Venta Original/);await p.click('#cover .main');await h.free();await h.is('installed again, settings kept',s=>!s.confirm_model);
