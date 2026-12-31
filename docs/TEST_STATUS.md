@@ -1,8 +1,8 @@
 # Test status
 
-As of 27 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
+As of 31 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 17.5 hours**, with an earlier build of B138: no restart, no fault, one interruption of the Home Assistant connection of less than 2 seconds. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds. A run of several days has not been completed.
+**Longest uninterrupted run on the device: about 48 hours** (29 to 31 December 2026), with a test build of the coming version 1.1.0: no restart, no fault. The fan was off almost all the time. An earlier build ran for about 17.5 hours. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -23,6 +23,8 @@ As of 27 December 2026, version 1.0.1 (development version B138). One device: Ve
 | Venta ESPHome Firmware joins the saved Wi-Fi without asking, confirmed by the owner | ✓ | |
 | Venta Diagnostic Firmware joins the saved Wi-Fi, confirmed by the owner | ✓ | |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
+| Flashing by cable (e.g. using PCBite + USB to TTL serial adapter), confirmed by the owner | ✓ | |
+| Updates from Home Assistant with the test build of 1.1.0, which is not published yet, confirmed by the owner | ✓ | |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:
@@ -38,4 +40,4 @@ As of 27 December 2026, version 1.0.1 (development version B138). One device: Ve
 - Switch-off timer, key lock, quiet Automatic, correction of the readings
 - Continuing after the water really ran out and was refilled
 
-Open: a run of several days, message E2, flashing by cable (e.g. using PCBite + USB to TTL serial adapter), any other device.
+Open: message E2, any other device.
