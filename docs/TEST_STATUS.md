@@ -1,8 +1,8 @@
 # Test status
 
-As of 31 December 2026, version 1.0.1 (development version B138). One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
+As of 1 January 2027, version 1.1.0. One device: Venta AH510, hardware 1, Venta Original Firmware 1.0.0.6.
 
-**Longest uninterrupted run on the device: about 48 hours** (29 to 31 December 2026), with a test build of the coming version 1.1.0: no restart, no fault. The fan was off almost all the time. An earlier build ran for about 17.5 hours. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds.
+**Longest uninterrupted run on the device: about 48 hours** (29 to 31 December 2026), with a test build of version 1.1.0: no restart, no fault. The fan was off almost all the time. An earlier build ran for about 17.5 hours. Version 1.0.1 has run on this AH510 as well, as reported by the owner, including joining the saved Wi-Fi. How long it ran is not recorded; the other points come from earlier builds.
 
 | Function | On the device | Simulated only |
 |---|:-:|:-:|
@@ -25,7 +25,7 @@ As of 31 December 2026, version 1.0.1 (development version B138). One device: Ve
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Flashing by cable (e.g. using PCBite + USB to TTL serial adapter), confirmed by the owner | ✓ | |
 | [Updates from ESPHome](UPDATES.md) with test builds of 1.1.0 (31 December 2026): refused while overwriting is not allowed; first and second update started by the owner; settings, counters and permanent operation kept; back to the previous version with Power held for 10 seconds | ✓ | |
-| Operation without the Venta Original Firmware: since 31 December 2026, not yet for a day | ✓ | |
+| Operation without the Venta Original Firmware: 24 hours without a restart or fault (31 December 2026 to 1 January 2027, same source as 1.1.0), fan off the whole time | ✓ | |
 | Updates from ESPHome: the other refusals, new version that crashes, power failure while writing | | ✓ |
 | Bringing the Venta Original Firmware back from a backup in the web interface: wrong and damaged files, interruption, power failure, later installation | | ✓ |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
