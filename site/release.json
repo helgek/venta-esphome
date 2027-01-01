@@ -1,16 +1,16 @@
 {
  "firmware": {
-  "version": "1.0.1",
-  "url": "https://helgek.github.io/venta-esphome/firmware/venta-ah510-1.0.1.update",
-  "md5": "10daeca3f0ea397278cb533c9c5917fb",
-  "sha256": "f8cec9721ed24995b9006eced1cb684fd78aeab595d921e2170dc602f3f1cd53",
-  "bytes": 1331472
+  "version": "1.1.0",
+  "url": "https://helgek.github.io/venta-esphome/firmware/venta-ah510-1.1.0.update",
+  "md5": "e992f1ea3dcd880b7d2ec12279360744",
+  "sha256": "4f634722aecc5992f58cf019946c6f789a1ef833dc79655cbb1aff45620f3c96",
+  "bytes": 1362448
  },
  "diagnostic": {
-  "version": "1.0.1",
-  "url": "https://helgek.github.io/venta-esphome/firmware/venta-diagnostic-1.0.1.update",
-  "md5": "335856efdac32c987125f96df95d3c6a",
-  "sha256": "e4ef7129e1c1f2fe6a44b39661a88f0e93c75872ed1625bef403679ddc52a1b7",
+  "version": "1.1.0",
+  "url": "https://helgek.github.io/venta-esphome/firmware/venta-diagnostic-1.1.0.update",
+  "md5": "0be66ee7dfdcc16c0f860bb7d707ea55",
+  "sha256": "db7ff4168d05ed3986f6e9e89885ea14d2e966a0cd33223b4666818330bfb3c7",
   "bytes": 691184
  }
 }
