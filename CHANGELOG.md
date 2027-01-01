@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The web interface brings the Venta Original Firmware back from a complete backup after updates have replaced it, without a cable (only simulated so far)
+
 ## [1.1.0]
 
 What ran on the device is listed in the [test status](https://github.com/helgek/venta-esphome/blob/main/docs/TEST_STATUS.md).

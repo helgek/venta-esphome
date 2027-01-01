@@ -75,6 +75,8 @@ components/venta_panel/boot_choice_b138.h
 components/venta_panel/start_guard_b138.h
 components/venta_panel/lasting_b138.h
 components/venta_panel/original_check_b138.h
+components/venta_panel/original_restore_b138.h
+components/venta_panel/original_restore_esp32_b139.h
 components/venta_panel/venta_api_b138.h
 components/venta_panel/address_b138.h
 components/venta_panel/log_b138.h

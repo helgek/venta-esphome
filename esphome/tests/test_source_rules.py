@@ -16,12 +16,17 @@ assert not any(t in src['motor_b137.h'] for t in('gpio_','ledc_','esp_'))
 assert 'water_ms=500,housing_ms=200' in src['motor_b137.h'] and 'beat_ms=3000' in src['motor_b137.h']
 assert 'return model_b111::operable(model_b111::gate().state())&&hardware_allowed()' in run and run.count('f.permit.store(')==1
 # Memory: one file writes, only the last 16 KiB of the second firmware partition. Settings of the original: never.
-only('esp_partition_write(',{'store_esp32_b138.h':1});only('esp_partition_erase_range(',{'store_esp32_b138.h':1})
+only('esp_partition_write(',{'store_esp32_b138.h':1,'original_restore_esp32_b139.h':2});only('esp_partition_erase_range(',{'store_esp32_b138.h':1,'original_restore_esp32_b139.h':3})
+# Program slots: only the one that does not run, only after the original has been replaced, never the settings behind it.
+o=src['original_restore_esp32_b139.h'];assert 'return venta_b136::alone()&&' in o and "run->address==venta_b138::slot_at&&" in o and 'p_->address==venta_b138::program_at' in o
+assert o.count('return inside(o,4096)&&esp_partition_erase_range(p_')==1 and o.count('return inside(o,n)&&esp_partition_write(p_')==1
+assert o.index('!venta_b136::alone()')<o.index('m.image_len>venta_b138::area_at)return false')<o.index('esp_partition_erase_range(to') and '!first_slot_runs()' in o
+assert o.index('esp_image_verify(')<o.index('esp_ota_set_boot_partition(to)')
 s=src['store_esp32_b138.h'];assert 'slot_at+area_at==0x3cc000&&slot_at+slot_bytes==0x3d0000' in s and 'm.image_len>area_at' in s
 assert 'return inside(at,n)&&esp_partition_write(p_,area_at+at,d,n)' in s and 'inside(at,block_size)&&at%block_size==0&&esp_partition_erase_range' in s
 for word in('esp_flash_write(','esp_flash_erase','nvs_flash_erase','nvs_flash_init(','save_wifi_sta('):only(word,{})
 # Choice of the next start: only these places; the original image is verified first.
-only('esp_ota_set_boot_partition(',{'boot_b136.h':7,'backup_return_b123.h':1,'recovery_probe_b130.h':1,'integration_runtime_b136.h':1})
+only('esp_ota_set_boot_partition(',{'original_restore_esp32_b139.h':2,'setup_http_b136.h':1,'boot_b136.h':7,'backup_return_b123.h':1,'recovery_probe_b130.h':1,'integration_runtime_b136.h':1})
 b=src['boot_b136.h'];assert b.count('esp_ota_set_boot_partition(own)')==2 and b.index('esp_image_verify(')<b.index('esp_ota_set_boot_partition(')
 l=src['lasting_b138.h'];assert l.count('p.select_own()')==1 and '(!want||health_.healthy())' in l and 'trial_ms=1800000,day_ms=86400000' in l
 # Web page: other sites are refused, protected actions need login and token.

@@ -4,7 +4,7 @@
 
 From version 1.1.0 on, the Venta ESPHome Firmware accepts updates over Wi-Fi from your own ESPHome. Versions 1.0.x have no update function: [transfer 1.1.0 or newer](INSTALL.md#new-versions) through the Venta Original Firmware first.
 
-**The first update replaces the Venta Original Firmware on the device.** ESPHome always writes into the firmware partition that is not running, and that is where the Venta Original Firmware is stored. After that, you can only bring it back [with your complete backup](#back-to-the-venta-original-firmware). If you do not need updates from ESPHome, stay with the transfer through the Venta Original Firmware.
+**The first update replaces the Venta Original Firmware on the device.** ESPHome always writes into the firmware partition that is not running, and that is where the Venta Original Firmware is stored. You can bring it back [with your complete backup](#back-to-the-venta-original-firmware), normally without a cable. If you do not need updates from ESPHome, stay with the transfer through the Venta Original Firmware.
 
 ## Prepare
 
@@ -43,7 +43,14 @@ After the first update, the "previous version" is the Venta ESPHome Firmware tha
 
 ## Back to the Venta Original Firmware
 
-After the first update the device no longer holds the Venta Original Firmware. You need your complete backup for the way back:
+After the first update the device no longer holds the Venta Original Firmware. Your complete backup brings it back. Normally you do not need a cable:
 
-- **By cable:** write the backup back to the ESP32. The owner of this project has tested this on an AH510.
-- **Over Wi-Fi, not tested on a device yet:** the update function takes any valid ESP32 program that fits, so also the program of the Venta Original Firmware, taken out of the backup. The backup file as a whole does not work, the device refuses it because of its size. Do not try this yet without the means to flash by cable.
+1. Switch the device off and open **Settings > Original Venta firmware** in the web interface.
+2. If the page asks you to prepare the device, do this first. It restarts once.
+3. Choose the complete backup (`.zip` or the `.bin` in it). The device writes the Venta Original Firmware back to its place, checks it and restarts with it.
+
+Keep the page open and do not unplug the device meanwhile. Until the check has passed, the Venta ESPHome Firmware stays selected: after an interruption it starts again, and you can repeat the step. Only the Venta Original Firmware 1.0.0.6 is accepted. Its own settings stay on the device and are not taken from the backup.
+
+**This way is only simulated so far, not tested on a device.** Flashing by cable is the fallback if no firmware starts any more. The owner of this project has tested that on an AH510.
+
+Do not send the Venta Original Firmware to the device as an ESPHome update. Remains of the previous version would stay behind it, and the Venta ESPHome Firmware would later treat the device as an unknown model.

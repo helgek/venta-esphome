@@ -27,6 +27,7 @@ As of 31 December 2026, version 1.0.1 (development version B138). One device: Ve
 | [Updates from ESPHome](UPDATES.md) with test builds of 1.1.0 (31 December 2026): refused while overwriting is not allowed; first and second update started by the owner; settings, counters and permanent operation kept; back to the previous version with Power held for 10 seconds | ✓ | |
 | Operation without the Venta Original Firmware: since 31 December 2026, not yet for a day | ✓ | |
 | Updates from ESPHome: the other refusals, new version that crashes, power failure while writing | | ✓ |
+| Bringing the Venta Original Firmware back from a backup in the web interface: wrong and damaged files, interruption, power failure, later installation | | ✓ |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:

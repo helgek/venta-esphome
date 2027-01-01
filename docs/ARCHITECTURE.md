@@ -16,7 +16,8 @@ A suffix such as `_b138` is the development step in which the file was created o
 | Display and keys | `panel_session_b138.h`, `panel_live_renderer.h`, `panel_protocol.h`, `display_contract.h`, `night_display.h`, `network_display.h`, `touch_model.h`, `panel_buttons_b138.h` |
 | Sensor and bus | `shared_bus_b136.h`, `climate_probe_b128.h`, `sensor_pair.h` |
 | **Start and way back** | `boot_b136.h`, `unknown_boot_b136.h`, `lasting_b138.h`, `start_guard_b138.h`, `recovery_probe_b130.h`, `recovery_policy_b129.h`, `backup_return_b123.h`, `app0_integrity.h` |
-| **Own settings** | `store_b138.h`, `keeper_b138.h`, `store_esp32_b138.h` (the only file that writes to the flash) |
+| **Own settings** | `store_b138.h`, `keeper_b138.h`, `store_esp32_b138.h` (the only file that writes settings to the flash) |
+| **Way back after updates** | `original_restore_b138.h`, `original_restore_esp32_b139.h` (writes only the program slot that does not run, and only if the Venta Original Firmware has been replaced) |
 | Web page | `setup_http_b136.h`, `web_access_b135.h`, `web_assets_b136.h` (generated from `esphome/web/b136`) |
 | Wi-Fi | `wifi_control_b135.h`, `wifi_esp32_b136.h`, `wifi_import_b136.h`, `address_b138.h`, `captive_dns_b135.h` |
 | Backup and report | `recovery_image_b136.h`, `original_check_b138.h`, `venta_backup_*.h`, `compatibility_report_b136.h` |
