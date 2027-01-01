@@ -59,9 +59,12 @@ inline sim_it*esp_partition_next(sim_it*i){if(++i->i<sim::parts.size())return i;
 inline int esp_flash_read(void*,void*b,uint32_t a,uint32_t n){if(a+uint64_t(n)>sim::flash.size())return -1;std::memcpy(b,&sim::flash[a],n);return 0;}
 inline int esp_partition_read(const esp_partition_t*p,size_t o,void*b,size_t n){return o+n<=p->size?esp_flash_read(nullptr,b,uint32_t(p->address+o),uint32_t(n)):-1;}
 namespace sim{inline std::string keep_file;inline std::atomic<int> erases{0},writes{0};inline void keep(){if(keep_file.empty())return;if(auto*f=std::fopen(keep_file.c_str(),"wb")){std::fwrite(&flash[0x3cc000],1,0x4000,f);std::fclose(f);}}}
-// Only the settings area may ever be written.
-inline int esp_partition_write(const esp_partition_t*p,size_t o,const void*b,size_t n){const auto a=p->address+o;if(a<0x3cc000||a+n>0x3d0000)std::abort();for(size_t i=0;i<n;++i)sim::flash[a+i]&=static_cast<const uint8_t*>(b)[i];++sim::writes;sim::keep();return 0;}
-inline int esp_partition_erase_range(const esp_partition_t*p,size_t o,size_t n){const auto a=p->address+o;if(a<0x3cc000||a+n>0x3d0000||a%4096||n%4096)std::abort();std::memset(&sim::flash[a],0xff,n);++sim::erases;sim::keep();return 0;}
+// Only the settings area may ever be written, and during a restore the program slot that does not run.
+namespace sim{inline std::atomic<int> cut{-1},slot_writes{0};inline bool writable(size_t a,size_t n){if(a>=0x3cc000&&a+n<=0x3d0000)return true;
+  const size_t from=run_at==0x1f0000?0x10000:0x1f0000,to=run_at==0x1f0000?0x1f0000:0x3cc000;if(a<from||a+n>to||boot_at!=run_at)return false;
+  ++slot_writes;if(cut>=0&&cut--==0)std::_Exit(9);return true;}}
+inline int esp_partition_write(const esp_partition_t*p,size_t o,const void*b,size_t n){const auto a=p->address+o;if(!sim::writable(a,n))std::abort();for(size_t i=0;i<n;++i)sim::flash[a+i]&=static_cast<const uint8_t*>(b)[i];++sim::writes;sim::keep();return 0;}
+inline int esp_partition_erase_range(const esp_partition_t*p,size_t o,size_t n){const auto a=p->address+o;if(a%4096||n%4096||!sim::writable(a,n))std::abort();std::memset(&sim::flash[a],0xff,n);++sim::erases;sim::keep();return 0;}
 enum{ESP_MAC_WIFI_STA};inline int esp_read_mac(uint8_t*m,int){const uint8_t*f=sim::flash.data();for(uint32_t a=0x9000;a<0xe000;a+=32)if(!std::memcmp(f+a+8,"sta.mac",8)&&f[a+24]==6){std::memcpy(m,f+a+32,6);return 0;}std::memset(m,2,6);return 0;}
 
 inline int esp_flash_get_size(void*,uint32_t*n){*n=uint32_t(sim::flash.size());return 0;}inline int esp_flash_read_id(void*,uint32_t*n){*n=0x5e4016;return 0;}inline bool esp_flash_encryption_enabled(){return false;}inline bool esp_secure_boot_enabled(){return false;}

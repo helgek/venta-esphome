@@ -18,7 +18,7 @@ Unplug the device immediately if it smells, smokes, makes unusual noises or the 
 - The first runs are limited: 30 minutes or 24 hours. The Venta Original Firmware is already selected for the next start during this time, so unplugging is enough.
 - Before every return the firmware verifies the image of the Venta Original Firmware.
 - Unknown device or version: fan and display stay locked, nothing connected to the chip is touched.
-- Updates from ESPHome (from version 1.1.0) are refused until you have turned on permanent operation and allowed overwriting. The first one replaces the Venta Original Firmware for good, see [Updates](UPDATES.md). The build stops if this protection is missing.
+- Updates from ESPHome (from version 1.1.0) are refused until you have turned on permanent operation and allowed overwriting. The first one replaces the Venta Original Firmware on the device, see [Updates](UPDATES.md). The build stops if this protection is missing.
 
 The way back was confirmed on one AH510. On other devices the memory can be divided differently, see [what can go wrong on another device](DEVICES.md#what-can-go-wrong-on-another-device). The technical report shows it after the first start; continue only if it contains both lines:
 

@@ -99,7 +99,51 @@ def erase():
     start('gone',build=7,run=APP1);ck('same from the second slot',up() and state()['alone'] and val('stay')!='Trial');login();setup('/setup/model',model='AH510')
     ck('label confirmed again',until(lambda:not state()['confirm_model'],5));t=urllib.request.urlopen(urllib.request.Request(O+'/setup/report',urllib.parse.urlencode({'token':full()['form'],'consent':'yes'}).encode(),{'Origin':O,'Cookie':J,'Content-Type':'application/x-www-form-urlencoded'}),timeout=9).read().decode()
     ck('report says so','replaced by updates' in t and 'same as AH510' in t,t[:900]);r=req('/setup/recovery-reset',token=full()['form'],consent='yes');ck('no backup of an original that is gone','zip' not in r.headers['Content-Type']);end()
-parts=dict(gates=gates,first=first,crash=crash,power=power,erase=erase)
+def send(data,token=None,attest='assembled-filled-stopped',part=None):
+    """Uploads a backup; part: closes the connection after so many bytes."""
+    h=f'POST /setup/original-restore HTTP/1.1\r\nHost: 192.168.77.10\r\nOrigin: {O}\r\nCookie: {J or ""}\r\nX-Token: {full()["form"] if token is None else token}\r\nX-Attestation: {attest}\r\nContent-Length: {len(data)}\r\n\r\n'
+    s=socket.create_connection(('192.168.77.10',80));s.settimeout(60);s.sendall(h.encode()+data[:part]);b=b''
+    if part is not None:s.shutdown(socket.SHUT_WR)
+    try:
+        while(k:=s.recv(9999)):b+=k
+    except OSError:pass
+    s.close();return json.loads(b.split(b'\r\n\r\n',1)[1]) if b'{' in b else {'ok':False,'m':''}
+def writes():return int(val('slotwrites'))
+def gone():
+    """Model confirmed, the Venta Original Firmware replaced, this firmware runs from the second slot."""
+    prepared();update();ctl('updateend=0');until(lambda:val('update')=='failed',5);end()
+    start('gone');up();login();until(lambda:state()['stay_state']=='On' and state()['can_restart'])
+def restore():
+    import io,zipfile
+    raw=open('sim_wifi.bin','rb').read();z=io.BytesIO();q=zipfile.ZipFile(z,'w');q.writestr('original-recovery.bin',raw);q.writestr('manifest.json','{}');q.close();z=z.getvalue()
+    gone();s=state();ck('ready for the backup',s['restore']=='ready' and s['alone']);ck('original is not there','original=0' in ctl('original'))
+    control('mode',1);until(lambda:val('stage')!='0',20);ck('refused: fan runs',not send(raw)['ok']);control('mode',0);until(lambda:val('stage')=='0',15);until(lambda:full()['form'],3);time.sleep(5)
+    ck('refused: wrong token',not send(raw,token='x')['ok']);ck('refused: not confirmed',not send(raw,attest='')['ok'])
+    ck('refused: program only','only the program' in send(raw[0x10000:0x150000])['m']);other=bytearray(raw);other[0x10000+200]^=1;r=send(bytes(other));ck('refused: other version','1.0.0.6' in r['m'],r)
+    ck('nothing changed so far',writes()==0 and nxt()==APP1 and not state()['updating'],ctl())
+    r=send(raw,part=0x120000);ck('interrupted: this version stays',not r['ok'] and until(lambda:not state()['updating'],30) and nxt()==APP1 and writes()>0,(r,ctl()))
+    bad=bytearray(raw);bad[0x90000]^=1;r=send(bytes(bad));ck('changed file: refused at the end',not r['ok'] and nxt()==APP1,r)
+    dz=bytearray(z);dz[0x90000]^=1;r=send(bytes(dz));ck('damaged ZIP: refused','damaged' in r['m'] and nxt()==APP1,r)
+    ck('controls still work',until(lambda:control('mode',1) and val('stage')!='0',20));control('mode',0);until(lambda:val('stage')=='0',15);time.sleep(5)
+    r=send(z);ck('restored from the ZIP',r['ok'],r);ck('restart into the original',until(lambda:val('restart')=='1',8) and nxt()==APP0,ctl());ck('first slot exactly as delivered','original=1' in ctl('original'));ck('no update any more',update()=='refused');end()
+    start('known');ck('installed again later: original recognised',up() and not state()['alone'] and state()['can_return'] and state()['identity']=='known',state())
+    ck('protected and on trial again',state()['overwrite']==0 and state()['stay_state']=='Trial' and not state()['confirm_model'],state());end()
+def cut():
+    """Power failure at the first and at later write steps."""
+    raw=open('sim_wifi.bin','rb').read();gone();time.sleep(8)
+    for n in(0,1,200):
+        before=writes();ctl(f'cut={n}')
+        try:send(raw)
+        except Exception:pass
+        ck(f'power cut at step {n}',before==0 and until(lambda:P.poll()==9,20),P.poll());start('gone');ck('same version starts and can try again',up() and login() and nxt()==APP1 and state()['restore']=='ready' and until(lambda:state()['can_restart'],90),state());time.sleep(8)
+    r=send(raw);ck('another attempt works',r['ok'] and until(lambda:nxt()==APP0,5) and 'original=1' in ctl('original'),r);end()
+def move():
+    prepared();update();ctl('updateend=1');until(lambda:val('restart')=='1',5);end()
+    start('unknown',why=SW,build=8,run=APP0);up();login();until(lambda:state()['stay_state']=='On' and state()['can_restart']);raw=open('sim_wifi.bin','rb').read()
+    ck('has to move first',state()['restore']=='prepare');ck('restore refused in the first slot',not send(raw)['ok'] and writes()==0)
+    r=setup('/setup/restore-prepare');ck('moved',r['ok'],r);ck('restarts from the second slot',until(lambda:val('restart')=='1',8) and nxt()==APP1);end()
+    start('unknown',why=SW,build=8,run=APP1);ck('same version, settings kept',up() and state()['alone'] and state()['restore']=='ready' and not state()['confirm_model'],state());login();r=setup('/setup/restore-prepare');ck('no second move',not r['ok']);end()
+parts=dict(restore=restore,cut=cut,move=move,gates=gates,first=first,crash=crash,power=power,erase=erase)
 open('sim.err','w').close()
 try:
     for n in sys.argv[1:] or parts:print('--',n);parts[n]()

@@ -21,6 +21,7 @@
 #include <string_view>
 #include "web_assets_b136.h"
 #include "original_check_b138.h"
+#include "original_restore_esp32_b139.h"
 #include <esp_mac.h>
 namespace venta_b136_setup {
 using namespace venta_backup;
@@ -262,7 +263,7 @@ class Http {
     std::string j="{"+common+",\"unlocked\":"+(open?"true":"false")+",\"default_password\":"+(access().is_default()?"true":"false")+",\"form\":\""+(open?token_:std::string())+"\",\"clients\":[";
     const auto self=peer(r);bool first=true;
     for(const auto &c:venta_b136::client_snapshot()){if(!first)j+=',';first=false;j+=client_b136::json(c,seen_.find(c.ip),self);}
-    j+=']';j+=std::string(",\"checked\":")+(open&&checked()?"true":"false")+",\"updates\":"+(venta_b139::built()?"true":"false");
+    j+=']';j+=std::string(",\"checked\":")+(open&&checked()?"true":"false")+",\"restore\":\""+(!venta_b136::alone()?"":venta_b139::first_slot_runs()?"prepare":"ready")+"\",\"updates\":"+(venta_b139::built()?"true":"false");
     if(venta_b139::built())j+=",\"updating\":"+std::string(venta_b136::updating.load()?"true":"false")+",\"name\":\""+client_b136::escape(esphome::App.get_name().c_str())+"\"";
     if(open)j+=",\"original_network\":\""+client_b136::escape(wifi_import_b136::saved_name())+"\"";
     if(open&&venta_b136::is_unknown()){
@@ -336,6 +337,52 @@ class Http {
     if(good)checked_=venta_b125::now();
     return answer(r,good,venta_b138::verdict_text(v));
   }
+  // Brings the Venta Original Firmware back from an uploaded backup. This firmware stays selected until the
+  // slot is complete and checked; an interrupted upload therefore changes nothing for the next start.
+  esp_err_t restore_original(httpd_req_t *r,bool ap){
+    using venta_b138::Verdict;const char *later="Not possible right now. Please switch the device off first.";
+    if(!unlocked(r,ap)||!fresh(venta_b125::now(),issued_,form_ms)||!token_equal(token_,header(r,"X-Token")))return answer(r,false,"Enter the password first.");
+    if(header(r,"X-Attestation")!="assembled-filled-stopped")return answer(r,false,"Please try again.");
+    if(r->content_len<venta_b138::image_size||r->content_len>venta_b138::image_size+65536)
+      return answer(r,false,venta_b138::verdict_text(r->content_len&&r->content_len<venta_b138::image_size?Verdict::ProgramOnly:Verdict::Format));
+    MutationGate::Lease locked(venta_b136::lease_gate());
+    if(!locked()||!venta_b136::restore_ready()||!select_running())return answer(r,false,later);
+    venta_b136::updating.store(true);
+    ESP_LOGW("venta","Writing the Venta Original Firmware from a backup");
+    venta_b139::RestoreSlot slot;venta_b138::OriginalRestore<venta_b139::RestoreSlot> restore(slot);std::vector<char> b(2048);
+    size_t left=r->content_len;unsigned rounds=0,waits=0;bool lost=false;
+    while(left){
+      const int n=httpd_req_recv(r,b.data(),std::min(left,b.size()));
+      if(n==HTTPD_SOCK_ERR_TIMEOUT&&++waits<4)continue;
+      if(n<=0){lost=true;break;}
+      waits=0;left-=size_t(n);
+      if(!restore.feed(reinterpret_cast<const uint8_t*>(b.data()),size_t(n)))break;
+      if(++rounds%4==0)vTaskDelay(1);
+    }
+    const auto v=restore.result();
+    if(v!=Verdict::Good){
+      venta_b136::updating.store(false);
+      ESP_LOGW("venta","Venta Original Firmware not restored. This version stays in use");
+      if(lost)return ESP_FAIL;
+      return answer(r,false,v==Verdict::NotOriginal?"This backup does not contain the Venta Original Firmware 1.0.0.6.":venta_b138::verdict_text(v));
+    }
+    ESP_LOGW("venta","Venta Original Firmware restored, restarting with it");
+    const auto sent=answer(r,true,"The Venta Original Firmware is back. The device restarts with it now.");
+    venta_b136::written.store(1);return sent;
+  }
+  static bool select_running(){
+    const auto *own=esp_ota_get_running_partition(),*next=esp_ota_get_boot_partition();
+    return own&&next&&(own->address==next->address||esp_ota_set_boot_partition(own)==ESP_OK);
+  }
+  esp_err_t restore_prepare(httpd_req_t *r){
+    MutationGate::Lease locked(venta_b136::lease_gate());
+    if(!locked()||!venta_b136::restore_ready()||!venta_b139::first_slot_runs()||!select_running())return answer(r,false,"Not possible right now. Please switch the device off first.");
+    venta_b136::updating.store(true);ESP_LOGW("venta","Copying this firmware to the second partition");
+    unsigned n=0;
+    if(!venta_b139::move_to_second_slot([&n]{if(++n%4==0)vTaskDelay(1);})){
+      select_running();venta_b136::updating.store(false);return answer(r,false,"Not possible right now. Please try again.");}
+    const auto sent=answer(r,true,"Restarting…");venta_b136::written.store(2);return sent;
+  }
   esp_err_t overwrite(httpd_req_t *r,const std::string &raw,const std::string &token){
     std::string value,extra;
     if(venta_b136::alone()||!field(raw,"value",value,1)||value.size()!=1||value[0]<'0'||value[0]>'2')return answer(r,false,"Please try again.");
@@ -364,6 +411,7 @@ class Http {
     if(!correct_host(r,ap)||header(r,"Origin")!="http://"+header(r,"Host"))return plain(r,"403 Forbidden","Request rejected.");
     if(path=="/control")return control(r,ap);
     if(path=="/setup/original-check")return check_original(r,ap);
+    if(path=="/setup/original-restore")return restore_original(r,ap);
     std::string raw,token,value;
     if(!body(r,raw))return plain(r,"403 Forbidden","Invalid form.");
     if(path=="/login"){
@@ -449,6 +497,7 @@ class Http {
       const bool ok=venta_b136::restart_request.exchange(0)==2;
       return answer(r,ok,ok?"Restarting…":"Not possible right now. Please switch the device off first.");
     }
+    if(path=="/setup/restore-prepare")return restore_prepare(r);
     if(path=="/setup/ha-reset"){
       if(!venta_b138::api_key_exchange)return answer(r,false,"Not possible right now. Please try again.");
       venta_b136::key_reset.store(1);

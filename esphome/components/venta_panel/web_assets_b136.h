@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <string_view>
 namespace venta_b136_web {
-inline constexpr char etag[]="\"624324498b206dc9\"";
+inline constexpr char etag[]="\"510b2bc7a84f0ee0\"";
 struct File {std::string_view path;const char *type;const std::string_view *parts;size_t count;};
 inline constexpr std::string_view part0[]={R"~~(<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta AH510</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"></head><body>
 <header><div class="bar"><h1>Venta AH510</h1><span id="conn" class="pill">…</span><select id="lang" aria-label="Language"></select></div>
@@ -262,7 +262,12 @@ const haKey=()=>part(t('Connection to Home Assistant'),s.ha_key=='Fixed'?t('This
  rows([[t('Status'),s.ha_key=='Set'?t('Set up'):s.ha_key=='Fixed'?t('Fixed key'):t('Not set up yet')]])+(s.ha_key=='Set'?form('/setup/ha-reset',t('Reset connection'),'',{wait:t('Please wait…')}):''),'lock');
 // Updates from ESPHome. The link carries address and name behind the # sign, which a browser never sends.
 const PAGE='https://helgek.github.io/venta-esphome/setup.html';
-const upd=()=>!s.updates||s.risk||s.confirm_model||s.kept=='Not available'?'':group('soft2',t('Updates with ESPHome'),'',part('',s.alone?t('The Venta Original Firmware on this device has been replaced by the Venta ESPHome Firmware.')+' '+t('Holding Power on the device for 10 seconds now restores the previous version of the Venta ESPHome Firmware, provided that it has already been updated at least once.'):t('New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.'),
+// The Venta Original Firmware has been replaced: back from the backup file, without a cable.
+const orig=off=>group('soft2',t('Original Venta firmware'),t('Bring it back from your backup'),need()+(s.restore=='prepare'?
+ part(t('First prepare the device'),t('This firmware is stored where the Venta Original Firmware belongs. It moves to the other partition and restarts. Then choose the backup here.'),form('/setup/restore-prepare',t('Prepare'),'',{off:off||!s.can_restart,cls:'main',wait:t('Please wait…')}),'back'):
+ part(t('Return to the original Venta firmware'),t('Choose your complete backup. The device writes the Venta Original Firmware from it back to its place and restarts with it. You do not need a cable. This page and all new functions then disappear.'),
+ `<p class="need">${t('This takes a few minutes. Keep this page open and do not unplug the device. If it is interrupted, this firmware stays in use and you can try again.')}</p><form data-upload data-wait="${t('Writing…')}" data-attest="assembled-filled-stopped" action="/setup/original-restore"><label>${t('Backup file')}<input type="file" accept=".zip,.bin" required></label>${check('attestation','assembled-filled-stopped',t('The device is assembled and filled, and the fan is not moving.'))}<button class="danger" ${off||!s.can_restart?'disabled':''}>${t('Restart with the Venta firmware')}</button></form>`,'back')),'','orig',[[t('Status'),t('Replaced')]]);
+const upd=()=>!s.updates||s.risk||s.confirm_model||s.kept=='Not available'?'':group('soft2',t('Updates with ESPHome'),'',part('',s.alone?t('The Venta Original Firmware on this device has been replaced by the Venta ESPHome Firmware.')+' '+t('Holding Power on the device for 10 seconds now restores the previous version of the Venta ESPHome Firmware, provided that it has already been updated at least once.'):t('New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. Your complete backup brings it back, normally without a cable.'),
  s.alone?'':`<p class="dim">${t('This is needed before the first update:')}</p>`+rows([[t('Permanent operation'),yes(s.stay_state=='On')],[t('Overwriting allowed'),yes(s.overwrite)]]))+
  (s.alone?'':part('',t('Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.'),`<a class="btn main" id="cfg" target="_blank" rel="noopener" href="${PAGE}?lang=${lang}#esphome=${encodeURIComponent([s.hotspot||!s.link?'':s.link.ip,s.name].join())}">${t('Create ESPHome configuration')}</a>`)),'','upd');
 // Another model at own risk: nothing is stored, so there is nothing to show or erase.
@@ -270,17 +275,17 @@ const store=off=>s.risk&&s.identity=='known'?'':group('keep',t('Settings on the 
 const danger=()=>`<p>${t('On another model, the fan, display or sensors may be wired differently. The protection when water runs out or the housing is open may fail, and the device may be damaged.')}</p><p><b>${t('Stay with the device and pull the plug if something seems wrong.')}</b></p>${form('/setup/risk',t('Unlock controls'),hid('value','1')+check('accept','own-risk',t('I understand the danger and use the controls at my own risk.')),{wait:t('Please wait…')})}`;
 const label=()=>s.confirm_model?group('info',t('Is this an AH510?'),'',part('',t('Look at the label on the device. The controls work once you confirm.'),form('/setup/model',t('Yes, the label says AH510'),hid('model','AH510'),{cls:'main'}))+part(t('The label shows another model'),t('You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.'),danger(),'warn'),'warn'):'';
 function settings(){if(!s.unlocked)return login();const off=s.mode!='Off',c=hid('consent','yes');
- return foldAll(['wifi','pass','keep',...(s.alone?[]:['orig']),'stay',...(upd()?['upd']:[]),'log','help'])+label()+wifi()+pass()+store(off)+(s.alone?'':group('soft2',t('Original Venta firmware'),t('Back it up or go back to it'),need()+
+ return foldAll(['wifi','pass','keep','orig','stay',...(upd()?['upd']:[]),'log','help'])+label()+wifi()+pass()+store(off)+(s.alone?orig(off):group('soft2',t('Original Venta firmware'),t('Back it up or go back to it'),need()+
  part(t('Backup: program only'),t('About 1.3 MB, no personal data.'),form('/setup/backup',dl(),c,{file:1,off,wait:prep()}),'prog')+
  part(t('Backup: complete, without your settings'),t('For an erased device. 4 MB. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),c,{file:1,off,wait:prep()}),'shield')+
- part(t('Backup: complete, with your settings'),t('Also contains calibration and saved Wi-Fi data. Keep it private.'),priv(off),'lock')+guard(off)+back(off||s.can_return===false)+part('',t('Without this page: hold Power on the device for 10 seconds. After 5 seconds the display blinks. Letting go before the end cancels.')),'','orig',[[t('Status'),t('Stored on the device')],[t('Protection of the original firmware'),s.overwrite==2?t('Allowed without a backup'):s.overwrite?t('Overwriting allowed'):t('Protected'),s.overwrite]]))+
+)~~",
+R"~~( part(t('Backup: complete, with your settings'),t('Also contains calibration and saved Wi-Fi data. Keep it private.'),priv(off),'lock')+guard(off)+back(off||s.can_return===false)+part('',t('Without this page: hold Power on the device for 10 seconds. After 5 seconds the display blinks. Letting go before the end cancels.')),'','orig',[[t('Status'),t('Stored on the device')],[t('Protection of the original firmware'),s.overwrite==2?t('Allowed without a backup'):s.overwrite?t('Overwriting allowed'):t('Protected'),s.overwrite]]))+
  stay()+upd()+logs()+group('info',t('Help and support'),'',part(t('Technical report'),t('A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.'),form('/setup/report',dl(),c,{file:1}),'doc'),'','help',[[t('Technical report'),t('Available')]])}
 // First and only screen while the original firmware is not recognised.
 const done={};
 const risky=()=>s.risk;
 function start(){const u=s.unlocked,step=(k,i,h,p,b)=>`<section class="group step c-${{backup:'soft2',report:'info',risk:'risk',back:'info'}[k]}${done[k]?' done':''}"><header><span class="num">${done[k]?'✓':i}</span><div><h2>${h}</h2><p>${p}</p></div></header>${b}</section>`,gh='https://github.com/helgek/venta-esphome/issues/new?title='+encodeURIComponent('Unknown model')+'&body='+encodeURIComponent(s.report||''),lock=part('','',`<p class="need">${t('Enter the password first.')}</p>`);
-)~~",
-R"~~( return group('warn',t('This model is not supported yet'),'',part('','',`<p>${t('This software was made for the Venta AH510 with original firmware 1.0.0.6. Your device is different, so it might not work correctly.')}</p><ul class="facts"><li>${t('The controls are locked until you unlock them yourself.')}</li><li>${t('Your original firmware is still on the device.')}</li><li>${t('With the next two steps you help to support your model later.')}</li></ul>`),'warn')+(u?'':login())+
+ return group('warn',t('This model is not supported yet'),'',part('','',`<p>${t('This software was made for the Venta AH510 with original firmware 1.0.0.6. Your device is different, so it might not work correctly.')}</p><ul class="facts"><li>${t('The controls are locked until you unlock them yourself.')}</li><li>${t('Your original firmware is still on the device.')}</li><li>${t('With the next two steps you help to support your model later.')}</li></ul>`),'warn')+(u?'':login())+
  step('backup',1,t('Save your original firmware'),t('As a backup and for a later analysis'),u?part(t('Backup: complete, with your settings'),t('4 MB. For restoring your device. Keep it private.'),priv(0,1),'lock')+part(t('Backup: complete, without your settings'),t('4 MB. Saved settings and Wi-Fi data are left empty. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),hid('consent','yes'),{file:1,wait:prep()}),'shield')+part(t('Backup: program only'),t('For an analysis of your model. Your saved settings are not included.'),form('/setup/backup',dl(),hid('consent','yes'),{file:1,wait:prep()}),'prog'):lock)+
  step('report',2,t('Create a technical report'),t('For a request on GitHub'),u?part('',t('It contains no passwords, no serial number and no original firmware. Nothing is sent automatically.'),`<textarea id="report" rows="9" readonly lang="en" aria-label="${t('Technical report')}">${esc(s.report)}</textarea><div class="acts"><button class="main" data-copy>${t('Copy text')}</button>${form('/setup/report',dl(),hid('consent','yes'),{file:1})}<a class="btn" target="_blank" rel="noopener" href="${esc(gh)}">${t('Open GitHub request')}</a><a class="btn" target="_blank" rel="noopener" href="https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS${lang=='de'?'.de':''}.md">${t('Analysis guide')}</a></div><p class="dim">${t('GitHub needs internet. In the hotspot, copy the text and open GitHub later.')}</p>`):lock)+
  step('risk',3,t('Use the controls anyway'),t('At your own risk'),u?part('','',s.risk?`<button data-first="0" class="main">${t('Open controls')}</button>`:danger()):lock)+
@@ -296,7 +301,7 @@ function draw(force){const q=(x,l)=>{const b=document.querySelector(x);b.textCon
  const e=view=='esphome';$('controls').hidden=e;$('esphome').hidden=!e;
  if(!bad)put('controls',controls());
  if(e)put('esphome',group('info','ESPHome Dashboard','',part('',t('The original ESPHome page with all entities, their technical names and the log.'),`<a class="btn main" id="esp" target="_blank" rel="noopener" href="http://${esc(location.hostname)}:8080/">${t('Open ESPHome dashboard')}</a>`)));
- const key=[lang,bad,s.alone,s.risk,s.unlocked,s.hotspot,s.mode=='Off',s.fan,s.confirm_model,s.default_password,s.form,s.wifi_choice,s.join_failed,s.can_return,s.overwrite,s.checked,s.kept=='Error',s.known,s.hotspot_manual,s.original_network,s.link&&s.link.ssid,s.link&&s.link.ip,s.address_fixed,s.address_saved,s.address_trial,s.address_result,s.log_level,s.ha_key,s.stay,s.stay_state,s.gave_up,s.can_restart,s.stay_state=='On'?0:s.return_minutes,(s.clients||[]).length].join();
+ const key=[lang,bad,s.alone,s.restore,s.risk,s.unlocked,s.hotspot,s.mode=='Off',s.fan,s.confirm_model,s.default_password,s.form,s.wifi_choice,s.join_failed,s.can_return,s.overwrite,s.checked,s.kept=='Error',s.known,s.hotspot_manual,s.original_network,s.link&&s.link.ssid,s.link&&s.link.ip,s.address_fixed,s.address_saved,s.address_trial,s.address_result,s.log_level,s.ha_key,s.stay,s.stay_state,s.gave_up,s.can_restart,s.stay_state=='On'?0:s.return_minutes,(s.clients||[]).length].join();
  const typing=[...document.querySelectorAll('#settings input,#start input')].some(i=>i==document.activeElement||(i.type=='checkbox'?i.checked:i.type!='hidden'&&i.value!=i.defaultValue))||!!document.querySelector('#settings details[open],#start details[open]');
  if(force||(key!=drawn&&!typing)){drawn=key;$('settings').innerHTML=bad?'':settings();$('start').innerHTML=bad?start():'';showLog();readLog()}
  const dv=devices();document.querySelectorAll('.devs').forEach(e=>{if(e.shown!==dv){e.innerHTML=dv;e.shown=dv}})}
@@ -315,18 +320,18 @@ document.addEventListener('click',async e=>{const fo=e.target.closest('[data-fol
  try{const r=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`k=${k}&v=${v}`});if(!r.ok)throw 0;s=await r.json();
   const now={mode:MK.indexOf(s.mode),stage:s.stage,target:s.target,brightness:s.brightness,dim:+!!s.dim,running_black:+!!s.running_black,restart:+!!s.restart,restart_every:s.restart_every,resume:+!!s.resume,sleep_display:s.sleep_display,log_level:s.log_level,timer:s.timer,auto_limit:s.auto_limit,keys_locked:s.keys_locked,fix_humidity:s.fix_humidity,fix_temperature:s.fix_temperature};ok=!(k in now)||now[k]==v;if(k=='service'&&ok)say(t('Cleaning reminder restarted.'))}catch(x){ok=false}
  b.classList.remove('busy');b.disabled=false;if(!ok&&!locked())say(t('The device did not accept this. Please try again.'));draw();
- const again=document.querySelector(`[data-k="${k}"]`+('d' in b.dataset?`[data-d="${b.dataset.d}"]`:`[data-v="${b.dataset.v}"]`));if(again)again.focus({preventScroll:true})});
+)~~",
+R"~~( const again=document.querySelector(`[data-k="${k}"]`+('d' in b.dataset?`[data-d="${b.dataset.d}"]`:`[data-v="${b.dataset.v}"]`));if(again)again.focus({preventScroll:true})});
 // Raw file upload with progress. The device answers with the result of its comparison.
-function upload(f,b){const file=f.querySelector('input[type=file]').files[0],x=b.textContent;if(!file)return;b.classList.add('busy');b.disabled=true;b.textContent=t('Checking…');
- const q=new XMLHttpRequest;q.open('POST',f.getAttribute('action'));q.setRequestHeader('Content-Type','application/octet-stream');q.setRequestHeader('X-Token',s.form||'');q.timeout=180000;
- q.upload.onprogress=e=>{if(e.total)b.textContent=t('Checking…')+' '+Math.floor(e.loaded/e.total*100)+' %'};
+function upload(f,b){const file=f.querySelector('input[type=file]').files[0],x=b.textContent;if(!file)return;b.classList.add('busy');b.disabled=true;const w=f.dataset.wait||t('Checking…');b.textContent=w;
+ const q=new XMLHttpRequest;q.open('POST',f.getAttribute('action'));q.setRequestHeader('Content-Type','application/octet-stream');q.setRequestHeader('X-Token',s.form||'');if(f.dataset.attest)q.setRequestHeader('X-Attestation',f.dataset.attest);q.timeout=f.dataset.attest?900000:180000;
+ q.upload.onprogress=e=>{if(e.total)b.textContent=w+' '+Math.floor(e.loaded/e.total*100)+' %'};
  q.onloadend=async()=>{let a={ok:false,m:'The upload was interrupted. Please try again.'};try{a=JSON.parse(q.responseText)}catch(z){}b.classList.remove('busy');b.disabled=false;b.textContent=x;f.reset();await load();draw(true);say(t(a.m))};q.send(file)}
 document.addEventListener('submit',async e=>{if('upload' in e.target.dataset){e.preventDefault();say('');upload(e.target,e.target.querySelector('button'));return}const f=e.target,b=f.querySelector('button'),x=b.textContent,A=f.getAttribute('action');say('');
  const busy=()=>{b.classList.add('busy');b.disabled=true;b.textContent=f.dataset.wait},free=()=>{b.classList.remove('busy');b.disabled=false;b.textContent=x};
  if(/backup|recovery/.test(A))done.backup=1;if(/report/.test(A))done.report=1;
  if('file' in f.dataset){setTimeout(busy,0);setTimeout(free,8000);return}
-)~~",
-R"~~( e.preventDefault();const body=new URLSearchParams(new FormData(f)).toString();busy();let a={ok:false,m:'No connection'};
+ e.preventDefault();const body=new URLSearchParams(new FormData(f)).toString();busy();let a={ok:false,m:'No connection'};
  try{a=await(await fetch(A,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})).json()}catch(z){}
  free();if(a.ok){f.reset();if(document.activeElement)document.activeElement.blur();f.querySelectorAll('details').forEach(d=>d.open=false);const d=f.closest('details');if(d&&!d.classList.contains('extra'))d.open=false}
  if(a.ok&&A=='/setup/address'&&/mode=fixed/.test(body)){const n=new URLSearchParams(body).get('ip');say(t(a.m));if(n!=location.hostname)setTimeout(()=>location.href=`http://${n}/#${a.once?'once='+a.once:'settings'}`,3500);return}
@@ -760,7 +765,17 @@ R"~~("Die Sicherung ist vollständig und passt zu diesem Gerät.",
 "Du kannst die Bedienung höchstens 30 Minuten lang ausprobieren. Die Einstellungen werden nicht gespeichert, und Dauerbetrieb ist nicht möglich.",
 "Anleitung zur Analyse",
 "Updates mit ESPHome",
-"Neue Versionen kommen per WLAN aus deinem ESPHome. Das erste Update ersetzt die Venta Original Firmware auf dem Gerät. Danach führt nur noch das Flashen per Kabel zu ihr zurück.",
+"Aus deiner Sicherung zurückholen",
+"Zuerst das Gerät vorbereiten",
+"Diese Firmware liegt dort, wo die Venta Original Firmware hingehört. Sie zieht in die andere Partition um und startet neu. Wähle danach hier die Sicherung aus.",
+"Vorbereiten",
+"Wähle deine vollständige Sicherung. Das Gerät schreibt die Venta Original Firmware daraus an ihren Platz zurück und startet mit ihr neu. Ein Kabel brauchst du nicht. Diese Seite und alle neuen Funktionen sind danach weg.",
+"Das dauert einige Minuten. Lass diese Seite offen und zieh nicht den Stecker. Bei einer Unterbrechung bleibt diese Firmware aktiv, und du kannst es noch einmal versuchen.",
+"Wird geschrieben…",
+"Ersetzt",
+"Diese Sicherung enthält nicht die Venta Original Firmware 1.0.0.6.",
+"Die Venta Original Firmware ist zurück. Das Gerät startet jetzt mit ihr neu.",
+"Neue Versionen kommen per WLAN aus deinem ESPHome. Das erste Update ersetzt die Venta Original Firmware auf dem Gerät. Mit deiner vollständigen Sicherung holst du sie zurück, normalerweise ohne Kabel.",
 "Das ist vor dem ersten Update nötig:",
 "ESPHome-Konfiguration erstellen",
 "Öffnet die Projektseite. Adresse und Name dieses Geräts sind dort schon eingetragen und werden nirgendwohin gesendet.",
@@ -1193,7 +1208,17 @@ R"~~("The original ESPHome page with all entities, their technical names and the
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.",
 "Analysis guide",
 "Updates with ESPHome",
-"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.",
+"Bring it back from your backup",
+"First prepare the device",
+"This firmware is stored where the Venta Original Firmware belongs. It moves to the other partition and restarts. Then choose the backup here.",
+"Prepare",
+"Choose your complete backup. The device writes the Venta Original Firmware from it back to its place and restarts with it. You do not need a cable. This page and all new functions then disappear.",
+"This takes a few minutes. Keep this page open and do not unplug the device. If it is interrupted, this firmware stays in use and you can try again.",
+"Writing…",
+"Replaced",
+"This backup does not contain the Venta Original Firmware 1.0.0.6.",
+"The Venta Original Firmware is back. The device restarts with it now.",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. Your complete backup brings it back, normally without a cable.",
 "This is needed before the first update:",
 "Create ESPHome configuration",
 "Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.",
@@ -1626,7 +1651,17 @@ R"~~("Esto no es una copia hecha por este aparato.",
 "Puedes probar los controles durante 30 minutos como máximo. Los ajustes no se guardan y el uso permanente no es posible.",
 "Guía de análisis",
 "Actualizaciones con ESPHome",
-"Las versiones nuevas llegan por Wi-Fi desde tu ESPHome. La primera actualización sustituye el Venta Original Firmware del dispositivo. Después solo se puede volver a él flasheando por cable.",
+"Recuperarlo desde tu copia de seguridad",
+"Primero prepara el dispositivo",
+"Este firmware está guardado donde corresponde el Venta Original Firmware. Pasa a la otra partición y se reinicia. Después elige aquí la copia de seguridad.",
+"Preparar",
+"Elige tu copia de seguridad completa. El dispositivo vuelve a escribir desde ella el Venta Original Firmware en su sitio y se reinicia con él. No necesitas un cable. Después desaparecen esta página y todas las funciones nuevas.",
+"Tarda unos minutos. Deja esta página abierta y no desenchufes el dispositivo. Si se interrumpe, este firmware sigue en uso y puedes intentarlo de nuevo.",
+"Escribiendo…",
+"Sustituido",
+"Esta copia de seguridad no contiene el Venta Original Firmware 1.0.0.6.",
+"El Venta Original Firmware ha vuelto. El dispositivo se reinicia ahora con él.",
+"Las versiones nuevas llegan por Wi-Fi desde tu ESPHome. La primera actualización sustituye el Venta Original Firmware del dispositivo. Con tu copia de seguridad completa lo recuperas, normalmente sin cable.",
 "Esto es necesario antes de la primera actualización:",
 "Crear configuración de ESPHome",
 "Abre la página del proyecto. La dirección y el nombre de este dispositivo ya están rellenados allí y no se envían a ningún sitio.",
@@ -2059,7 +2094,17 @@ R"~~("Non disponible",
 "Vous pouvez essayer les commandes pendant 30 minutes au maximum. Les réglages ne sont pas enregistrés et l'utilisation permanente n'est pas possible.",
 "Guide d'analyse",
 "Mises à jour avec ESPHome",
-"Les nouvelles versions arrivent par Wi-Fi depuis votre ESPHome. La première mise à jour remplace le Venta Original Firmware sur l'appareil. Ensuite, seul le flashage par câble permet d'y revenir.",
+"Le récupérer depuis votre sauvegarde",
+"Préparez d'abord l'appareil",
+"Ce firmware se trouve à la place du Venta Original Firmware. Il passe dans l'autre partition et redémarre. Choisissez ensuite la sauvegarde ici.",
+"Préparer",
+"Choisissez votre sauvegarde complète. L'appareil remet le Venta Original Firmware à sa place à partir de celle-ci et redémarre avec lui. Aucun câble n'est nécessaire. Cette page et toutes les nouvelles fonctions disparaissent ensuite.",
+"Cela prend quelques minutes. Laissez cette page ouverte et ne débranchez pas l'appareil. En cas d'interruption, ce firmware reste utilisé et vous pouvez réessayer.",
+"Écriture…",
+"Remplacé",
+"Cette sauvegarde ne contient pas le Venta Original Firmware 1.0.0.6.",
+"Le Venta Original Firmware est de retour. L'appareil redémarre maintenant avec lui.",
+"Les nouvelles versions arrivent par Wi-Fi depuis votre ESPHome. La première mise à jour remplace le Venta Original Firmware sur l'appareil. Votre sauvegarde complète permet de le récupérer, normalement sans câble.",
 "À faire avant la première mise à jour :",
 "Créer la configuration ESPHome",
 "Ouvre la page du projet. L'adresse et le nom de cet appareil y sont déjà remplis et ne sont envoyés nulle part.",
@@ -2492,7 +2537,17 @@ R"~~("Il caricamento è stato interrotto. Riprova.",
 "Puoi provare i comandi per 30 minuti al massimo. Le impostazioni non vengono salvate e l'uso permanente non è possibile.",
 "Guida all'analisi",
 "Aggiornamenti con ESPHome",
-"Le nuove versioni arrivano via Wi-Fi dal tuo ESPHome. Il primo aggiornamento sostituisce il Venta Original Firmware sul dispositivo. Dopo, solo il flash via cavo permette di tornarvi.",
+"Ripristinarlo dal tuo backup",
+"Prima prepara il dispositivo",
+"Questo firmware si trova al posto del Venta Original Firmware. Passa all'altra partizione e si riavvia. Poi scegli qui il backup.",
+"Prepara",
+"Scegli il tuo backup completo. Il dispositivo riscrive da lì il Venta Original Firmware al suo posto e si riavvia con esso. Non serve un cavo. Dopo, questa pagina e tutte le nuove funzioni scompaiono.",
+"Ci vogliono alcuni minuti. Lascia aperta questa pagina e non staccare il dispositivo. In caso di interruzione questo firmware resta in uso e puoi riprovare.",
+"Scrittura…",
+"Sostituito",
+"Questo backup non contiene il Venta Original Firmware 1.0.0.6.",
+"Il Venta Original Firmware è tornato. Il dispositivo si riavvia ora con esso.",
+"Le nuove versioni arrivano via Wi-Fi dal tuo ESPHome. Il primo aggiornamento sostituisce il Venta Original Firmware sul dispositivo. Con il tuo backup completo puoi ripristinarlo, di norma senza cavo.",
 "Serve prima del primo aggiornamento:",
 "Crea configurazione ESPHome",
 "Apre la pagina del progetto. L'indirizzo e il nome di questo dispositivo sono già inseriti e non vengono inviati da nessuna parte.",
@@ -2925,7 +2980,17 @@ R"~~("Przejmij zapisane Wi-Fi",
 "Sterowanie można wypróbować najwyżej przez 30 minut. Ustawienia nie są zapisywane, a praca stała nie jest możliwa.",
 "Instrukcja analizy",
 "Aktualizacje przez ESPHome",
-"Nowe wersje przychodzą przez Wi-Fi z Twojego ESPHome. Pierwsza aktualizacja zastępuje Venta Original Firmware w urządzeniu. Potem powrót do niego jest możliwy tylko przez wgranie kablem.",
+"Przywróć z kopii zapasowej",
+"Najpierw przygotuj urządzenie",
+"To oprogramowanie zajmuje miejsce przeznaczone dla Venta Original Firmware. Przeniesie się na drugą partycję i uruchomi ponownie. Potem wybierz tutaj kopię zapasową.",
+"Przygotuj",
+"Wybierz pełną kopię zapasową. Urządzenie zapisze z niej Venta Original Firmware z powrotem na swoim miejscu i uruchomi się z nim ponownie. Kabel nie jest potrzebny. Ta strona i wszystkie nowe funkcje potem znikną.",
+"To potrwa kilka minut. Zostaw tę stronę otwartą i nie odłączaj urządzenia od prądu. W razie przerwania to oprogramowanie pozostanie w użyciu i możesz spróbować ponownie.",
+"Zapisywanie…",
+"Zastąpione",
+"Ta kopia zapasowa nie zawiera Venta Original Firmware 1.0.0.6.",
+"Venta Original Firmware jest z powrotem. Urządzenie uruchamia się z nim teraz ponownie.",
+"Nowe wersje przychodzą przez Wi-Fi z Twojego ESPHome. Pierwsza aktualizacja zastępuje Venta Original Firmware w urządzeniu. Pełna kopia zapasowa pozwala go przywrócić, zwykle bez kabla.",
 "To jest potrzebne przed pierwszą aktualizacją:",
 "Utwórz konfigurację ESPHome",
 "Otwiera stronę projektu. Adres i nazwa tego urządzenia są tam już wpisane i nie są nigdzie wysyłane.",
@@ -3358,7 +3423,17 @@ R"~~("Preto em funcionamento",
 "Pode experimentar os comandos durante 30 minutos, no máximo. As definições não são guardadas e a utilização permanente não é possível.",
 "Guia de análise",
 "Atualizações com ESPHome",
-"As novas versões chegam por Wi-Fi a partir do seu ESPHome. A primeira atualização substitui o Venta Original Firmware no aparelho. Depois disso, só a gravação por cabo permite regressar a ele.",
+"Recuperá-lo a partir da sua cópia de segurança",
+"Primeiro prepare o aparelho",
+"Este firmware está guardado no lugar do Venta Original Firmware. Passa para a outra partição e reinicia. Depois escolha aqui a cópia de segurança.",
+"Preparar",
+"Escolha a sua cópia de segurança completa. O aparelho volta a gravar a partir dela o Venta Original Firmware no seu lugar e reinicia com ele. Não precisa de um cabo. Depois, esta página e todas as novas funções desaparecem.",
+"Demora alguns minutos. Deixe esta página aberta e não desligue o aparelho da tomada. Se for interrompido, este firmware continua em uso e pode tentar novamente.",
+"A gravar…",
+"Substituído",
+"Esta cópia de segurança não contém o Venta Original Firmware 1.0.0.6.",
+"O Venta Original Firmware está de volta. O aparelho reinicia agora com ele.",
+"As novas versões chegam por Wi-Fi a partir do seu ESPHome. A primeira atualização substitui o Venta Original Firmware no aparelho. Com a sua cópia de segurança completa pode recuperá-lo, normalmente sem cabo.",
 "Isto é necessário antes da primeira atualização:",
 "Criar configuração do ESPHome",
 "Abre a página do projeto. O endereço e o nome deste aparelho já estão preenchidos e não são enviados para lado nenhum.",
@@ -3791,7 +3866,17 @@ R"~~("Acest Wi-Fi este salvat și în Venta Original Firmware.",
 "Poți încerca comenzile cel mult 30 de minute. Setările nu se salvează, iar folosirea permanentă nu este posibilă.",
 "Ghid de analiză",
 "Actualizări cu ESPHome",
-"Versiunile noi vin prin Wi-Fi din ESPHome-ul tău. Prima actualizare înlocuiește Venta Original Firmware de pe dispozitiv. După aceea, doar scrierea prin cablu duce înapoi la el.",
+"Recuperează-l din copia ta de siguranță",
+"Mai întâi pregătește dispozitivul",
+"Acest firmware se află în locul destinat pentru Venta Original Firmware. Se mută în cealaltă partiție și repornește. Apoi alege aici copia de siguranță.",
+"Pregătește",
+"Alege copia ta de siguranță completă. Dispozitivul scrie din ea Venta Original Firmware înapoi la locul lui și repornește cu el. Nu ai nevoie de cablu. Această pagină și toate funcțiile noi dispar apoi.",
+"Durează câteva minute. Lasă această pagină deschisă și nu scoate dispozitivul din priză. Dacă se întrerupe, acest firmware rămâne în uz și poți încerca din nou.",
+"Se scrie…",
+"Înlocuit",
+"Această copie de siguranță nu conține Venta Original Firmware 1.0.0.6.",
+"Venta Original Firmware a revenit. Dispozitivul repornește acum cu el.",
+"Versiunile noi vin prin Wi-Fi din ESPHome-ul tău. Prima actualizare înlocuiește Venta Original Firmware de pe dispozitiv. Cu copia ta de siguranță completă îl poți recupera, în mod normal fără cablu.",
 "Este necesar înainte de prima actualizare:",
 "Creează configurația ESPHome",
 "Deschide pagina proiectului. Adresa și numele acestui dispozitiv sunt deja completate acolo și nu sunt trimise nicăieri.",
@@ -4224,7 +4309,17 @@ R"~~("В ручном и автоматическом режиме диспле�
 "Управление можно попробовать не дольше 30 минут. Настройки не сохраняются, постоянная работа невозможна.",
 "Инструкция по анализу",
 "Обновления через ESPHome",
-"Новые версии приходят по Wi-Fi из вашего ESPHome. Первое обновление заменяет Venta Original Firmware на устройстве. После этого вернуться к ней можно только прошивкой по кабелю.",
+"Вернуть из резервной копии",
+"Сначала подготовьте устройство",
+"Эта прошивка записана на месте Venta Original Firmware. Она перейдёт в другой раздел и перезапустится. Затем выберите здесь резервную копию.",
+"Подготовить",
+"Выберите полную резервную копию. Устройство запишет из неё Venta Original Firmware на прежнее место и перезапустится с ней. Кабель не нужен. После этого эта страница и все новые функции исчезнут.",
+"Это займёт несколько минут. Не закрывайте эту страницу и не отключайте устройство от сети. При прерывании эта прошивка останется в работе, и можно попробовать ещё раз.",
+"Запись…",
+"Заменена",
+"В этой резервной копии нет Venta Original Firmware 1.0.0.6.",
+"Venta Original Firmware восстановлена. Устройство сейчас перезапустится с ней.",
+"Новые версии приходят по Wi-Fi из вашего ESPHome. Первое обновление заменяет Venta Original Firmware на устройстве. Полная резервная копия позволяет её вернуть, обычно без кабеля.",
 "Это нужно перед первым обновлением:",
 "Создать конфигурацию ESPHome",
 "Открывает страницу проекта. Адрес и имя этого устройства там уже заполнены и никуда не отправляются.",
@@ -4657,7 +4752,17 @@ R"~~("Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Ori
 "Kontrolleri en fazla 30 dakika deneyebilirsiniz. Ayarlar kaydedilmez ve kalıcı kullanım mümkün değildir.",
 "Analiz kılavuzu",
 "ESPHome ile güncellemeler",
-"Yeni sürümler Wi-Fi üzerinden ESPHome'unuzdan gelir. İlk güncelleme cihazdaki Venta Original Firmware'in yerini alır. Sonrasında ona yalnızca kabloyla yükleyerek dönülebilir.",
+"Yedeğinizden geri getirin",
+"Önce cihazı hazırlayın",
+"Bu yazılım, Venta Original Firmware'in yerinde kayıtlı. Diğer bölüme taşınır ve yeniden başlar. Ardından yedeği burada seçin.",
+"Hazırla",
+"Tam yedeğinizi seçin. Cihaz, Venta Original Firmware'i yedekten yerine geri yazar ve onunla yeniden başlar. Kabloya ihtiyacınız yoktur. Ardından bu sayfa ve tüm yeni işlevler kaybolur.",
+"Bu birkaç dakika sürer. Bu sayfayı açık bırakın ve cihazın fişini çekmeyin. Kesilirse bu yazılım kullanımda kalır ve yeniden deneyebilirsiniz.",
+"Yazılıyor…",
+"Değiştirildi",
+"Bu yedek Venta Original Firmware 1.0.0.6'yı içermiyor.",
+"Venta Original Firmware geri geldi. Cihaz şimdi onunla yeniden başlıyor.",
+"Yeni sürümler Wi-Fi üzerinden ESPHome'unuzdan gelir. İlk güncelleme cihazdaki Venta Original Firmware'in yerini alır. Tam yedeğinizle onu geri getirebilirsiniz, normalde kablo gerekmez.",
 "İlk güncellemeden önce bu gerekli:",
 "ESPHome yapılandırması oluştur",
 "Proje sayfasını açar. Bu cihazın adresi ve adı orada zaten doldurulmuştur ve hiçbir yere gönderilmez.",
@@ -5090,7 +5195,17 @@ R"~~("Ця мережа Wi-Fi також збережена у Venta Original Fi
 "Керування можна спробувати щонайбільше 30 хвилин. Налаштування не зберігаються, постійна робота неможлива.",
 "Інструкція з аналізу",
 "Оновлення через ESPHome",
-"Нові версії надходять через Wi-Fi з вашого ESPHome. Перше оновлення замінює Venta Original Firmware на пристрої. Після цього повернутися до неї можна лише прошиванням через кабель.",
+"Повернути з резервної копії",
+"Спочатку підготуйте пристрій",
+"Ця прошивка записана на місці Venta Original Firmware. Вона перейде в інший розділ і перезапуститься. Потім виберіть тут резервну копію.",
+"Підготувати",
+"Виберіть повну резервну копію. Пристрій запише з неї Venta Original Firmware на її місце та перезапуститься з нею. Кабель не потрібен. Після цього ця сторінка й усі нові функції зникнуть.",
+"Це триватиме кілька хвилин. Не закривайте цю сторінку й не відключайте пристрій від мережі. У разі переривання ця прошивка залишиться в роботі, і можна спробувати ще раз.",
+"Запис…",
+"Замінено",
+"Ця резервна копія не містить Venta Original Firmware 1.0.0.6.",
+"Venta Original Firmware відновлено. Пристрій зараз перезапуститься з нею.",
+"Нові версії надходять через Wi-Fi з вашого ESPHome. Перше оновлення замінює Venta Original Firmware на пристрої. Повна резервна копія дозволяє її повернути, зазвичай без кабелю.",
 "Це потрібно перед першим оновленням:",
 "Створити конфігурацію ESPHome",
 "Відкриває сторінку проєкту. Адресу й назву цього пристрою там уже заповнено, і вони нікуди не надсилаються.",

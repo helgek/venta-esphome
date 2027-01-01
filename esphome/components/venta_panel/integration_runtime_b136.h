@@ -269,6 +269,10 @@ inline std::string address_json(){
 }
 inline std::atomic<int> stay_wish{0};
 inline std::atomic<int> restart_request{0}; // 1 asked, 2 accepted, 3 refused
+// The place of the original is written outside the main loop: the same exclusion as for an update.
+// written: 1 the Venta Original Firmware is back and selected, 2 this firmware has moved to the second slot.
+inline std::atomic<int> written{0};
+inline bool restore_ready(){return alone()&&lasting.on()&&!updating.load()&&!leaving&&!written.load()&&!restart_at&&!restart_request.load()&&!erase_request.load()&&!exit_since&&backup_ready();}
 // Home Assistant hands over its key: stored at once, or refused so that nobody relies on it.
 inline std::atomic<int> key_reset{0}; // 1 asked, 2 done, 3 failed
 inline bool key_keep(uint32_t preference,const uint8_t *data,size_t n){
@@ -332,6 +336,10 @@ inline void stay_tick(bool good){
     // Only where the next start is this firmware again; the fan stands.
     const bool ok=lasting.on()&&venta_b138::staying&&!leaving&&still&&free()&&operating_off()&&keeper.now(chosen,true,t);
     restart_request.store(ok?2:3);if(ok)restart_at=t;
+  }
+  if(const int w=written.load();w&&!leaving){
+    leaving=true;restart_at=t; // "updating" stays set: nothing may select this firmware again
+    if(w==1){auto n=chosen;n.overwrite=0;n.stay=0;keeper.now(n,true,t);} // a later installation starts protected and on trial
   }
   if(restart_at&&uint32_t(t-*restart_at)>=1200)esp_restart();
 }
