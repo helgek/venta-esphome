@@ -417,7 +417,7 @@
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Puoi provare i comandi per 30 minuti al massimo. Le impostazioni non vengono salvate e l'uso permanente non è possibile.",
 "Analysis guide": "Guida all'analisi",
 "Updates with ESPHome": "Aggiornamenti con ESPHome",
-"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.": "Le nuove versioni arrivano via Wi-Fi dal tuo ESPHome. Il primo aggiornamento sostituisce il Venta Original Firmware sul dispositivo. Dopo, solo il flash via cavo permette di tornarvi.",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, you can only bring it back with your complete backup.": "Le nuove versioni arrivano via Wi-Fi dal tuo ESPHome. Il primo aggiornamento sostituisce il Venta Original Firmware sul dispositivo. Dopo potrai recuperarlo solo con il tuo backup completo.",
 "This is needed before the first update:": "Serve prima del primo aggiornamento:",
 "Create ESPHome configuration": "Crea configurazione ESPHome",
 "Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.": "Apre la pagina del progetto. L'indirizzo e il nome di questo dispositivo sono già inseriti e non vengono inviati da nessuna parte.",

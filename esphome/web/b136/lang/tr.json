@@ -417,7 +417,7 @@
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Kontrolleri en fazla 30 dakika deneyebilirsiniz. Ayarlar kaydedilmez ve kalıcı kullanım mümkün değildir.",
 "Analysis guide": "Analiz kılavuzu",
 "Updates with ESPHome": "ESPHome ile güncellemeler",
-"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.": "Yeni sürümler Wi-Fi üzerinden ESPHome'unuzdan gelir. İlk güncelleme cihazdaki Venta Original Firmware'in yerini alır. Sonrasında ona yalnızca kabloyla yükleyerek dönülebilir.",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, you can only bring it back with your complete backup.": "Yeni sürümler Wi-Fi üzerinden ESPHome'unuzdan gelir. İlk güncelleme cihazdaki Venta Original Firmware'in yerini alır. Sonrasında onu yalnızca tam yedeğinizle geri getirebilirsiniz.",
 "This is needed before the first update:": "İlk güncellemeden önce bu gerekli:",
 "Create ESPHome configuration": "ESPHome yapılandırması oluştur",
 "Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.": "Proje sayfasını açar. Bu cihazın adresi ve adı orada zaten doldurulmuştur ve hiçbir yere gönderilmez.",

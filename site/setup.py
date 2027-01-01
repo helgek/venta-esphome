@@ -87,7 +87,7 @@ s6=step(6,'air','doc',T('Unterstütztes Gerät melden','Report a supported devic
 # #esphome=<address>,<name>; a browser never sends that part. Before version 1.1.0 the firmware accepts no updates.
 s7=step(7,'info','soft2',T('Updates aus deinem ESPHome','Updates from your own ESPHome'),
  P('Freiwillig. Neue Versionen kommen dann über WLAN aus deinem eigenen ESPHome (ab Version 2026.12).','Optional. New versions then come over Wi-Fi from your own ESPHome (version 2026.12 or newer).')+OK+
- P('Das erste Update ersetzt die Venta Original Firmware endgültig. Danach geht es nur noch per Kabel zurück.','The first update replaces the Venta Original Firmware for good. After that the only way back is by cable.','need')+
+ P('Das erste Update ersetzt die Venta Original Firmware auf dem Gerät. Danach bekommst du sie nur noch mit deiner vollständigen Sicherung zurück.','The first update replaces the Venta Original Firmware on the device. After that, you can only bring it back with your complete backup.','need')+
  '<p id="noupd">'+T('Die hier angebotene Version hat noch keine Update-Funktion. Sie kommt mit Version 1.1.0.','The version offered here has no update function yet. It comes with version 1.1.0.')+'</p><div id="upd">'+
  '<div class="cols2 top">'+field('uip','IP-Adresse','IP address','192.168.0.50','inputmode="decimal" maxlength="15"')+field('uname','Name des Geräts','Name of the device','venta-ah510-123456','maxlength="31"')+'</div>'+
  '<div class="ticks">'+tick('Ich habe eine vollständige Sicherung und weiß, dass der eingebaute Rückweg mit dem ersten Update entfällt.','I have a complete backup and know that the built-in way back is gone with the first update.')+'</div>'+

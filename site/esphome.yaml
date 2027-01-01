@@ -1,5 +1,5 @@
 # Venta ESPHome Firmware: updates from your own ESPHome.
-# The first installation replaces the Venta Original Firmware for good.
+# The first installation replaces the Venta Original Firmware on the device. Keep your complete backup.
 esphome:
   name: @NAME@
   friendly_name: Venta AH510

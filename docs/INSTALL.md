@@ -71,4 +71,4 @@ Wi-Fi and settings of the Venta Original Firmware are still there afterwards.
 
 Return to the Venta Original Firmware and transfer the new version in the same way. Your settings are kept in an area of their own.
 
-From version 1.1.0 on, [updates from your own ESPHome](UPDATES.md) are possible as well. The first one replaces the Venta Original Firmware for good.
+From version 1.1.0 on, [updates from your own ESPHome](UPDATES.md) are possible as well. The first one replaces the Venta Original Firmware on the device.

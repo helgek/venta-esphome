@@ -417,7 +417,7 @@
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.": "Poți încerca comenzile cel mult 30 de minute. Setările nu se salvează, iar folosirea permanentă nu este posibilă.",
 "Analysis guide": "Ghid de analiză",
 "Updates with ESPHome": "Actualizări cu ESPHome",
-"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.": "Versiunile noi vin prin Wi-Fi din ESPHome-ul tău. Prima actualizare înlocuiește Venta Original Firmware de pe dispozitiv. După aceea, doar scrierea prin cablu duce înapoi la el.",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, you can only bring it back with your complete backup.": "Versiunile noi vin prin Wi-Fi din ESPHome-ul tău. Prima actualizare înlocuiește Venta Original Firmware de pe dispozitiv. După aceea îl poți recupera doar cu copia ta de siguranță completă.",
 "This is needed before the first update:": "Este necesar înainte de prima actualizare:",
 "Create ESPHome configuration": "Creează configurația ESPHome",
 "Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.": "Deschide pagina proiectului. Adresa și numele acestui dispozitiv sunt deja completate acolo și nu sunt trimise nicăieri.",
