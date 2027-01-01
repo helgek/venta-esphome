@@ -32,7 +32,7 @@ jobs:
           if git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then echo "::error::v$VERSION already exists"; exit 1; fi
           awk -v h="## [$VERSION]" 'index($0,h)==1{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md has no section [$VERSION]"; exit 1; }
-      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0
+      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0 pyyaml==6.0.3
       - run: tools/test.sh
       - run: tools/build.sh --check
       - run: sudo diagnostic-firmware/tests/run.sh

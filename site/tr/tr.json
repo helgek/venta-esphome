@@ -493,5 +493,7 @@
 "one device, longest run about 48 hours": "bir cihaz, en uzun çalışma yaklaşık 48 saat",
 "31 December 2026": "31 Aralık 2026",
 "In the worst cases the only remedy is to open the device and flash it by cable, for example using PCBite and a USB to TTL serial adapter. This has been tested on an AH510.": "En kötü durumlarda tek çare cihazı açıp kabloyla yazılım yüklemektir, örneğin PCBite ve USB-TTL seri adaptörüyle. Bu, bir AH510’da test edildi.",
-"The built-in way back is gone": "Yerleşik geri dönüş yolu ortadan kalkar"
+"The built-in way back is gone": "Yerleşik geri dönüş yolu ortadan kalkar",
+"Try the web interface": "Web arayüzünü dene",
+"In the demo, the real program runs in your browser with a simulated device.": "Demoda gerçek program, simüle edilmiş bir cihazla tarayıcında çalışır."
 }

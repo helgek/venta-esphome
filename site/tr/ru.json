@@ -493,5 +493,7 @@
 "one device, longest run about 48 hours": "один прибор, самая долгая работа около 48 часов",
 "31 December 2026": "31 декабря 2026 г.",
 "In the worst cases the only remedy is to open the device and flash it by cable, for example using PCBite and a USB to TTL serial adapter. This has been tested on an AH510.": "В худших случаях остаётся только открыть прибор и прошить его по кабелю, например с помощью PCBite и последовательного адаптера USB–TTL. Это проверено на одном AH510.",
-"The built-in way back is gone": "Встроенный путь назад исчезает"
+"The built-in way back is gone": "Встроенный путь назад исчезает",
+"Try the web interface": "Попробуйте веб-интерфейс",
+"In the demo, the real program runs in your browser with a simulated device.": "В демо настоящая программа работает в вашем браузере с имитируемым устройством."
 }

@@ -5,10 +5,26 @@
 Needs g++ and Python 3 on Linux or WSL.
 
 ```sh
-python3 -m pip install esp-idf-nvs-partition-gen==0.4.0
+python3 -m pip install esp-idf-nvs-partition-gen==0.4.0 pyyaml==6.0.3
 tools/test.sh     # logic, source rules, web files
-tools/site.sh     # project page into build/site
+tools/site.sh     # project page and demo into build/site
 ```
+
+## Demo on the project page
+
+`demo/` compiles the real program of the firmware for the browser (WebAssembly, Emscripten) and shows the unchanged web interface in a frame. `device.cpp` invents what lies outside the program: memory, radio, sensor, fan board and the room. It uses the same stand-ins as the device simulator below. It contains nothing of the Venta Original Firmware.
+
+The demo needs no update of its own. Every change under `esphome/` that reaches `main`, including the web interface, its languages and the entities, starts the workflow "Project page", which builds the demo again and puts it online. The check "Demo in the browser" clicks through it in every pull request. If it fails, the change needs something new in `demo/`, usually a step in `test.js`.
+
+```sh
+demo/build.sh                                   # into build/demo, fetches Emscripten once
+python3 -m http.server 8123 -d build/demo &
+node demo/test.js http://127.0.0.1:8123/        # clicks through everything, needs Playwright
+```
+
+The ESPHome dashboard (port 8080) is part of it: `make_entities.py` takes all entities with their code from the YAML files, `page.py` takes the page itself, unchanged, from the ESPHome package of the version in `tools/build.sh`. `dashboard.h` imitates the messages of ESPHome's web server; compare it when the ESPHome version changes. The page icons in `demo/icons.json` are from Material Design Icons (Apache License 2.0).
+
+New texts of the page around it go into `demo/words.json` in all languages; `demo/page.py` stops if one is missing. The demo uses `window.` functions of its own for the network; `page.py` stops if the web interface starts to use others.
 
 ## Build the firmware
 
