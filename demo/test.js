@@ -1,5 +1,5 @@
 // Clicks through the finished demo in build/demo. Usage: node demo/test.js <address> [part ...]
-// Needs Playwright. Parts: control settings network starts dashboard
+// Needs Playwright; BROWSER_CHANNEL=chrome uses an installed Chrome. Parts: control settings network starts dashboard
 const {chromium}=require('playwright');const [,,base,...parts]=process.argv;let bad=0,n=0;
 const ck=(name,ok,info='')=>{++n;if(!ok){++bad;console.log('FAIL',name,typeof info=='string'?info:JSON.stringify(info))}};
 const visit=async(browser,scene)=>{
@@ -85,6 +85,6 @@ const all={
     await h.send('/setup/risk','accept');await h.is('own risk',s=>s.risk&&s.fan=='ready',12000);await h.fold('fan');await f.locator('[data-k=mode][data-v="1"]').click();await h.is('fan at own risk',s=>s.observed_stage==1);
     await p.selectOption('#scene','hotspot');await p.waitForTimeout(300);await h.free();ck('starts with the sign-in window',/Anmeldefenster/.test(await p.innerText('#url')));await p.click('#open');await h.is('own hotspot',s=>s.hotspot&&s.wifi_choice);
     await p.selectOption('#scene','updated');await p.waitForTimeout(300);await h.free();await h.is('without the original',s=>s.alone&&s.stay_state=='On');return h}};
-(async()=>{const b=await chromium.launch();
+(async()=>{const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||undefined});
   await Promise.all((parts.length?parts:Object.keys(all)).map(async k=>{const t=Date.now();try{const h=await all[k](b);ck(k+': errors',!h.errors.length,h.errors.slice(0,3))}catch(e){ck(k,false,String(e).slice(0,500))}console.log(k,Math.round((Date.now()-t)/1000)+' s')}));
   await b.close();console.log(n-bad,'of',n,'passed');process.exit(bad?1:0)})();

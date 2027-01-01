@@ -24,6 +24,29 @@ jobs:
       - run: tools/site.sh
       - name: No backups or firmware of the manufacturer
         run: "! git ls-files | grep -iE '\\.(bin|elf|zip|hash)$'"
+  demo:
+    name: Demo in the browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --quiet esp-idf-nvs-partition-gen==0.4.0 pyyaml==6.0.3
+      - run: tools/site.sh
+      - run: npm install --no-save --no-package-lock --prefix build playwright@1.63.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Click through the demo
+        env:
+          BROWSER_CHANNEL: chrome
+          NODE_PATH: build/node_modules
+        run: |
+          python3 -m http.server 8123 -d build/site >/dev/null 2>&1 &
+          sleep 1; bad=0
+          # One part after the other: the demo runs in real time and a busy computer would slow it down.
+          for part in control settings network starts dashboard; do node demo/test.js http://127.0.0.1:8123/demo/ "$part" || bad=1; done
+          exit $bad
   diagnostic:
     name: Diagnostic firmware
     runs-on: ubuntu-latest

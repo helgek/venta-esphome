@@ -12,7 +12,9 @@ tools/site.sh     # project page and demo into build/site
 
 ## Demo on the project page
 
-`demo/` compiles the real program of the firmware for the browser (WebAssembly, Emscripten) and shows the unchanged web interface in a frame. `device.cpp` invents what lies outside the program: memory, radio, sensor, fan board and the room. It uses the same stand-ins as the device simulator below. The demo therefore follows every change of the firmware by itself; it contains nothing of the Venta Original Firmware.
+`demo/` compiles the real program of the firmware for the browser (WebAssembly, Emscripten) and shows the unchanged web interface in a frame. `device.cpp` invents what lies outside the program: memory, radio, sensor, fan board and the room. It uses the same stand-ins as the device simulator below. It contains nothing of the Venta Original Firmware.
+
+The demo needs no update of its own. Every change under `esphome/` that reaches `main`, including the web interface, its languages and the entities, starts the workflow "Project page", which builds the demo again and puts it online. The check "Demo in the browser" clicks through it in every pull request. If it fails, the change needs something new in `demo/`, usually a step in `test.js`.
 
 ```sh
 demo/build.sh                                   # into build/demo, fetches Emscripten once

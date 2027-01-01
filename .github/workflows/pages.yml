@@ -2,7 +2,8 @@ name: Project page
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'esphome/web/**', 'esphome/components/venta_panel/**', 'esphome/tests/device_sim/**', 'esphome/packages/**', 'demo/**', 'tools/site.sh', '.github/workflows/pages.yml']
+    # The demo is the firmware itself, compiled for the browser: every change to it or its web interface renews the page.
+    paths: ['site/**', 'esphome/**', 'demo/**', 'CHANGELOG.md', 'tools/site.sh', 'tools/build.sh', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_call:
 permissions:

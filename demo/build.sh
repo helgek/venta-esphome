@@ -16,7 +16,9 @@ python3 demo/make_entities.py build/demo-tmp/entities.h
 # The page of ESPHome itself, from the same version that builds the firmware.
 esphome="$(sed -n 's|.*ghcr.io/esphome/esphome:\([0-9.]*\)@.*|\1|p' tools/build.sh)"
 [ -f build/esphome-"$esphome"-py3-none-any.whl ] || python3 -m pip download --quiet --no-deps --dest build "esphome==$esphome"
-em++ -std=c++17 -O2 -fwasm-exceptions -DVENTA_DEMO -Wno-format-security \
+# The newest version in the changelog is the one that the simulated device reports.
+release="$(sed -n 's/^## \[\([0-9.]*\)\].*/\1/p' CHANGELOG.md | head -n 1)"
+em++ -std=c++17 -O2 -fwasm-exceptions -DVENTA_DEMO -DDEMO_VERSION="\"$release\"" -Wno-format-security \
   -I demo/stubs -I build/demo-tmp -I esphome/tests/device_sim -I esphome/components/venta_panel -I esphome demo/device.cpp -o build/demo/device.js \
   -sMODULARIZE -sEXPORT_NAME=ventaDevice -sENVIRONMENT=web,node -sINITIAL_MEMORY=48MB -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=1MB \
   -sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=ccall,HEAPU8

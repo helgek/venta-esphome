@@ -88,8 +88,8 @@ static void invent_memory(bool known,bool replaced){
   };
   std::memcpy(&f[0x9000],demo_nvs,sizeof(demo_nvs));
   const auto &ref=venta_backup::ah510_reference;
-  program(0x10000,ref.bytes,replaced?"1.1.0":known?"1.0.0.6":"9.9.9-demo",replaced?"venta-ah510":"demo");
-  program(0x1f0000,ref.bytes,"1.1.0","venta-ah510");
+  program(0x10000,ref.bytes,replaced?DEMO_VERSION:known?"1.0.0.6":"9.9.9-demo",replaced?"venta-ah510":"demo");
+  program(0x1f0000,ref.bytes,DEMO_VERSION,"venta-ah510");
   if(!known||replaced)return;
   std::memcpy(&f[0x10000+ref.bytes-32],venta_backup::TrialReturnB123::native_digest,32);
   auto hex=[](const char *h){demo_sha::Digest d;for(int i=0;i<32;++i)d[i]=uint8_t(std::stoi(std::string(h+2*i,2),nullptr,16));return d;};
@@ -104,7 +104,7 @@ EMSCRIPTEN_KEEPALIVE void demo_start(int known,int replaced,int home,int reset,i
   const auto D=ESP_PARTITION_TYPE_DATA,A=ESP_PARTITION_TYPE_APP;
   add(D,2,0x9000,0x5000,"nvs");add(D,0,0xe000,0x2000,"otadata");add(A,0x10,0x10000,0x1e0000,"app0");add(A,0x11,0x1f0000,0x1e0000,"app1");add(D,0x82,0x3d0000,0x8000,"eeprom");add(D,0x82,0x3d8000,0x28000,"spiffs");
   sim::reset=reset;sim::run_at=run;sim::boot_at=next;sim::build=uint8_t(run==0x10000?8:7);sim::phones=1;
-  std::strcpy(sim::own.project_name,"venta-ah510");std::strcpy(sim::own.version,"1.1.0");home_near=home;sim::home="-";sim::shown="Home-WiFi";
+  std::strcpy(sim::own.project_name,"venta-ah510");std::strcpy(sim::own.version,DEMO_VERSION);home_near=home;sim::home="-";sim::shown="Home-WiFi";
   venta_b136::crash_count.set(uint32_t(crashes));
   esphome::logger::global_logger->to=[](uint8_t l,const char *t,const char *m){venta_log_b138::ring().add(l,t,m,esphome::millis());dash::log(l,m);};
   fill_entities();dash::start();
