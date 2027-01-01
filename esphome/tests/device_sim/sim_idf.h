@@ -54,10 +54,10 @@ inline int esp_flash_get_size(void*,uint32_t*n){*n=uint32_t(sim::flash.size());r
 struct esp_partition_pos_t{uint32_t offset,size;};struct esp_image_metadata_t{uint32_t image_len;};enum{ESP_IMAGE_VERIFY_SILENT};
 inline uint32_t sim_image_len(uint32_t a){const uint8_t*f=sim::flash.data();if(f[a]!=0xe9)return 0;uint32_t p=a+24;for(int i=0;i<f[a+1];++i){uint32_t n;std::memcpy(&n,f+p+4,4);p+=8+n;if(p>a+0x1e0000)return 0;}p=((p-a+1+15)&~15u);return p+(f[a+23]?32:0);}
 inline int esp_image_verify(int,const esp_partition_pos_t*p,esp_image_metadata_t*m){m->image_len=sim_image_len(p->offset);return sim::image_ok&&m->image_len?0:-1;}
-inline int esp_image_get_metadata(const esp_partition_pos_t*,esp_image_metadata_t*m){m->image_len=0x120000;return 0;}
+inline int esp_image_get_metadata(const esp_partition_pos_t*p,esp_image_metadata_t*m){m->image_len=sim_image_len(p->offset);return m->image_len?0:-1;}
 inline int esp_partition_get_sha256(const esp_partition_t*p,uint8_t*d){const auto n=sim_image_len(p->address);if(!n)return -1;std::memcpy(d,&sim::flash[p->address+n-32],32);return 0;}
 inline const esp_partition_t*esp_ota_get_running_partition(){return sim::at(sim::run_at);}inline const esp_partition_t*esp_ota_get_boot_partition(){return sim::at(sim::boot_at);}
-inline const esp_partition_t*esp_ota_get_next_update_partition(const esp_partition_t*r){for(auto&p:sim::parts)if(p.type==ESP_PARTITION_TYPE_APP&&p.address!=r->address)return&p;return nullptr;}
+inline const esp_partition_t*esp_ota_get_next_update_partition(const esp_partition_t*r){if(!r)r=sim::at(sim::run_at);for(auto&p:sim::parts)if(p.type==ESP_PARTITION_TYPE_APP&&p.address!=r->address)return&p;return nullptr;}
 inline bool sim_select_ok();
 inline int esp_ota_set_boot_partition(const esp_partition_t*p){++sim::boots;if(!sim_select_ok())return -1;sim::boot_at=p->address;return 0;}
 struct esp_app_desc_t{uint32_t magic,secure,reserv[2];char version[32],project_name[32],time[16],date[16],idf_ver[32];uint8_t app_elf_sha256[32];};

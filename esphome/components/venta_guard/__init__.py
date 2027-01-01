@@ -1,52 +1,121 @@
-"""Build check that protects the Venta Original Firmware and its settings.
+"""Builds the Venta ESPHome Firmware into an ESPHome project and protects the Venta Original Firmware.
 
-Stops the build
-* as soon as an update function is added: ESPHome always writes an update into the other program slot, and
-  that is where the Venta Original Firmware is stored;
-* if ESPHome has not been hardened by tools/build.sh: an unchanged ESPHome opens the settings area (NVS) of the
-  Venta Original Firmware, may format it and stores its own Wi-Fi data there.
+* Adds the firmware sources (components/venta_panel/headers.txt) and the memory layout of the AH510.
+* Hardens three ESPHome files, only in the build folder of this project; the installed ESPHome stays unchanged:
+  - preferences and Wi-Fi never open, format or fill the settings area (NVS) of the Venta Original Firmware;
+  - the update function asks the firmware first and never writes into the area that holds its settings.
+  Every change needs its exact place in the ESPHome source. If ESPHome has changed there, the build stops.
+* Refuses configurations that would bypass this.
 """
+import hashlib
+import logging
 from pathlib import Path
+import sys
 
 import esphome.config_validation as cv
+from esphome.components.esp32 import add_extra_build_file
+from esphome.core import CORE, EsphomeError
+from esphome.core.config import include_file
+from esphome.coroutine import CoroPriority, coroutine_with_priority
 import esphome.final_validate as fv
 from esphome.loader import get_component
 
+_LOGGER = logging.getLogger(__name__)
 CONFIG_SCHEMA = cv.Schema({})
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+try:
+    import guard_updates
+    import keep_api_key
+    import protect_esphome
+    import protect_no_nvs_init
+finally:
+    sys.path.pop(0)
 
-UPDATE = (
-    "This would overwrite the original Venta firmware. ESPHome always writes an update into the "
-    "other program slot, and that is where the original is stored. Remove '{}' and install new "
-    "versions through the update page of the Venta Original Firmware, see docs/INSTALL.md."
+VERSION = (
+    "This ESPHome version differs from the ones checked for the Venta ESPHome Firmware ({}: {}). Nothing was "
+    "built. Look for a newer version of the project: https://github.com/helgek/venta-esphome"
 )
-HARDEN = (
-    "ESPHome is not hardened: '{}' could change the settings of the Venta Original Firmware. "
-    "Build with tools/build.sh instead of compiling this file directly."
-)
-# File of the ESPHome installation -> marks left by the three hardening scripts in esphome/tools.
-MARKS = {
-    ("esp32", "preferences.cpp"): ("VENTA_B45_NO_NVS_INIT", "VENTA_B138_OWN_KEY_STORE"),
-    ("wifi", "wifi_component_esp_idf.cpp"): ("VENTA_B39_PROTECTED_SOURCE",),
+UPDATE = "Not possible with the Venta ESPHome Firmware: {}. See docs/UPDATES.md of the project."
+
+
+def _preferences(source):
+    source = protect_esphome.patch_preferences(source)
+    source = protect_esphome.replace_once(
+        source, protect_esphome.OPEN, protect_no_nvs_init.NO_INIT
+    )
+    for old, new in keep_api_key.STEPS:
+        source = protect_esphome.replace_once(source, old, new)
+    for word in ("nvs_flash_init(", "nvs_flash_init_partition(", "nvs_flash_erase(", "nvs_erase_all("):
+        if word in source:
+            raise ValueError("access to the settings area remains")
+    return source
+
+
+FILES = {
+    "components/esp32/preferences.cpp": _preferences,
+    "components/wifi/wifi_component_esp_idf.cpp": protect_esphome.patch_wifi,
+    "components/ota/ota_backend_esp_idf.cpp": guard_updates.patch,
 }
+
+
+def _hardened():
+    """Name in the ESPHome source tree -> hardened text."""
+    result = {}
+    for name, patch in FILES.items():
+        component = name.split("/")[1]
+        path = Path(get_component(component).module.__file__).parent / name.rsplit("/", 1)[1]
+        raw = path.read_bytes()
+        try:
+            result[name] = patch(raw.decode("utf-8"))
+        except ValueError as err:
+            raise ValueError(VERSION.format(name, err)) from err
+        if hashlib.sha256(raw).hexdigest() != protect_esphome.EXPECTED[name]:
+            _LOGGER.warning("%s is not the version checked for this firmware, but the protected places are the same", name)
+    return result
 
 
 def _final_validate(config):
     full = fv.full_config.get()
-    # http_request / web_server updates and Improv-style installers all need an 'ota:' section.
-    for key in ("ota", "safe_mode"):
-        if key in full:
-            raise cv.Invalid(UPDATE.format(key + ":"))
+    platforms = full.get("ota") or []
+    if [p.get("platform") for p in platforms] != ["esphome"]:
+        raise cv.Invalid(UPDATE.format("exactly one 'ota: platform: esphome' is needed, otherwise no further update could be installed"))
+    if platforms[0].get("allow_partition_access"):
+        raise cv.Invalid(UPDATE.format("the memory layout and the bootloader have to stay as they are"))
+    if not (full.get("safe_mode") or {"disabled": True}).get("disabled"):
+        raise cv.Invalid(UPDATE.format("'safe_mode' has to stay disabled, this firmware has its own way back"))
     if full.get("web_server", {}).get("ota"):
-        raise cv.Invalid(UPDATE.format("web_server: ota"))
-    for (component, name), marks in MARKS.items():
-        source = (Path(get_component(component).module.__file__).parent / name).read_text(encoding="utf-8")
-        if not all(mark in source for mark in marks):
-            raise cv.Invalid(HARDEN.format(name))
+        raise cv.Invalid(UPDATE.format("'web_server: ota' is not protected"))
+    esp32 = full["esp32"]
+    if "partitions" in esp32:
+        raise cv.Invalid(UPDATE.format("the memory layout has to stay as it is"))
+    if esp32["framework"]["advanced"].get("enable_ota_rollback"):
+        raise cv.Invalid(UPDATE.format("'enable_ota_rollback' needs another bootloader"))
+    try:
+        _hardened()
+    except ValueError as err:
+        raise cv.Invalid(str(err)) from err
     return config
 
 
 FINAL_VALIDATE_SCHEMA = _final_validate
 
 
+@coroutine_with_priority(CoroPriority.FINAL)
+async def _add_sources():
+    for name in (ROOT / "components/venta_panel/headers.txt").read_text(encoding="utf-8").split():
+        path = ROOT / name
+        if not path.is_file():
+            raise EsphomeError(f"Missing file of the Venta ESPHome Firmware: {name}")
+        include_file(path, Path(path.name))
+
+
 async def to_code(config):
-    pass
+    CORE.add_job(_add_sources)
+    add_extra_build_file("partitions.csv", ROOT / "venta-ah510-partitions.csv")
+    # ESPHome first copies its own files into the build folder and then these over them.
+    for name, text in _hardened().items():
+        path = CORE.relative_build_path("venta_hardened", name.replace("/", "_"))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        add_extra_build_file(f"src/esphome/{name}", path)

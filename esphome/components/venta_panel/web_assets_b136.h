@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <string_view>
 namespace venta_b136_web {
-inline constexpr char etag[]="\"deee3399678d5746\"";
+inline constexpr char etag[]="\"624324498b206dc9\"";
 struct File {std::string_view path;const char *type;const std::string_view *parts;size_t count;};
 inline constexpr std::string_view part0[]={R"~~(<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venta AH510</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"></head><body>
 <header><div class="bar"><h1>Venta AH510</h1><span id="conn" class="pill">…</span><select id="lang" aria-label="Language"></select></div>
@@ -158,16 +158,16 @@ function wlan(){const k=s.link,x=v=>v||'–';if(!k)return '';const q=k.rssi?k.rs
 function devices(){const c=s.clients||[];return c.length?c.map(d=>{const mob=/iPhone|iPad|Android/.test(d.type||''),rnd=parseInt(d.mac.slice(0,2),16)&2,sig=d.rssi>-60?t('Strong signal'):d.rssi>-75?t('Medium signal'):t('Weak signal');
  return `<div class="devc"><h4>${ic(d.type?(mob?'phone':'laptop'):'ant')}<span>${esc(d.type||t('Unknown device'))}${d.self?` <em>${t('this device')}</em>`:''}</span></h4>${rows([[t('System'),d.os||t('Not known yet'),d.os?'':t('Known as soon as this device opens the web page')],[t('Browser'),d.browser||t('Not known yet')],[t('IP address'),d.ip||t('no address yet')],[t('MAC address'),d.mac,rnd?t('Random address, the device hides its real one'):''],[t('Signal'),`${d.rssi} dBm · ${sig}`],[t('Wi-Fi standard'),d.phy],[t('Connected for'),unit(Math.floor(d.since/60),'minute')]])}</div>`}).join(''):`<p>${t('No device connected.')}</p>`}
 const devPart=()=>part(t('Connected devices')+` (${(s.clients||[]).length})`,s.hotspot?t('The hotspot stays on as long as a device is connected.')+' '+t('The list updates itself every 3 seconds.'):'',`<div class="devs">${devices()}</div>`,'ant');
-const fanWord=()=>({locked:t('Locked'),ready:t('Ready'),running:t('Running'),stopping:t('Stopping'),fault:t('Stopped because of an error')}[s.fan]||'–'),alertCard=(c,i,h,p)=>`<section class="card alert ${c}">${ic(i)}<div><h2>${h}</h2><p>${p}</p></div></section>`;
+const alertCard=(c,i,h,p)=>`<section class="card alert ${c}">${ic(i)}<div><h2>${h}</h2><p>${p}</p></div></section>`;
 function controls(){const m=MK.indexOf(s.mode),M=MODES(),SD=[t('Bright'),t('Dimmed'),t('Black')];
  const sd=[t('The display stays as bright as in normal operation.'),t('The display stays readable but dark. You set how dark below.'),t('After 3 seconds everything goes dark, including the power symbol. The first touch only wakes the display. Errors E1 to E3 still appear.')];
  const spd=[t('Low'),t('Medium'),t('High')];
  return panel()+(view=='advanced'?`<p class="advnote">${adv()}${t('Parts with this mark appear only in the Advanced view.')}</p>`:'')+foldAll(['hs','air','fan','disp','water','care','wl','dev'])+(s.hotspot?group('net','Hotspot',t('You are connected directly to the device.'),devPart(),'','hs',[[t('Connected devices'),(s.clients||[]).length]]):'')+
  group('air',t('Room air'),t('Measured values and your target'),`<div class="part climate"><div><span class="dim">${ic('drop')}${t('Humidity now')}</span><div class="big">${esc(n(s.humidity))}<small> %</small></div></div><div><span class="dim">${ic('thermo')}${t('Temperature now')}</span><div class="big">${esc(n(s.temperature))}<small> °C</small></div></div></div><div class="part">${stepper('target',t('Target humidity'),t('Auto mode aims for this value. 40 to 60 % is comfortable for most people.'))}</div>`+past()+fix()+more([[t('Climate sensor'),s.climate_ok?t('Working'):t('No data')]]),'','air',[[t('Humidity now'),n(s.humidity,' %')],[t('Temperature now'),n(s.temperature,' °C')],[t('Target humidity'),s.target+' %']])+
- group('fan',t('Fan'),t('How the device runs'),`<div class="part"><h3>${ic('mode')}${t('Mode')}</h3>${seg('mode',M.map((x,i)=>[i,x[0]]),m)}<p class="dim">${M[m][1]}</p></div><div class="part"><h3>${ic('fan')}${t('Fan speed')}</h3>${seg('stage',[[1,bars(1)+t('Low')],[2,bars(2)+t('Medium')],[3,bars(3)+t('High')]],s.stage)}<p class="dim">${m==1||m==3?t('Applies now.'):m==2?t('In Auto mode the device chooses the speed itself. Your choice applies in Manual mode.'):t('Applies as soon as you switch to Manual.')}</p></div>${quiet()}${timer()}<div class="part"><h3>${ic('power')}${t('After a power failure')}</h3>${seg('resume',[[0,t('Stay off')],[1,t('Continue as before')]],+!!s.resume)}<p class="dim">${s.resume?t('The device switches on by itself if it was running before.'):t('The device waits until you switch it on.')}</p></div>`+more([[t('Actual speed'),s.observed_stage===0?t('Stopped'):n(s.observed_stage),t('Measured at the fan')],[t('Calculated speed'),n(s.preview_stage),t('What the new software would set now')],[t('Fan motor'),fanWord()],[t('Error'),w(s.error)]]),'','fan',[[t('Mode'),M[m][0]],[t('Fan speed'),m==2?'Auto':spd[s.stage-1]],[t('Actual speed'),s.observed_stage===0?t('Stopped'):spd[s.observed_stage-1]||'–'],...(s.error&&s.error!='None'?[[t('Error'),w(s.error),1]]:[])])+
- group('disp','Display',t('How bright the display is, and when'),`<div class="part"><h3>${ic('moon')}${t('In Sleep mode')}</h3>${seg('sleep_display',SD.map((x,i)=>[i,x]),s.sleep_display)}<p class="dim">${sd[s.sleep_display]}</p>${s.sleep_display==1?`<div class="sub">${stepper('brightness',t('Brightness when dimmed'),t('0 is very dark but still visible.'))}</div>`:''}</div><div class="part row"><div><h3>${ic('fan')}${t('Black while running')}</h3><p class="dim">${t('In Manual and Auto mode the display goes dark after 15 seconds. A touch wakes it. Messages always appear.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.running_black}" aria-label="${t('Black while running')}" data-k="running_black" data-v="${s.running_black?0:1}"></button></div><div class="part row"><div><h3>${ic('power')}${t('Black when switched off')}</h3><p class="dim">${t('While the device is off, the display is dark. A touch wakes it for 15 seconds.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.dim}" aria-label="${t('Black when switched off')}" data-k="dim" data-v="${s.dim?0:1}"></button></div>${lock()}`+more([[t('Brightness when dimmed'),s.brightness],[t('Display right now'),s.visible?t('On'):t('Dark')],[t('Touch panel'),w(s.panel)],[t('Display data'),s.payload,t('For troubleshooting')]]),'','disp',[[t('In Sleep mode'),SD[s.sleep_display]+(s.sleep_display==1?' · '+s.brightness:'')],[t('Black while running'),yes(s.running_black)],[t('Black when switched off'),yes(s.dim)]])+
- group('water',t('Water'),'',`<div class="part"><p class="${s.water?'need':'dim'}">${s.water?t('Please refill water.'):t('No refill warning.')}</p></div><div class="part row"><div><h3>${ic('refill')}${t('Restart by itself after refilling')}</h3><p class="dim">${t('The device starts the fan briefly at intervals to check whether there is water again. If there is, it continues in your chosen mode.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.restart}" aria-label="${t('Restart by itself after refilling')}" data-k="restart" data-v="${s.restart?0:1}"></button></div><div class="part"><p class="need">${t("Note: This differs from the Venta Original Firmware and may therefore involve risks.")}</p>${s.restart?`<h3>${t('Check every (minutes)')}</h3>${seg('restart_every',[...new Set([1,5,10,15,30,60,s.restart_every])].sort((a,b)=>a-b).map(x=>[x,x]),s.restart_every)}`:''}</div>`+more([[t('Water check'),w(s.refill)],[t('Refill warning'),yes(s.water)]]),'','water',[[t('Status'),s.water?t('Refill water'):t('No warning'),s.water],[t('Restart by itself after refilling'),yes(s.restart)]])+
- group('care',t('Cleaning'),'',`<div class="part"><p class="${s.service_due?'need':'dim'}">${s.service_due?t('The device needs cleaning now.'):t('Time until the next cleaning:')+' <b>'+left()+'</b>'}</p><div class="meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,s.service_days/14*100))}%"></i></div><p class="dim">${t('Have you just cleaned the device? Then restart the 14-day reminder.')}</p><button data-k="service" data-v="1">${t('Restart reminder')}</button></div>`+more([[t('Cleaning due'),yes(s.service_due)],[t('Time until cleaning'),left()]]),'','care',[[t('Time until cleaning'),s.service_due?t('Cleaning due'):left(),s.service_due]])+
+ group('fan',t('Fan'),t('How the device runs'),`<div class="part"><h3>${ic('mode')}${t('Mode')}</h3>${seg('mode',M.map((x,i)=>[i,x[0]]),m)}<p class="dim">${M[m][1]}</p></div><div class="part"><h3>${ic('fan')}${t('Fan speed')}</h3>${seg('stage',[[1,bars(1)+t('Low')],[2,bars(2)+t('Medium')],[3,bars(3)+t('High')]],s.stage)}<p class="dim">${m==1||m==3?t('Applies now.'):m==2?t('In Auto mode the device chooses the speed itself. Your choice applies in Manual mode.'):t('Applies as soon as you switch to Manual.')}</p></div>${quiet()}${timer()}<div class="part"><h3>${ic('power')}${t('After a power failure')}</h3>${seg('resume',[[0,t('Stay off')],[1,t('Continue as before')]],+!!s.resume)}<p class="dim">${s.resume?t('The device switches on by itself if it was running before.'):t('The device waits until you switch it on.')}</p></div>`,'','fan',[[t('Mode'),M[m][0]],[t('Fan speed'),m==2?'Auto':spd[s.stage-1]],[t('Actual speed'),s.observed_stage===0?t('Stopped'):spd[s.observed_stage-1]||'–'],...(s.error&&s.error!='None'?[[t('Error'),w(s.error),1]]:s.fan=='fault'?[[t('Error'),t('Stopped because of an error'),1]]:[])])+
+ group('disp','Display',t('How bright the display is, and when'),`<div class="part"><h3>${ic('moon')}${t('In Sleep mode')}</h3>${seg('sleep_display',SD.map((x,i)=>[i,x]),s.sleep_display)}<p class="dim">${sd[s.sleep_display]}</p>${s.sleep_display==1?`<div class="sub">${stepper('brightness',t('Brightness when dimmed'),t('0 is very dark but still visible.'))}</div>`:''}</div><div class="part row"><div><h3>${ic('fan')}${t('Black while running')}</h3><p class="dim">${t('In Manual and Auto mode the display goes dark after 15 seconds. A touch wakes it. Messages always appear.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.running_black}" aria-label="${t('Black while running')}" data-k="running_black" data-v="${s.running_black?0:1}"></button></div><div class="part row"><div><h3>${ic('power')}${t('Black when switched off')}</h3><p class="dim">${t('While the device is off, the display is dark. A touch wakes it for 15 seconds.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.dim}" aria-label="${t('Black when switched off')}" data-k="dim" data-v="${s.dim?0:1}"></button></div>${lock()}`,'','disp',[[t('In Sleep mode'),SD[s.sleep_display]+(s.sleep_display==1?' · '+s.brightness:'')],[t('Black while running'),yes(s.running_black)],[t('Black when switched off'),yes(s.dim)]])+
+ group('water',t('Water'),'',`<div class="part"><p class="${s.water?'need':'dim'}">${s.water?t('Please refill water.'):t('No refill warning.')}</p></div><div class="part row"><div><h3>${ic('refill')}${t('Restart by itself after refilling')}</h3><p class="dim">${t('The device starts the fan briefly at intervals to check whether there is water again. If there is, it continues in your chosen mode.')}</p></div><button class="sw" role="switch" aria-checked="${!!s.restart}" aria-label="${t('Restart by itself after refilling')}" data-k="restart" data-v="${s.restart?0:1}"></button></div><div class="part"><p class="need">${t("Note: This differs from the Venta Original Firmware and may therefore involve risks.")}</p>${s.restart?`<h3>${t('Check every (minutes)')}</h3>${seg('restart_every',[...new Set([1,5,10,15,30,60,s.restart_every])].sort((a,b)=>a-b).map(x=>[x,x]),s.restart_every)}`:''}</div>`,'','water',[[t('Status'),s.water?t('Refill water'):t('No warning'),s.water],[t('Restart by itself after refilling'),yes(s.restart)]])+
+ group('care',t('Cleaning'),'',`<div class="part"><p class="${s.service_due?'need':'dim'}">${s.service_due?t('The device needs cleaning now.'):t('Time until the next cleaning:')+' <b>'+left()+'</b>'}</p><div class="meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,s.service_days/14*100))}%"></i></div><p class="dim">${t('Have you just cleaned the device? Then restart the 14-day reminder.')}</p><button data-k="service" data-v="1">${t('Restart reminder')}</button></div>`,'','care',[[t('Time until cleaning'),s.service_due?t('Cleaning due'):left(),s.service_due]])+
  (view=='advanced'?wlan()+group('info',t('Device and software')+adv(),'',part('','',rows([[t('Model'),w(s.model)],[t('Network'),w(s.network)],[t('Last command'),w(s.last)],[t('Operating time'),unit(s.operation_hours,'hour')],[t('Test version'),s.trial],[t('Original firmware returns in'),s.stay_state=='On'?t('Permanent operation'):unit(s.return_minutes,'minute')]]))+part(t('Settings code'),t('Your chosen settings as a code: fan speed, target humidity, mode and display. Home Assistant can save it and restore the settings with it. It contains no password.'),`<code id="code">${esc(s.token)}</code><div class="acts"><button data-copy="code">${t('Copy code')}</button></div>`,'doc')+part(t('Live raw data'),t('Only limited information about the current state of the device, for troubleshooting.'),`<p>${t('To evaluate whether another device is suitable for this firmware, the technical report is required.')}</p><div class="acts"><a class="btn" href="/venta/diagnostics">${t('Open live raw data')}</a><button data-go="settings" data-open="help">${t('Go to the technical report')}</button></div>`),'only','dev',[[t('Model'),w(s.model)],[t('Network'),w(s.network)],[t('Operating time'),unit(s.operation_hours,'hour')],[t('Test version'),s.trial]]):'')}
 const form=(a,b,inner,o={})=>`<form method="post" action="${a}" ${o.file?'data-file':''} data-wait="${o.wait||t('Please wait…')}"><input type="hidden" name="token" value="${esc(s.form||'')}">${inner||''}<button class="${o.cls||''}" ${o.off?'disabled':''}>${b}</button></form>`;
 const check=(name,value,x)=>`<label class="check"><input type="checkbox" name="${name}" value="${value}" required><span>${x}</span></label>`;
@@ -179,13 +179,13 @@ let H=null,Ht=0,Hb=false;
 // Fetched again as soon as the device has stored the next point, otherwise once a minute at most.
 let picked=null;
 const stepMs=()=>H.step*1000,lastAt=()=>Ht-H.age*1000,nextAt=()=>lastAt()+stepMs(),tm=(x,o)=>new Date(x).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',...o});
-)~~",
-R"~~(async function readHistory(){if(tab!='home'||document.hidden||Hb)return;const now=Date.now();if(H&&now<nextAt()+3000&&now-Ht<240000||now-Ht<5000)return;Hb=true;try{const r=await fetch('/history',{cache:'no-store'});if(r.ok){H=await r.json();Ht=Date.now();draw()}else Ht=now}catch(z){}Hb=false}
+async function readHistory(){if(tab!='home'||document.hidden||Hb)return;const now=Date.now();if(H&&now<nextAt()+3000&&now-Ht<240000||now-Ht<5000)return;Hb=true;try{const r=await fetch('/history',{cache:'no-store'});if(r.ok){H=await r.json();Ht=Date.now();draw()}else Ht=now}catch(z){}Hb=false}
 // The shown period grows with the stored points: 1, 3, 6, 12, then 24 hours.
 const span=()=>[1,3,6,12,24].find(x=>x*3600000/stepMs()>=H.h.length-1)||24;
 function curve(v,name,unit,min,digits,c){const a=v.filter(x=>x!==null),W=span()*3600000,N=v.length,end=lastAt(),at=i=>end-(N-1-i)*stepMs(),X=x=>(100-(end-x)/W*100),f=x=>x.toLocaleString(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits});if(a.length<2)return '';
  let lo=Math.min(...a),hi=Math.max(...a);const range=Math.max(min,hi-lo),st=[.5,1,2,5,10,20,50].find(x=>range/x<=4)||50;lo=Math.floor(((hi+lo-range)/2)/st)*st;hi=Math.ceil(Math.max(hi,lo+range)/st)*st;
- const Y=x=>(100-(x-lo)/(hi-lo)*100),ys=[];for(let y=lo;y<=hi+.01;y+=st)ys.push(y);
+)~~",
+R"~~( const Y=x=>(100-(x-lo)/(hi-lo)*100),ys=[];for(let y=lo;y<=hi+.01;y+=st)ys.push(y);
  // time marks at full local hours or their parts
  const every={1:15,3:30,6:60,12:180,24:240}[span()]*60000,off=new Date(end).getTimezoneOffset()*60000,xs=[];for(let x=Math.ceil((end-W-off)/every)*every+off;x<=end;x+=every)xs.push(x);
  let d='',on=false;v.forEach((x,i)=>{if(x===null)on=false;else{d+=(on?'L':'M')+(X(at(i))*10).toFixed(1)+' '+Y(x).toFixed(1);on=true}});
@@ -212,7 +212,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-unpick]')){pick
 const over=m=>{const h=Math.floor(m/60),x=m%60;return [h?h+' h':'',x||!h?x+' min':''].filter(Boolean).join(' ')};
 const timer=()=>part(t('Switch-off timer'),s.mode=='Off'?t('Switch the device on first.'):s.timer_left?t('Switches off in')+' <b>'+over(s.timer_left)+'</b>':t('The device switches off by itself after this time.'),s.mode=='Off'?'':seg('timer',[[0,t('Off')],...[1,2,4,8].map(x=>[x,x+' h'])],s.timer),'moon');
 const quiet=()=>part(t('Highest speed in Auto'),t('Auto mode never goes above this speed. Lower is quieter but takes longer.'),seg('auto_limit',[[1,bars(1)+t('Low')],[2,bars(2)+t('Medium')],[3,bars(3)+t('High')]],s.auto_limit),'fan');
-const lock=()=>part(t('Lock the keys on the device'),t('Holding Power for 10 seconds always works, even with all keys locked. It returns to the Venta Original Firmware.'),seg('keys_locked',[[0,t('Off')],[1,t('Only Power works')],[2,t('No key works')]],s.keys_locked),'lock');
+const lock=()=>part(t('Lock the keys on the device'),s.alone?t('Holding Power for 10 seconds always works, even with all keys locked. It restores the previous version of the Venta ESPHome Firmware.'):t('Holding Power for 10 seconds always works, even with all keys locked. It returns to the Venta Original Firmware.'),seg('keys_locked',[[0,t('Off')],[1,t('Only Power works')],[2,t('No key works')]],s.keys_locked),'lock');
 const fix=()=>view=='advanced'?`<div class="advx">`+part(adv()+t('Correct the readings'),t('If a more accurate instrument shows other values, enter the difference here. Auto mode uses the corrected values.'),'')+`<div class="part">${stepper('fix_humidity',t('Humidity'),'')}</div><div class="part">${stepper('fix_temperature',t('Temperature'),'')}</div></div>`:'';
 // Address in the home network: from the router, or fixed. The device tests a new one before it keeps it.
 function addr(){const k=s.link||{},bad={Taken:'Another device already uses this address.',WrongNet:'This address does not fit your network.',NoAnswer:'The new address was not confirmed. The device uses the previous one again.'}[s.address_result],
@@ -238,9 +238,9 @@ function wifi(){const h=s.hotspot,src=s.link&&s.original_network&&s.link.ssid==s
  return group('net',t('Wi-Fi'),h?t('You are connected to the hotspot of the device.'):t('The device is connected to your home Wi-Fi.'),
  (h?devPart():part(t('Home Wi-Fi'),src,'','wifi')+(s.link&&s.link.ip?addr():'')+part('Hotspot',t('A direct connection to the device, without a router. You do not need it to change the Wi-Fi. It starts by itself if the device finds no Wi-Fi.'),form('/setup/hotspot',t('Start hotspot'),'',{wait:t('Starting…')}),'ant')+devPart())+
  (()=>{const o=[h&&s.hotspot_manual&&s.known?['last',s.known,t('Last used')]:0,s.original_network&&!(!h&&s.link&&s.link.ssid==s.original_network)?['original',s.original_network,t('From the Venta Original Firmware')]:0].filter(Boolean);return o.length?part(t('Take over a saved Wi-Fi'),t('The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.'),o.map(([v,n,l])=>`<div class="row saved"><span><b>${esc(n)}</b><small>${l}</small></span>${form('/setup/wifi-saved',t('Connect'),hid('which',v),{wait:t('Connecting…'),cls:'main'})}</div>`).join(''),'key'):''})()+
+ `<div class="part"><h3>${h?t('Connect to home Wi-Fi'):t('Connect to another Wi-Fi')}</h3><p class="dim">${h?t('The device leaves the hotspot and joins your Wi-Fi. If that fails, the hotspot comes back.'):t('The device switches to the other Wi-Fi and this page loses the connection. Then join that Wi-Fi with your phone or computer too and open the page again. If it fails, the device returns to the current Wi-Fi.')}</p>${s.join_failed?`<p class="need">${t('The last attempt failed. The device returned to the previous connection.')}</p>`:''}<form method="post" action="/setup/wifi" autocomplete="off" data-wait="${t('Connecting…')}">${hid('token',esc(s.form||''))}<label>${t('Wi-Fi name')}<input name="ssid" maxlength="32" required></label><label>${t('Wi-Fi password')}<input type="password" name="password" minlength="8" maxlength="63" required></label><button class="main">${t('Connect')}</button></form></div>`,'','wifi',[[t('Status'),h?'Hotspot':t('Home Wi-Fi')],[t('Connected devices'),(s.clients||[]).length]])}
 )~~",
-R"~~( `<div class="part"><h3>${h?t('Connect to home Wi-Fi'):t('Connect to another Wi-Fi')}</h3><p class="dim">${h?t('The device leaves the hotspot and joins your Wi-Fi. If that fails, the hotspot comes back.'):t('The device switches to the other Wi-Fi and this page loses the connection. Then join that Wi-Fi with your phone or computer too and open the page again. If it fails, the device returns to the current Wi-Fi.')}</p>${s.join_failed?`<p class="need">${t('The last attempt failed. The device returned to the previous connection.')}</p>`:''}<form method="post" action="/setup/wifi" autocomplete="off" data-wait="${t('Connecting…')}">${hid('token',esc(s.form||''))}<label>${t('Wi-Fi name')}<input name="ssid" maxlength="32" required></label><label>${t('Wi-Fi password')}<input type="password" name="password" minlength="8" maxlength="63" required></label><button class="main">${t('Connect')}</button></form></div>`,'','wifi',[[t('Status'),h?'Hotspot':t('Home Wi-Fi')],[t('Connected devices'),(s.clients||[]).length]])}
-const pass=()=>group('key',t('Password'),t('Protects these settings and the hotspot'),part('',s.default_password?t('You still use the standard password. Everyone who knows this software knows it, so please change it.'):t('You use your own password.'),`<details><summary>${t('Change password')}</summary>${form('/setup/password',t('Save password'),`<label>${t('New password')}<input type="password" name="password" minlength="8" maxlength="63" autocomplete="new-password" required></label><label>${t('Repeat new password')}<input type="password" name="repeat" minlength="8" maxlength="63" autocomplete="new-password" required></label><p class="dim">${t('8 to 63 characters, no spaces.')}</p>`,{cls:'main',wait:t('Saving…')})}</details>`),s.default_password?'warn':'','pass',[[t('Status'),s.default_password?t('Standard password'):t('Own password'),s.default_password]]);
+R"~~(const pass=()=>group('key',t('Password'),t('Protects these settings and the hotspot'),part('',s.default_password?t('You still use the standard password. Everyone who knows this software knows it, so please change it.'):t('You use your own password.'),`<details><summary>${t('Change password')}</summary>${form('/setup/password',t('Save password'),`<label>${t('New password')}<input type="password" name="password" minlength="8" maxlength="63" autocomplete="new-password" required></label><label>${t('Repeat new password')}<input type="password" name="repeat" minlength="8" maxlength="63" autocomplete="new-password" required></label><p class="dim">${t('8 to 63 characters, no spaces.')}</p>`,{cls:'main',wait:t('Saving…')})}</details>`),s.default_password?'warn':'','pass',[[t('Status'),s.default_password?t('Standard password'):t('Own password'),s.default_password]]);
 const need=()=>s.mode=='Off'?'':part('','',`<p class="need">${t('Switch the device off first.')}</p>`);
 const priv=(off,m)=>form('/setup/recovery-private',dl(),check('consent','yes',t('I understand that this file can contain my Wi-Fi password.')),{file:1,off,cls:m?'main':'',wait:prep()});
 const back=(off,plain)=>part(plain?'':t('Return to the original Venta firmware'),t('The device restarts with the manufacturer firmware, which is still stored on it. This web page and all new functions disappear. The fan may start if it was running before.'),form('/setup/return',t('Restart with the Venta firmware'),check('attestation','assembled-filled-stopped',t('The device is assembled and filled, and the fan is not moving.')),{cls:'danger',off,wait:t('Restarting…')}),plain?'':'back');
@@ -251,32 +251,38 @@ const guard=off=>{const o=s.overwrite,ho=(v,b,c,x='',w)=>form('/setup/overwrite'
  `<p class="dim">${t('First check your backup: choose the complete backup file. The device compares it with the original firmware stored on it.')}</p><form data-upload action="/setup/original-check"><label>${t('Backup file')}<input type="file" accept=".zip,.bin" required></label><button ${off?'disabled':''}>${t('Check backup')}</button></form><p><button class="danger" disabled>${t('Allow overwriting')}</button></p>
  <details class="risk"><summary>${t('Continue without a backup')}</summary><p class="alarm">${t('Danger: Without a backup you may never get the original firmware back. If an update goes wrong, the device may only be repairable by opening it, or not at all.')}</p>${ho(2,t('Allow at my own risk'),'danger',check('accept','without-backup',t('I understand that the original firmware can be lost for good.'))+`<label>${t('Password')}<input type="password" name="password" maxlength="63" autocomplete="off" required></label>`)}</details>`),'shield')};
 // How long this firmware stays, and the restart that only makes sense in permanent operation.
-const stayText=()=>({Trial:t('Returns to the original firmware in')+' '+over(s.return_minutes)+'.',Day:t('Returns to the original firmware in')+' '+over(s.return_minutes)+'.',Checking:t('Permanent operation starts after one minute without faults.'),
+const stayText=()=>(s.alone&&{Checking:t('This version is being checked. Until it has run for one minute without faults, the previous version starts after a power failure.'),
+ Waiting:t('This version stays selected as soon as the device is switched off. Until then, the previous version starts after a power failure.'),Failed:t('This version could not be selected. The previous version starts next time.')}[s.stay_state])||({Trial:t('Returns to the original firmware in')+' '+over(s.return_minutes)+'.',Day:t('Returns to the original firmware in')+' '+over(s.return_minutes)+'.',Checking:t('Permanent operation starts after one minute without faults.'),
  Waiting:t('Permanent operation starts as soon as the device is switched off.'),On:t('Permanent operation is active. It also continues after a power failure.'),Failed:t('Permanent operation could not be switched on. The original firmware starts next time.')}[s.stay_state]||'');
 const stay=()=>s.kept=='Not available'||s.confirm_model||s.risk?'':group('stay',t('Running time of this firmware'),'',part('',stayText(),(s.gave_up?`<p class="need">${t('This firmware crashed three times in a row, so the device went back to the original firmware. Permanent operation is off.')}</p>`:'')+
-  `<div class="acts">`+[[0,t('30 minutes')],[1,t('24 hours')]].map(([v,n])=>form('/setup/stay',n,hid('value',v),{cls:s.stay==v?'main':'',wait:t('Please wait…')})).join('')+'</div><p class="dim">'+t('In both cases a power failure also leads back to the original firmware.')+'</p>')+
- (s.stay==2?'':part(t('Permanent'),t('The device then always starts with this firmware. The original firmware stays stored, and the way back stays: in these settings or with Power held for 10 seconds.'),`<p class="need">${t('Download a complete backup first.')}</p>`+form('/setup/stay',t('Use permanently'),hid('value',2)+`<label class="check"><input type="checkbox" name="accept" value="lasting" required><span>${t('I want to use this firmware permanently, at my own risk.')}</span></label>`,{cls:'main',wait:t('Please wait…')}),'pin'))+
+  (s.alone?'':`<div class="acts">`+[[0,t('30 minutes')],[1,t('24 hours')]].map(([v,n])=>form('/setup/stay',n,hid('value',v),{cls:s.stay==v?'main':'',wait:t('Please wait…')})).join('')+'</div><p class="dim">'+t('In both cases a power failure also leads back to the original firmware.')+'</p>'))+
+ (s.alone||s.stay==2?'':part(t('Permanent'),t('The device then always starts with this firmware. The original firmware stays stored, and the way back stays: in these settings or with Power held for 10 seconds.'),`<p class="need">${t('Download a complete backup first.')}</p>`+form('/setup/stay',t('Use permanently'),hid('value',2)+`<label class="check"><input type="checkbox" name="accept" value="lasting" required><span>${t('I want to use this firmware permanently, at my own risk.')}</span></label>`,{cls:'main',wait:t('Please wait…')}),'pin'))+
  (s.can_restart?part(t('Restart'),s.mode=='Off'?t('The settings stay. It takes about 30 seconds.'):t('Please switch the device off first.'),s.mode=='Off'?form('/setup/restart',t('Restart now'),'',{wait:t('Restarting…')}):'','power'):''),'','stay',[[t('Status'),{Trial:t('30 minutes'),Day:t('24 hours'),On:t('Permanent'),Failed:t('Error')}[s.stay_state]||t('Being checked')]]);
 const haKey=()=>part(t('Connection to Home Assistant'),s.ha_key=='Fixed'?t('This version contains a fixed key.'):t('Home Assistant creates its own key when you add the device. Reset it to add the device to another Home Assistant.'),
  rows([[t('Status'),s.ha_key=='Set'?t('Set up'):s.ha_key=='Fixed'?t('Fixed key'):t('Not set up yet')]])+(s.ha_key=='Set'?form('/setup/ha-reset',t('Reset connection'),'',{wait:t('Please wait…')}):''),'lock');
+// Updates from ESPHome. The link carries address and name behind the # sign, which a browser never sends.
+const PAGE='https://helgek.github.io/venta-esphome/setup.html';
+const upd=()=>!s.updates||s.risk||s.confirm_model||s.kept=='Not available'?'':group('soft2',t('Updates with ESPHome'),'',part('',s.alone?t('The Venta Original Firmware on this device has been replaced by the Venta ESPHome Firmware.')+' '+t('Holding Power on the device for 10 seconds now restores the previous version of the Venta ESPHome Firmware, provided that it has already been updated at least once.'):t('New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.'),
+ s.alone?'':`<p class="dim">${t('This is needed before the first update:')}</p>`+rows([[t('Permanent operation'),yes(s.stay_state=='On')],[t('Overwriting allowed'),yes(s.overwrite)]]))+
+ (s.alone?'':part('',t('Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.'),`<a class="btn main" id="cfg" target="_blank" rel="noopener" href="${PAGE}?lang=${lang}#esphome=${encodeURIComponent([s.hotspot||!s.link?'':s.link.ip,s.name].join())}">${t('Create ESPHome configuration')}</a>`)),'','upd');
 // Another model at own risk: nothing is stored, so there is nothing to show or erase.
 const store=off=>s.risk&&s.identity=='known'?'':group('keep',t('Settings on the device'),'',part('',s.kept=='Not available'?t('Your settings cannot be saved on this device. They are lost after a restart.'):t('Your settings are saved on the device and stay after a power failure.'),rows([[t('Status'),w(s.kept)]]),'')+haKey()+(s.kept=='Not available'?'':part(t('Erase all settings'),t('Fan, target humidity, display, Wi-Fi, password and the permission to overwrite go back to their initial state. The firmware itself stays.'),form('/setup/erase',t('Erase'),check('accept','erase',t('Yes, erase all my settings.')),{cls:'danger',off}),'warn')),'','keep',[[t('Status'),w(s.kept),s.kept=='Error']]);
 const danger=()=>`<p>${t('On another model, the fan, display or sensors may be wired differently. The protection when water runs out or the housing is open may fail, and the device may be damaged.')}</p><p><b>${t('Stay with the device and pull the plug if something seems wrong.')}</b></p>${form('/setup/risk',t('Unlock controls'),hid('value','1')+check('accept','own-risk',t('I understand the danger and use the controls at my own risk.')),{wait:t('Please wait…')})}`;
 const label=()=>s.confirm_model?group('info',t('Is this an AH510?'),'',part('',t('Look at the label on the device. The controls work once you confirm.'),form('/setup/model',t('Yes, the label says AH510'),hid('model','AH510'),{cls:'main'}))+part(t('The label shows another model'),t('You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.'),danger(),'warn'),'warn'):'';
 function settings(){if(!s.unlocked)return login();const off=s.mode!='Off',c=hid('consent','yes');
- return foldAll(['wifi','pass','keep','orig','stay','log','help'])+label()+wifi()+pass()+store(off)+group('soft2',t('Original Venta firmware'),t('Back it up or go back to it'),need()+
+ return foldAll(['wifi','pass','keep',...(s.alone?[]:['orig']),'stay',...(upd()?['upd']:[]),'log','help'])+label()+wifi()+pass()+store(off)+(s.alone?'':group('soft2',t('Original Venta firmware'),t('Back it up or go back to it'),need()+
  part(t('Backup: program only'),t('About 1.3 MB, no personal data.'),form('/setup/backup',dl(),c,{file:1,off,wait:prep()}),'prog')+
  part(t('Backup: complete, without your settings'),t('For an erased device. 4 MB. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),c,{file:1,off,wait:prep()}),'shield')+
- part(t('Backup: complete, with your settings'),t('Also contains calibration and saved Wi-Fi data. Keep it private.'),priv(off),'lock')+guard(off)+back(off||s.can_return===false)+part('',t('Without this page: hold Power on the device for 10 seconds. After 5 seconds the display blinks. Letting go before the end cancels.')),'','orig',[[t('Status'),t('Stored on the device')],[t('Protection of the original firmware'),s.overwrite==2?t('Allowed without a backup'):s.overwrite?t('Overwriting allowed'):t('Protected'),s.overwrite]])+
- stay()+logs()+group('info',t('Help and support'),'',part(t('Technical report'),t('A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.'),form('/setup/report',dl(),c,{file:1}),'doc'),'','help',[[t('Technical report'),t('Available')]])}
+ part(t('Backup: complete, with your settings'),t('Also contains calibration and saved Wi-Fi data. Keep it private.'),priv(off),'lock')+guard(off)+back(off||s.can_return===false)+part('',t('Without this page: hold Power on the device for 10 seconds. After 5 seconds the display blinks. Letting go before the end cancels.')),'','orig',[[t('Status'),t('Stored on the device')],[t('Protection of the original firmware'),s.overwrite==2?t('Allowed without a backup'):s.overwrite?t('Overwriting allowed'):t('Protected'),s.overwrite]]))+
+ stay()+upd()+logs()+group('info',t('Help and support'),'',part(t('Technical report'),t('A text file with the memory layout, the chip, the original firmware and the state of the device. It is required to evaluate whether another device is suitable for this firmware. It contains no passwords, serial number or addresses and is not sent anywhere.'),form('/setup/report',dl(),c,{file:1}),'doc'),'','help',[[t('Technical report'),t('Available')]])}
 // First and only screen while the original firmware is not recognised.
 const done={};
 const risky=()=>s.risk;
 function start(){const u=s.unlocked,step=(k,i,h,p,b)=>`<section class="group step c-${{backup:'soft2',report:'info',risk:'risk',back:'info'}[k]}${done[k]?' done':''}"><header><span class="num">${done[k]?'✓':i}</span><div><h2>${h}</h2><p>${p}</p></div></header>${b}</section>`,gh='https://github.com/helgek/venta-esphome/issues/new?title='+encodeURIComponent('Unknown model')+'&body='+encodeURIComponent(s.report||''),lock=part('','',`<p class="need">${t('Enter the password first.')}</p>`);
- return group('warn',t('This model is not supported yet'),'',part('','',`<p>${t('This software was made for the Venta AH510 with original firmware 1.0.0.6. Your device is different, so it might not work correctly.')}</p><ul class="facts"><li>${t('The controls are locked until you unlock them yourself.')}</li><li>${t('Your original firmware is still on the device.')}</li><li>${t('With the next two steps you help to support your model later.')}</li></ul>`),'warn')+(u?'':login())+
- step('backup',1,t('Save your original firmware'),t('As a backup and for a later analysis'),u?part(t('Backup: complete, with your settings'),t('4 MB. For restoring your device. Keep it private.'),priv(0,1),'lock')+part(t('Backup: complete, without your settings'),t('4 MB. Saved settings and Wi-Fi data are left empty. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),hid('consent','yes'),{file:1,wait:prep()}),'shield')+part(t('Backup: program only'),t('For an analysis of your model. Your saved settings are not included.'),form('/setup/backup',dl(),hid('consent','yes'),{file:1,wait:prep()}),'prog'):lock)+
 )~~",
-R"~~( step('report',2,t('Create a technical report'),t('For a request on GitHub'),u?part('',t('It contains no passwords, no serial number and no original firmware. Nothing is sent automatically.'),`<textarea id="report" rows="9" readonly lang="en" aria-label="${t('Technical report')}">${esc(s.report)}</textarea><div class="acts"><button class="main" data-copy>${t('Copy text')}</button>${form('/setup/report',dl(),hid('consent','yes'),{file:1})}<a class="btn" target="_blank" rel="noopener" href="${esc(gh)}">${t('Open GitHub request')}</a><a class="btn" target="_blank" rel="noopener" href="https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS${lang=='de'?'.de':''}.md">${t('Analysis guide')}</a></div><p class="dim">${t('GitHub needs internet. In the hotspot, copy the text and open GitHub later.')}</p>`):lock)+
+R"~~( return group('warn',t('This model is not supported yet'),'',part('','',`<p>${t('This software was made for the Venta AH510 with original firmware 1.0.0.6. Your device is different, so it might not work correctly.')}</p><ul class="facts"><li>${t('The controls are locked until you unlock them yourself.')}</li><li>${t('Your original firmware is still on the device.')}</li><li>${t('With the next two steps you help to support your model later.')}</li></ul>`),'warn')+(u?'':login())+
+ step('backup',1,t('Save your original firmware'),t('As a backup and for a later analysis'),u?part(t('Backup: complete, with your settings'),t('4 MB. For restoring your device. Keep it private.'),priv(0,1),'lock')+part(t('Backup: complete, without your settings'),t('4 MB. Saved settings and Wi-Fi data are left empty. Restoring it has not been tested yet.'),form('/setup/recovery-reset',dl(),hid('consent','yes'),{file:1,wait:prep()}),'shield')+part(t('Backup: program only'),t('For an analysis of your model. Your saved settings are not included.'),form('/setup/backup',dl(),hid('consent','yes'),{file:1,wait:prep()}),'prog'):lock)+
+ step('report',2,t('Create a technical report'),t('For a request on GitHub'),u?part('',t('It contains no passwords, no serial number and no original firmware. Nothing is sent automatically.'),`<textarea id="report" rows="9" readonly lang="en" aria-label="${t('Technical report')}">${esc(s.report)}</textarea><div class="acts"><button class="main" data-copy>${t('Copy text')}</button>${form('/setup/report',dl(),hid('consent','yes'),{file:1})}<a class="btn" target="_blank" rel="noopener" href="${esc(gh)}">${t('Open GitHub request')}</a><a class="btn" target="_blank" rel="noopener" href="https://github.com/helgek/venta-esphome/blob/main/docs/ANALYSIS${lang=='de'?'.de':''}.md">${t('Analysis guide')}</a></div><p class="dim">${t('GitHub needs internet. In the hotspot, copy the text and open GitHub later.')}</p>`):lock)+
  step('risk',3,t('Use the controls anyway'),t('At your own risk'),u?part('','',s.risk?`<button data-first="0" class="main">${t('Open controls')}</button>`:danger()):lock)+
  step('back',4,t('Return to the original Venta firmware'),t('Remove this software from use and run the device as delivered by Venta'),u?back(s.can_return===false,1):lock)+(u?`<details class="extra"><summary>${t('Wi-Fi and password')}</summary>${wifi()+pass()}</details>`:'')}
 function draw(force){const q=(x,l)=>{const b=document.querySelector(x);b.textContent=l};
@@ -285,12 +291,12 @@ function draw(force){const q=(x,l)=>{const b=document.querySelector(x);b.textCon
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));document.querySelectorAll('#views button').forEach(b=>{b.classList.toggle('on',b.dataset.view==view);b.setAttribute('aria-pressed',b.dataset.view==view)});
  const bad=s&&s.identity=='unknown'&&(!s.risk||first);$('tabs').hidden=!!bad;$('start').hidden=!bad;$('home').hidden=bad||tab!='home';$('settings').hidden=bad||tab!='settings';if(!s)return;
  const c=(s.clients||[]).length;$('conn').textContent=s.hotspot?t('Hotspot, devices:')+' '+c:t('Home Wi-Fi');$('conn').className='pill';
- put('notice',(s.address_trial?`<section class="card warn"><h2>${t('The new address works')}</h2><p>${t('If you do nothing, the device returns to the previous address after 2 minutes at the latest.')}</p><div class="acts"><button class="main" data-k="keep_address" data-v="1">${t('Keep address')}</button></div></section>`:'')+(s.wifi_choice&&s.unlocked?`<section class="card warn"><h2>${t('Which Wi-Fi should the device use?')}</h2><p>${t('It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.')}</p><div class="acts">${s.original_network?form('/setup/wifi-saved',t('Take over from the Venta Original Firmware:')+' '+esc(s.original_network),hid('which','original'),{wait:t('Connecting…'),cls:'main'}):''}${bad?'':`<button data-go="settings">${t('Choose another Wi-Fi')}</button>`}${form('/setup/wifi-saved',t('Use the hotspot only'),hid('which','none'),{wait:t('Saving…')})}</div></section>`:'')+(bad?'':(risky()?`<section class="card warn"><h2>${t('Unsupported model')}</h2><p>${t('You use the controls at your own risk.')}</p><div class="acts"><button ${s.identity=='unknown'?'data-first="1"':'data-go="settings" data-open="orig"'}>${t('Backup and report')}</button>${form('/setup/risk',t('Lock controls'),hid('value','0'))}</div></section>`:'')+(s.water?alertCard('a-water','refill',t('Refill water'),s.mode=='Off'?t('Add water, then switch the device on again.'):!s.restart?t('Add water, then switch the device off and on again.'):t('Add water. The device checks again and again for a moment and then continues by itself.')+' '+t('Also check that the upper part is seated correctly.')):'')+(s.error=='E1'?alertCard('a-fault','lock',t('Housing open (E1)'),t('Close and lock the housing. Then switch the device on again.')):s.error=='E2'?alertCard('a-fault','fan',t('Fan problem (E2)'),t('The motor is overloaded, for example because a foreign object blocks it.')+' '+t('Pull the plug before you check inside. Then switch the device on again.')):'')+(s.service_due&&tab=='home'?`<section class="card alert a-care">${ic('brush')}<div><h2>${t('Cleaning due')}</h2><p>${t('The device needs cleaning now.')}</p></div></section>`:'')+(s.confirm_model&&tab=='home'?`<section class="card warn"><h2>${t('One step left')}</h2><p>${t('Confirm your model before you use the controls.')}</p><button data-go="settings" class="main">${t('Open settings')}</button></section>`:'')));
+ put('notice',(s.updating?`<section class="card warn"><h2>${t('An update is being installed')}</h2><p>${t('Do not unplug the device. It restarts by itself.')}</p></section>`:'')+(s.address_trial?`<section class="card warn"><h2>${t('The new address works')}</h2><p>${t('If you do nothing, the device returns to the previous address after 2 minutes at the latest.')}</p><div class="acts"><button class="main" data-k="keep_address" data-v="1">${t('Keep address')}</button></div></section>`:'')+(s.wifi_choice&&s.unlocked?`<section class="card warn"><h2>${t('Which Wi-Fi should the device use?')}</h2><p>${t('It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.')}</p><div class="acts">${s.original_network?form('/setup/wifi-saved',t('Take over from the Venta Original Firmware:')+' '+esc(s.original_network),hid('which','original'),{wait:t('Connecting…'),cls:'main'}):''}${bad?'':`<button data-go="settings">${t('Choose another Wi-Fi')}</button>`}${form('/setup/wifi-saved',t('Use the hotspot only'),hid('which','none'),{wait:t('Saving…')})}</div></section>`:'')+(bad?'':(risky()?`<section class="card warn"><h2>${t('Unsupported model')}</h2><p>${t('You use the controls at your own risk.')}</p><div class="acts"><button ${s.identity=='unknown'?'data-first="1"':'data-go="settings" data-open="orig"'}>${t('Backup and report')}</button>${form('/setup/risk',t('Lock controls'),hid('value','0'))}</div></section>`:'')+(s.water?alertCard('a-water','refill',t('Refill water'),s.mode=='Off'?t('Add water, then switch the device on again.'):!s.restart?t('Add water, then switch the device off and on again.'):t('Add water. The device checks again and again for a moment and then continues by itself.')+' '+t('Also check that the upper part is seated correctly.')):'')+(s.error=='E1'?alertCard('a-fault','lock',t('Housing open (E1)'),t('Close and lock the housing. Then switch the device on again.')):s.error=='E2'?alertCard('a-fault','fan',t('Fan problem (E2)'),t('The motor is overloaded, for example because a foreign object blocks it.')+' '+t('Pull the plug before you check inside. Then switch the device on again.')):'')+(s.service_due&&tab=='home'?`<section class="card alert a-care">${ic('brush')}<div><h2>${t('Cleaning due')}</h2><p>${t('The device needs cleaning now.')}</p></div></section>`:'')+(s.confirm_model&&tab=='home'?`<section class="card warn"><h2>${t('One step left')}</h2><p>${t('Confirm your model before you use the controls.')}</p><button data-go="settings" class="main">${t('Open settings')}</button></section>`:'')));
  if(!force&&document.querySelector('.busy'))return;
  const e=view=='esphome';$('controls').hidden=e;$('esphome').hidden=!e;
  if(!bad)put('controls',controls());
  if(e)put('esphome',group('info','ESPHome Dashboard','',part('',t('The original ESPHome page with all entities, their technical names and the log.'),`<a class="btn main" id="esp" target="_blank" rel="noopener" href="http://${esc(location.hostname)}:8080/">${t('Open ESPHome dashboard')}</a>`)));
- const key=[lang,bad,s.risk,s.unlocked,s.hotspot,s.mode=='Off',s.fan,s.confirm_model,s.default_password,s.form,s.wifi_choice,s.join_failed,s.can_return,s.overwrite,s.checked,s.kept=='Error',s.known,s.hotspot_manual,s.original_network,s.link&&s.link.ssid,s.link&&s.link.ip,s.address_fixed,s.address_saved,s.address_trial,s.address_result,s.log_level,s.ha_key,s.stay,s.stay_state,s.gave_up,s.can_restart,s.stay_state=='On'?0:s.return_minutes,(s.clients||[]).length].join();
+ const key=[lang,bad,s.alone,s.risk,s.unlocked,s.hotspot,s.mode=='Off',s.fan,s.confirm_model,s.default_password,s.form,s.wifi_choice,s.join_failed,s.can_return,s.overwrite,s.checked,s.kept=='Error',s.known,s.hotspot_manual,s.original_network,s.link&&s.link.ssid,s.link&&s.link.ip,s.address_fixed,s.address_saved,s.address_trial,s.address_result,s.log_level,s.ha_key,s.stay,s.stay_state,s.gave_up,s.can_restart,s.stay_state=='On'?0:s.return_minutes,(s.clients||[]).length].join();
  const typing=[...document.querySelectorAll('#settings input,#start input')].some(i=>i==document.activeElement||(i.type=='checkbox'?i.checked:i.type!='hidden'&&i.value!=i.defaultValue))||!!document.querySelector('#settings details[open],#start details[open]');
  if(force||(key!=drawn&&!typing)){drawn=key;$('settings').innerHTML=bad?'':settings();$('start').innerHTML=bad?start():'';showLog();readLog()}
  const dv=devices();document.querySelectorAll('.devs').forEach(e=>{if(e.shown!==dv){e.innerHTML=dv;e.shown=dv}})}
@@ -319,7 +325,8 @@ document.addEventListener('submit',async e=>{if('upload' in e.target.dataset){e.
  const busy=()=>{b.classList.add('busy');b.disabled=true;b.textContent=f.dataset.wait},free=()=>{b.classList.remove('busy');b.disabled=false;b.textContent=x};
  if(/backup|recovery/.test(A))done.backup=1;if(/report/.test(A))done.report=1;
  if('file' in f.dataset){setTimeout(busy,0);setTimeout(free,8000);return}
- e.preventDefault();const body=new URLSearchParams(new FormData(f)).toString();busy();let a={ok:false,m:'No connection'};
+)~~",
+R"~~( e.preventDefault();const body=new URLSearchParams(new FormData(f)).toString();busy();let a={ok:false,m:'No connection'};
  try{a=await(await fetch(A,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})).json()}catch(z){}
  free();if(a.ok){f.reset();if(document.activeElement)document.activeElement.blur();f.querySelectorAll('details').forEach(d=>d.open=false);const d=f.closest('details');if(d&&!d.classList.contains('extra'))d.open=false}
  if(a.ok&&A=='/setup/address'&&/mode=fixed/.test(body)){const n=new URLSearchParams(body).get('ip');say(t(a.m));if(n!=location.hostname)setTimeout(()=>location.href=`http://${n}/#${a.once?'once='+a.once:'settings'}`,3500);return}
@@ -327,8 +334,7 @@ document.addEventListener('submit',async e=>{if('upload' in e.target.dataset){e.
  try{const r=await fetch('/state',{cache:'no-store'});if(r.ok)s=await r.json()}catch(z){}draw(a.ok);if(a.m)say(t(a.m));if(a.ok)setTimeout(load,900)});
 if(/[?&]e=1/.test(location.search)){try{history.replaceState(null,'','/#settings')}catch(x){}setTimeout(()=>say(t('The file could not be created. Switch the device off and try again.')),600)}
 const moved=/^#once=([0-9a-f]{64})$/.exec(location.hash);
-)~~",
-R"~~(if(moved){tab='settings';try{history.replaceState(null,'','/#settings')}catch(x){}fetch('/moved',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'once='+moved[1]}).catch(()=>{}).then(()=>load())}
+if(moved){tab='settings';try{history.replaceState(null,'','/#settings')}catch(x){}fetch('/moved',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'once='+moved[1]}).catch(()=>{}).then(()=>load())}
 if(location.hash=='#settings')tab='settings';words();load();let tick=0;setInterval(()=>{++tick;const live=tab=='home'&&view!='esphome'&&!document.hidden;if(live||tick%3==0)load();if(tick%2==0)readLog();readHistory()},1000);
 )~~"};
 inline constexpr std::string_view part3[]={R"~~('use strict';
@@ -390,10 +396,6 @@ inline constexpr std::string_view part4[]={R"~~([
 "Gilt, sobald du auf Manuell schaltest.",
 "Tatsächliche Stufe",
 "Steht",
-"Am Lüfter gemessen",
-"Berechnete Stufe",
-"Das würde die neue Software jetzt einstellen",
-"Lüftermotor",
 "Fehler",
 "Wann das Display wie hell ist",
 "Im Schlafmodus",
@@ -401,12 +403,7 @@ inline constexpr std::string_view part4[]={R"~~([
 "0 ist sehr dunkel, aber noch sichtbar.",
 "Schwarz, wenn ausgeschaltet",
 "Ist das Gerät aus, ist das Display dunkel. Eine Berührung weckt es für 15 Sekunden.",
-"Display im Moment",
 "An",
-"Dunkel",
-"Bedienfeld",
-"Anzeigedaten",
-"Zur Fehlersuche",
 "Wasser",
 "Bitte Wasser nachfüllen.",
 "Keine Nachfüllmeldung.",
@@ -415,8 +412,6 @@ inline constexpr std::string_view part4[]={R"~~([
 "Zeit bis zur nächsten Reinigung:",
 "Hast du das Gerät gerade gereinigt? Dann starte die 14-Tage-Erinnerung neu.",
 "Erinnerung neu starten",
-"Wasserprüfung",
-"Nachfüllmeldung",
 "Reinigung fällig",
 "Zeit bis zur Reinigung",
 "Gerät und Software",
@@ -639,11 +634,11 @@ inline constexpr std::string_view part4[]={R"~~([
 "Löschen",
 "Gespeichert",
 "Wird gespeichert",
-)~~",
-R"~~("Nicht verfügbar",
+"Nicht verfügbar",
 "Gelöscht",
 "Auch ohne diese Seite: Halte Power am Gerät 10 Sekunden lang gedrückt. Nach 5 Sekunden blinkt das Display. Lässt du vorher los, wird abgebrochen.",
-"Die Sicherung ist vollständig und passt zu diesem Gerät.",
+)~~",
+R"~~("Die Sicherung ist vollständig und passt zu diesem Gerät.",
 "Bitte entpacke diese Datei zuerst und wähle die .bin-Datei darin.",
 "Diese Sicherung enthält nur das Programm. Bitte nimm eine vollständige.",
 "Diese Sicherung stimmt nicht mit der Venta Original Firmware auf diesem Gerät überein.",
@@ -763,7 +758,20 @@ R"~~("Nicht verfügbar",
 "Anderes Modell, auf eigene Gefahr",
 "Auf dem Typenschild steht ein anderes Modell",
 "Du kannst die Bedienung höchstens 30 Minuten lang ausprobieren. Die Einstellungen werden nicht gespeichert, und Dauerbetrieb ist nicht möglich.",
-"Anleitung zur Analyse"
+"Anleitung zur Analyse",
+"Updates mit ESPHome",
+"Neue Versionen kommen per WLAN aus deinem ESPHome. Das erste Update ersetzt die Venta Original Firmware auf dem Gerät. Danach führt nur noch das Flashen per Kabel zu ihr zurück.",
+"Das ist vor dem ersten Update nötig:",
+"ESPHome-Konfiguration erstellen",
+"Öffnet die Projektseite. Adresse und Name dieses Geräts sind dort schon eingetragen und werden nirgendwohin gesendet.",
+"Die Venta Original Firmware auf diesem Gerät wurde durch die Venta ESPHome Firmware ersetzt.",
+"Wenn du Power am Gerät 10 Sekunden lang hältst, wird jetzt die vorherige Version der Venta ESPHome Firmware wiederhergestellt, sofern sie schon mindestens einmal aktualisiert wurde.",
+"Power 10 Sekunden halten funktioniert immer, auch wenn alle Tasten gesperrt sind. Das stellt die vorherige Version der Venta ESPHome Firmware wieder her.",
+"Diese Version wird geprüft. Bis sie eine Minute fehlerfrei gelaufen ist, startet nach einem Stromausfall die vorherige Version.",
+"Diese Version bleibt ausgewählt, sobald du das Gerät ausschaltest. Bis dahin startet nach einem Stromausfall die vorherige Version.",
+"Diese Version ließ sich nicht auswählen. Beim nächsten Start läuft die vorherige Version.",
+"Ein Update wird installiert",
+"Zieh nicht den Stecker. Das Gerät startet von selbst neu."
 ])~~"};
 inline constexpr std::string_view part5[]={R"~~([
 "Yes",
@@ -821,10 +829,6 @@ inline constexpr std::string_view part5[]={R"~~([
 "Applies as soon as you switch to Manual.",
 "Actual speed",
 "Stopped",
-"Measured at the fan",
-"Calculated speed",
-"What the new software would set now",
-"Fan motor",
 "Error",
 "How bright the display is, and when",
 "In Sleep mode",
@@ -832,12 +836,7 @@ inline constexpr std::string_view part5[]={R"~~([
 "0 is very dark but still visible.",
 "Black when switched off",
 "While the device is off, the display is dark. A touch wakes it for 15 seconds.",
-"Display right now",
 "On",
-"Dark",
-"Touch panel",
-"Display data",
-"For troubleshooting",
 "Water",
 "Please refill water.",
 "No refill warning.",
@@ -846,8 +845,6 @@ inline constexpr std::string_view part5[]={R"~~([
 "Time until the next cleaning:",
 "Have you just cleaned the device? Then restart the 14-day reminder.",
 "Restart reminder",
-"Water check",
-"Refill warning",
 "Cleaning due",
 "Time until cleaning",
 "Device and software",
@@ -1093,13 +1090,13 @@ inline constexpr std::string_view part5[]={R"~~([
 "The device already knows this Wi-Fi. With one tap it connects, and you do not have to type the password. It stays on the device and is never shown.",
 "From the Venta Original Firmware",
 "Which Wi-Fi should the device use?",
-)~~",
-R"~~("It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.",
+"It is not connected to your home network. There is no saved Wi-Fi, or it could not be reached.",
 "Take over from the Venta Original Firmware:",
 "Choose another Wi-Fi",
 "Use the hotspot only",
 "Saved. The device keeps its hotspot.",
-"The original ESPHome page with all entities, their technical names and the log.",
+)~~",
+R"~~("The original ESPHome page with all entities, their technical names and the log.",
 "Network address",
 "The address under which you open this page in your home network.",
 "Assignment",
@@ -1194,7 +1191,20 @@ R"~~("It is not connected to your home network. There is no saved Wi-Fi, or it c
 "Other model, own risk",
 "The label shows another model",
 "You can try the controls for 30 minutes at most. The settings are not saved, and permanent operation is not possible.",
-"Analysis guide"
+"Analysis guide",
+"Updates with ESPHome",
+"New versions come over Wi-Fi from your ESPHome. The first update replaces the Venta Original Firmware on the device. After that, only flashing by cable leads back to it.",
+"This is needed before the first update:",
+"Create ESPHome configuration",
+"Opens the project page. The address and the name of this device are already filled in there and are not sent anywhere.",
+"The Venta Original Firmware on this device has been replaced by the Venta ESPHome Firmware.",
+"Holding Power on the device for 10 seconds now restores the previous version of the Venta ESPHome Firmware, provided that it has already been updated at least once.",
+"Holding Power for 10 seconds always works, even with all keys locked. It restores the previous version of the Venta ESPHome Firmware.",
+"This version is being checked. Until it has run for one minute without faults, the previous version starts after a power failure.",
+"This version stays selected as soon as the device is switched off. Until then, the previous version starts after a power failure.",
+"This version could not be selected. The previous version starts next time.",
+"An update is being installed",
+"Do not unplug the device. It restarts by itself."
 ])~~"};
 inline constexpr std::string_view part6[]={R"~~([
 "Sí",
@@ -1252,10 +1262,6 @@ inline constexpr std::string_view part6[]={R"~~([
 "Se aplica en cuanto cambies a Manual.",
 "Velocidad real",
 "Parado",
-"Medida en el ventilador",
-"Velocidad calculada",
-"La que ajustaría ahora el nuevo software",
-"Motor del ventilador",
 "Error",
 "Cuánto brilla la pantalla y cuándo",
 "En modo noche",
@@ -1263,12 +1269,7 @@ inline constexpr std::string_view part6[]={R"~~([
 "0 es muy oscuro, pero aún visible.",
 "Negra con el aparato apagado",
 "Con el aparato apagado, la pantalla está oscura. Al tocarla se enciende 15 segundos.",
-"Pantalla en este momento",
 "Encendida",
-"Oscura",
-"Panel táctil",
-"Datos de pantalla",
-"Para buscar fallos",
 "Agua",
 "Rellena el agua, por favor.",
 "Sin aviso de rellenado.",
@@ -1277,8 +1278,6 @@ inline constexpr std::string_view part6[]={R"~~([
 "Tiempo hasta la próxima limpieza:",
 "¿Acabas de limpiar el aparato? Entonces reinicia el recordatorio de 14 días.",
 "Reiniciar recordatorio",
-"Comprobación del agua",
-"Aviso de rellenado",
 "Limpieza pendiente",
 "Tiempo hasta la limpieza",
 "Aparato y software",
@@ -1507,13 +1506,13 @@ inline constexpr std::string_view part6[]={R"~~([
 "La copia está completa y corresponde a este aparato.",
 "Descomprime primero este archivo y elige el .bin que contiene.",
 "Esta copia solo contiene el programa. Usa una completa.",
-)~~",
-R"~~("Esta copia no coincide con el Venta Original Firmware de este aparato.",
+"Esta copia no coincide con el Venta Original Firmware de este aparato.",
 "Esta copia contiene los ajustes de otro aparato.",
 "No se sabe a qué aparato pertenecen los ajustes de esta copia.",
 "El archivo está dañado. Vuelve a descargar la copia.",
 "La subida se interrumpió. Inténtalo de nuevo.",
-"Esto no es una copia hecha por este aparato.",
+)~~",
+R"~~("Esto no es una copia hecha por este aparato.",
 "Comprueba primero una copia.",
 "Ahora se puede sobrescribir el Venta Original Firmware.",
 "El Venta Original Firmware vuelve a estar protegido.",
@@ -1625,7 +1624,20 @@ R"~~("Esta copia no coincide con el Venta Original Firmware de este aparato.",
 "Otro modelo, bajo tu responsabilidad",
 "En la etiqueta figura otro modelo",
 "Puedes probar los controles durante 30 minutos como máximo. Los ajustes no se guardan y el uso permanente no es posible.",
-"Guía de análisis"
+"Guía de análisis",
+"Actualizaciones con ESPHome",
+"Las versiones nuevas llegan por Wi-Fi desde tu ESPHome. La primera actualización sustituye el Venta Original Firmware del dispositivo. Después solo se puede volver a él flasheando por cable.",
+"Esto es necesario antes de la primera actualización:",
+"Crear configuración de ESPHome",
+"Abre la página del proyecto. La dirección y el nombre de este dispositivo ya están rellenados allí y no se envían a ningún sitio.",
+"El Venta Original Firmware de este dispositivo ha sido sustituido por el Venta ESPHome Firmware.",
+"Si mantienes pulsado Power en el dispositivo 10 segundos, ahora se restaura la versión anterior del Venta ESPHome Firmware, siempre que ya se haya actualizado al menos una vez.",
+"Mantener pulsado Power 10 segundos funciona siempre, incluso con todas las teclas bloqueadas. Así se restaura la versión anterior del Venta ESPHome Firmware.",
+"Esta versión se está comprobando. Hasta que haya funcionado un minuto sin fallos, tras un corte de corriente se inicia la versión anterior.",
+"Esta versión queda seleccionada en cuanto se apague el dispositivo. Hasta entonces, tras un corte de corriente se inicia la versión anterior.",
+"No se pudo seleccionar esta versión. En el próximo arranque se inicia la versión anterior.",
+"Se está instalando una actualización",
+"No desenchufes el dispositivo. Se reinicia solo."
 ])~~"};
 inline constexpr std::string_view part7[]={R"~~([
 "Oui",
@@ -1683,10 +1695,6 @@ inline constexpr std::string_view part7[]={R"~~([
 "S'applique dès que vous passez en mode Manuel.",
 "Vitesse réelle",
 "À l'arrêt",
-"Mesurée sur le ventilateur",
-"Vitesse calculée",
-"Ce que le nouveau logiciel réglerait maintenant",
-"Moteur du ventilateur",
 "Erreur",
 "Luminosité de l'écran selon la situation",
 "En mode nuit",
@@ -1694,12 +1702,7 @@ inline constexpr std::string_view part7[]={R"~~([
 "0 est très sombre, mais encore visible.",
 "Noir quand l'appareil est éteint",
 "Quand l'appareil est éteint, l'écran est noir. Un appui l'allume pendant 15 secondes.",
-"Écran en ce moment",
 "Allumé",
-"Éteint",
-"Panneau tactile",
-"Données d'affichage",
-"Pour le dépannage",
 "Eau",
 "Veuillez ajouter de l'eau.",
 "Pas d'alerte de remplissage.",
@@ -1708,8 +1711,6 @@ inline constexpr std::string_view part7[]={R"~~([
 "Temps avant le prochain nettoyage :",
 "Vous venez de nettoyer l'appareil ? Relancez alors le rappel de 14 jours.",
 "Relancer le rappel",
-"Contrôle de l'eau",
-"Alerte de remplissage",
 "Nettoyage nécessaire",
 "Temps avant le nettoyage",
 "Appareil et logiciel",
@@ -1925,15 +1926,15 @@ inline constexpr std::string_view part7[]={R"~~([
 "Écrasement autorisé",
 "Réglages sur l’appareil",
 "Tes réglages sont enregistrés sur l’appareil et conservés après une coupure de courant.",
-)~~",
-R"~~("Les réglages ne peuvent pas être enregistrés sur cet appareil. Ils sont perdus après un redémarrage.",
+"Les réglages ne peuvent pas être enregistrés sur cet appareil. Ils sont perdus après un redémarrage.",
 "Effacer tous les réglages",
 "Ventilateur, humidité cible, affichage, Wi-Fi, mot de passe et autorisation d’écrasement reviennent à l’état initial. Le firmware reste.",
 "Oui, effacer tous mes réglages.",
 "Effacer",
 "Enregistré",
 "Enregistrement en cours",
-"Non disponible",
+)~~",
+R"~~("Non disponible",
 "Effacé",
 "Aussi sans cette page : maintiens Power sur l’appareil pendant 10 secondes. Après 5 secondes, l’affichage clignote. Relâcher avant annule.",
 "La sauvegarde est complète et correspond à cet appareil.",
@@ -2056,7 +2057,20 @@ R"~~("Les réglages ne peuvent pas être enregistrés sur cet appareil. Ils sont
 "Autre modèle, à vos risques",
 "L'étiquette indique un autre modèle",
 "Vous pouvez essayer les commandes pendant 30 minutes au maximum. Les réglages ne sont pas enregistrés et l'utilisation permanente n'est pas possible.",
-"Guide d'analyse"
+"Guide d'analyse",
+"Mises à jour avec ESPHome",
+"Les nouvelles versions arrivent par Wi-Fi depuis votre ESPHome. La première mise à jour remplace le Venta Original Firmware sur l'appareil. Ensuite, seul le flashage par câble permet d'y revenir.",
+"À faire avant la première mise à jour :",
+"Créer la configuration ESPHome",
+"Ouvre la page du projet. L'adresse et le nom de cet appareil y sont déjà remplis et ne sont envoyés nulle part.",
+"Le Venta Original Firmware de cet appareil a été remplacé par le Venta ESPHome Firmware.",
+"Maintenir Power 10 secondes sur l'appareil rétablit désormais la version précédente du Venta ESPHome Firmware, à condition qu'il ait déjà été mis à jour au moins une fois.",
+"Maintenir Power 10 secondes fonctionne toujours, même si toutes les touches sont verrouillées. Cela rétablit la version précédente du Venta ESPHome Firmware.",
+"Cette version est en cours de vérification. Tant qu'elle n'a pas fonctionné une minute sans erreur, la version précédente démarre après une coupure de courant.",
+"Cette version reste sélectionnée dès que l'appareil est éteint. D'ici là, la version précédente démarre après une coupure de courant.",
+"Cette version n'a pas pu être sélectionnée. La version précédente démarrera la prochaine fois.",
+"Une mise à jour est en cours",
+"Ne débranchez pas l'appareil. Il redémarre tout seul."
 ])~~"};
 inline constexpr std::string_view part8[]={R"~~([
 "Sì",
@@ -2114,10 +2128,6 @@ inline constexpr std::string_view part8[]={R"~~([
 "Vale appena passi a Manuale.",
 "Velocità effettiva",
 "Ferma",
-"Misurata sulla ventola",
-"Velocità calcolata",
-"Quella che il nuovo software imposterebbe ora",
-"Motore della ventola",
 "Errore",
 "Quanto è luminoso il display e quando",
 "In modalità notte",
@@ -2125,12 +2135,7 @@ inline constexpr std::string_view part8[]={R"~~([
 "0 è molto scuro, ma ancora visibile.",
 "Nero quando è spento",
 "Con l'apparecchio spento, il display è scuro. Un tocco lo accende per 15 secondi.",
-"Display in questo momento",
 "Acceso",
-"Scuro",
-"Pannello touch",
-"Dati del display",
-"Per la ricerca guasti",
 "Acqua",
 "Aggiungi acqua.",
 "Nessun avviso di riempimento.",
@@ -2139,8 +2144,6 @@ inline constexpr std::string_view part8[]={R"~~([
 "Tempo alla prossima pulizia:",
 "Hai appena pulito l'apparecchio? Allora riavvia il promemoria di 14 giorni.",
 "Riavvia promemoria",
-"Controllo dell'acqua",
-"Avviso di riempimento",
 "Pulizia necessaria",
 "Tempo alla pulizia",
 "Apparecchio e software",
@@ -2369,12 +2372,12 @@ inline constexpr std::string_view part8[]={R"~~([
 "Il backup è completo e corrisponde a questo apparecchio.",
 "Decomprimi prima questo file e scegli il file .bin al suo interno.",
 "Questo backup contiene solo il programma. Usane uno completo.",
-)~~",
-R"~~("Questo backup non corrisponde al Venta Original Firmware di questo apparecchio.",
+"Questo backup non corrisponde al Venta Original Firmware di questo apparecchio.",
 "Questo backup contiene le impostazioni di un altro apparecchio.",
 "Non è chiaro a quale apparecchio appartengano le impostazioni di questo backup.",
 "Il file è danneggiato. Scarica di nuovo il backup.",
-"Il caricamento è stato interrotto. Riprova.",
+)~~",
+R"~~("Il caricamento è stato interrotto. Riprova.",
 "Questo non è un backup creato da questo apparecchio.",
 "Controlla prima un backup.",
 "Ora il Venta Original Firmware può essere sovrascritto.",
@@ -2487,7 +2490,20 @@ R"~~("Questo backup non corrisponde al Venta Original Firmware di questo apparec
 "Altro modello, a tuo rischio",
 "Sull'etichetta c'è un altro modello",
 "Puoi provare i comandi per 30 minuti al massimo. Le impostazioni non vengono salvate e l'uso permanente non è possibile.",
-"Guida all'analisi"
+"Guida all'analisi",
+"Aggiornamenti con ESPHome",
+"Le nuove versioni arrivano via Wi-Fi dal tuo ESPHome. Il primo aggiornamento sostituisce il Venta Original Firmware sul dispositivo. Dopo, solo il flash via cavo permette di tornarvi.",
+"Serve prima del primo aggiornamento:",
+"Crea configurazione ESPHome",
+"Apre la pagina del progetto. L'indirizzo e il nome di questo dispositivo sono già inseriti e non vengono inviati da nessuna parte.",
+"Il Venta Original Firmware di questo dispositivo è stato sostituito dal Venta ESPHome Firmware.",
+"Tenendo premuto Power sul dispositivo per 10 secondi ora si ripristina la versione precedente del Venta ESPHome Firmware, purché sia già stato aggiornato almeno una volta.",
+"Tenere premuto Power per 10 secondi funziona sempre, anche con tutti i tasti bloccati. Così si ripristina la versione precedente del Venta ESPHome Firmware.",
+"Questa versione è in verifica. Finché non ha funzionato un minuto senza errori, dopo un'interruzione di corrente parte la versione precedente.",
+"Questa versione resta selezionata appena il dispositivo viene spento. Fino ad allora, dopo un'interruzione di corrente parte la versione precedente.",
+"Impossibile selezionare questa versione. Al prossimo avvio parte la versione precedente.",
+"Installazione di un aggiornamento in corso",
+"Non staccare la spina. Il dispositivo si riavvia da solo."
 ])~~"};
 inline constexpr std::string_view part9[]={R"~~([
 "Tak",
@@ -2545,10 +2561,6 @@ inline constexpr std::string_view part9[]={R"~~([
 "Zadziała po przełączeniu na tryb ręczny.",
 "Rzeczywista prędkość",
 "Stoi",
-"Zmierzona na wentylatorze",
-"Obliczona prędkość",
-"Tyle ustawiłoby teraz nowe oprogramowanie",
-"Silnik wentylatora",
 "Błąd",
 "Jak jasny jest wyświetlacz i kiedy",
 "W trybie nocnym",
@@ -2556,12 +2568,7 @@ inline constexpr std::string_view part9[]={R"~~([
 "0 to bardzo ciemno, ale nadal widocznie.",
 "Czarny po wyłączeniu",
 "Gdy urządzenie jest wyłączone, wyświetlacz jest ciemny. Dotknięcie włącza go na 15 sekund.",
-"Wyświetlacz w tej chwili",
 "Włączony",
-"Ciemny",
-"Panel dotykowy",
-"Dane wyświetlacza",
-"Do szukania usterek",
 "Woda",
 "Dolej wody.",
 "Brak ostrzeżenia o wodzie.",
@@ -2570,8 +2577,6 @@ inline constexpr std::string_view part9[]={R"~~([
 "Czas do następnego czyszczenia:",
 "Urządzenie zostało właśnie wyczyszczone? Uruchom ponownie przypomnienie 14-dniowe.",
 "Uruchom przypomnienie ponownie",
-"Kontrola wody",
-"Ostrzeżenie o wodzie",
 "Wymagane czyszczenie",
 "Czas do czyszczenia",
 "Urządzenie i oprogramowanie",
@@ -2809,12 +2814,12 @@ inline constexpr std::string_view part9[]={R"~~([
 "Najpierw sprawdź kopię.",
 "Oryginalne oprogramowanie można teraz nadpisać.",
 "Oryginalne oprogramowanie jest znów chronione.",
-)~~",
-R"~~("Usunięto wszystkie ustawienia. Obowiązuje od następnego uruchomienia.",
+"Usunięto wszystkie ustawienia. Obowiązuje od następnego uruchomienia.",
 "Czarny podczas pracy",
 "W trybie ręcznym i automatycznym wyświetlacz gaśnie po 15 sekundach. Dotknięcie go budzi. Komunikaty pojawiają się zawsze.",
 "Ta sieć Wi-Fi jest też zapisana w Venta Original Firmware.",
-"Przejmij zapisane Wi-Fi",
+)~~",
+R"~~("Przejmij zapisane Wi-Fi",
 "Urządzenie zna już tę sieć Wi-Fi. Jedno dotknięcie wystarczy, aby się połączyć, bez wpisywania hasła. Hasło pozostaje na urządzeniu i nigdy nie jest pokazywane.",
 "Z Venta Original Firmware",
 "Z którego Wi-Fi ma korzystać urządzenie?",
@@ -2918,7 +2923,20 @@ R"~~("Usunięto wszystkie ustawienia. Obowiązuje od następnego uruchomienia.",
 "Inny model, na własne ryzyko",
 "Na tabliczce jest inny model",
 "Sterowanie można wypróbować najwyżej przez 30 minut. Ustawienia nie są zapisywane, a praca stała nie jest możliwa.",
-"Instrukcja analizy"
+"Instrukcja analizy",
+"Aktualizacje przez ESPHome",
+"Nowe wersje przychodzą przez Wi-Fi z Twojego ESPHome. Pierwsza aktualizacja zastępuje Venta Original Firmware w urządzeniu. Potem powrót do niego jest możliwy tylko przez wgranie kablem.",
+"To jest potrzebne przed pierwszą aktualizacją:",
+"Utwórz konfigurację ESPHome",
+"Otwiera stronę projektu. Adres i nazwa tego urządzenia są tam już wpisane i nie są nigdzie wysyłane.",
+"Venta Original Firmware na tym urządzeniu zostało zastąpione przez Venta ESPHome Firmware.",
+"Przytrzymanie Power na urządzeniu przez 10 sekund przywraca teraz poprzednią wersję Venta ESPHome Firmware, o ile było ono już co najmniej raz aktualizowane.",
+"Przytrzymanie Power przez 10 sekund działa zawsze, nawet gdy wszystkie przyciski są zablokowane. Przywraca poprzednią wersję Venta ESPHome Firmware.",
+"Ta wersja jest sprawdzana. Dopóki nie działa minutę bez błędów, po zaniku prądu uruchomi się poprzednia wersja.",
+"Ta wersja pozostanie wybrana, gdy tylko wyłączysz urządzenie. Do tego czasu po zaniku prądu uruchomi się poprzednia wersja.",
+"Nie udało się wybrać tej wersji. Przy następnym starcie uruchomi się poprzednia wersja.",
+"Trwa instalowanie aktualizacji",
+"Nie odłączaj urządzenia od prądu. Uruchomi się ponownie samo."
 ])~~"};
 inline constexpr std::string_view part10[]={R"~~([
 "Sim",
@@ -2976,10 +2994,6 @@ inline constexpr std::string_view part10[]={R"~~([
 "Aplica-se assim que mudar para Manual.",
 "Velocidade real",
 "Parada",
-"Medida na ventoinha",
-"Velocidade calculada",
-"A que o novo software definiria agora",
-"Motor da ventoinha",
 "Erro",
 "Quanto brilha o ecrã e quando",
 "No modo noite",
@@ -2987,12 +3001,7 @@ inline constexpr std::string_view part10[]={R"~~([
 "0 é muito escuro, mas ainda visível.",
 "Preto quando desligado",
 "Com o aparelho desligado, o ecrã fica escuro. Um toque acende-o durante 15 segundos.",
-"Ecrã neste momento",
 "Aceso",
-"Escuro",
-"Painel tátil",
-"Dados do ecrã",
-"Para resolver problemas",
 "Água",
 "Encha com água, por favor.",
 "Sem aviso de enchimento.",
@@ -3001,8 +3010,6 @@ inline constexpr std::string_view part10[]={R"~~([
 "Tempo até à próxima limpeza:",
 "Acabou de limpar o aparelho? Então reinicie o lembrete de 14 dias.",
 "Reiniciar lembrete",
-"Verificação da água",
-"Aviso de enchimento",
 "Limpeza necessária",
 "Tempo até à limpeza",
 "Aparelho e software",
@@ -3236,13 +3243,13 @@ inline constexpr std::string_view part10[]={R"~~([
 "Não é claro a que aparelho pertencem as definições desta cópia.",
 "O ficheiro está danificado. Transfere a cópia de novo.",
 "O envio foi interrompido. Tenta de novo.",
-)~~",
-R"~~("Isto não é uma cópia feita por este aparelho.",
+"Isto não é uma cópia feita por este aparelho.",
 "Verifica primeiro uma cópia.",
 "O Venta Original Firmware pode agora ser substituído.",
 "O Venta Original Firmware está de novo protegido.",
 "Todas as definições apagadas. Aplica-se no próximo arranque.",
-"Preto em funcionamento",
+)~~",
+R"~~("Preto em funcionamento",
 "Nos modos manual e automático o ecrã apaga-se após 15 segundos. Um toque ativa-o. Os avisos aparecem sempre.",
 "Este Wi-Fi também está guardado no Venta Original Firmware.",
 "Adotar um Wi-Fi guardado",
@@ -3349,7 +3356,20 @@ R"~~("Isto não é uma cópia feita por este aparelho.",
 "Outro modelo, por sua conta e risco",
 "A etiqueta indica outro modelo",
 "Pode experimentar os comandos durante 30 minutos, no máximo. As definições não são guardadas e a utilização permanente não é possível.",
-"Guia de análise"
+"Guia de análise",
+"Atualizações com ESPHome",
+"As novas versões chegam por Wi-Fi a partir do seu ESPHome. A primeira atualização substitui o Venta Original Firmware no aparelho. Depois disso, só a gravação por cabo permite regressar a ele.",
+"Isto é necessário antes da primeira atualização:",
+"Criar configuração do ESPHome",
+"Abre a página do projeto. O endereço e o nome deste aparelho já estão preenchidos e não são enviados para lado nenhum.",
+"O Venta Original Firmware deste aparelho foi substituído pelo Venta ESPHome Firmware.",
+"Manter Power premido no aparelho 10 segundos repõe agora a versão anterior do Venta ESPHome Firmware, desde que já tenha sido atualizado pelo menos uma vez.",
+"Manter Power premido 10 segundos funciona sempre, mesmo com todas as teclas bloqueadas. Assim é reposta a versão anterior do Venta ESPHome Firmware.",
+"Esta versão está a ser verificada. Até funcionar um minuto sem falhas, a versão anterior inicia após um corte de energia.",
+"Esta versão fica selecionada assim que o aparelho for desligado. Até lá, a versão anterior inicia após um corte de energia.",
+"Não foi possível selecionar esta versão. No próximo arranque inicia a versão anterior.",
+"Está a ser instalada uma atualização",
+"Não desligue o aparelho da tomada. Ele reinicia sozinho."
 ])~~"};
 inline constexpr std::string_view part11[]={R"~~([
 "Da",
@@ -3407,10 +3427,6 @@ inline constexpr std::string_view part11[]={R"~~([
 "Se aplică imediat ce treci pe Manual.",
 "Treapta reală",
 "Oprit",
-"Măsurată la ventilator",
-"Treapta calculată",
-"Ce ar seta acum noul software",
-"Motorul ventilatorului",
 "Eroare",
 "Cât de luminos este ecranul și când",
 "În modul noapte",
@@ -3418,12 +3434,7 @@ inline constexpr std::string_view part11[]={R"~~([
 "0 este foarte întunecat, dar încă vizibil.",
 "Negru când este oprit",
 "Când aparatul este oprit, ecranul este stins. O atingere îl aprinde pentru 15 secunde.",
-"Ecranul în acest moment",
 "Aprins",
-"Stins",
-"Panou tactil",
-"Date afișate",
-"Pentru depanare",
 "Apă",
 "Adaugă apă.",
 "Niciun avertisment de umplere.",
@@ -3432,8 +3443,6 @@ inline constexpr std::string_view part11[]={R"~~([
 "Timp până la următoarea curățare:",
 "Tocmai ai curățat aparatul? Atunci repornește memento-ul de 14 zile.",
 "Repornește memento-ul",
-"Verificarea apei",
-"Avertisment de umplere",
 "Curățare necesară",
 "Timp până la curățare",
 "Aparat și software",
@@ -3671,11 +3680,11 @@ inline constexpr std::string_view part11[]={R"~~([
 "Verifică mai întâi o copie.",
 "Firmware-ul original poate fi acum suprascris.",
 "Firmware-ul original este din nou protejat.",
-)~~",
-R"~~("Toate setările au fost șterse. Se aplică de la următoarea pornire.",
+"Toate setările au fost șterse. Se aplică de la următoarea pornire.",
 "Negru în funcțiune",
 "În modurile manual și automat afișajul se stinge după 15 secunde. O atingere îl trezește. Mesajele apar mereu.",
-"Acest Wi-Fi este salvat și în Venta Original Firmware.",
+)~~",
+R"~~("Acest Wi-Fi este salvat și în Venta Original Firmware.",
 "Preia un Wi-Fi salvat",
 "Aparatul cunoaște deja această rețea Wi-Fi. Se conectează cu o atingere, fără să introduci parola. Aceasta rămâne pe aparat și nu este afișată niciodată.",
 "Din Venta Original Firmware",
@@ -3780,7 +3789,20 @@ R"~~("Toate setările au fost șterse. Se aplică de la următoarea pornire.",
 "Alt model, pe propriul risc",
 "Pe etichetă scrie alt model",
 "Poți încerca comenzile cel mult 30 de minute. Setările nu se salvează, iar folosirea permanentă nu este posibilă.",
-"Ghid de analiză"
+"Ghid de analiză",
+"Actualizări cu ESPHome",
+"Versiunile noi vin prin Wi-Fi din ESPHome-ul tău. Prima actualizare înlocuiește Venta Original Firmware de pe dispozitiv. După aceea, doar scrierea prin cablu duce înapoi la el.",
+"Este necesar înainte de prima actualizare:",
+"Creează configurația ESPHome",
+"Deschide pagina proiectului. Adresa și numele acestui dispozitiv sunt deja completate acolo și nu sunt trimise nicăieri.",
+"Venta Original Firmware de pe acest dispozitiv a fost înlocuit cu Venta ESPHome Firmware.",
+"Apăsarea Power pe dispozitiv timp de 10 secunde restabilește acum versiunea anterioară a Venta ESPHome Firmware, dacă acesta a fost deja actualizat cel puțin o dată.",
+"Apăsarea Power timp de 10 secunde funcționează mereu, chiar și cu toate tastele blocate. Restabilește versiunea anterioară a Venta ESPHome Firmware.",
+"Această versiune este în curs de verificare. Până când rulează un minut fără erori, după o pană de curent pornește versiunea anterioară.",
+"Această versiune rămâne selectată imediat ce dispozitivul este oprit. Până atunci, după o pană de curent pornește versiunea anterioară.",
+"Această versiune nu a putut fi selectată. La următoarea pornire rulează versiunea anterioară.",
+"Se instalează o actualizare",
+"Nu scoate dispozitivul din priză. Repornește singur."
 ])~~"};
 inline constexpr std::string_view part12[]={R"~~([
 "Да",
@@ -3838,10 +3860,6 @@ inline constexpr std::string_view part12[]={R"~~([
 "Начнёт действовать в ручном режиме.",
 "Фактическая скорость",
 "Стоит",
-"Измерено на вентиляторе",
-"Расчётная скорость",
-"Её сейчас установила бы новая программа",
-"Мотор вентилятора",
 "Ошибка",
 "Когда и насколько ярко светит дисплей",
 "В ночном режиме",
@@ -3849,12 +3867,7 @@ inline constexpr std::string_view part12[]={R"~~([
 "0 — очень темно, но ещё видно.",
 "Чёрный, когда выключено",
 "Когда устройство выключено, дисплей тёмный. Касание включает его на 15 секунд.",
-"Дисплей сейчас",
 "Включён",
-"Тёмный",
-"Сенсорная панель",
-"Данные дисплея",
-"Для поиска неисправностей",
 "Вода",
 "Долейте воду.",
 "Доливать воду не нужно.",
@@ -3863,8 +3876,6 @@ inline constexpr std::string_view part12[]={R"~~([
 "Время до следующей чистки:",
 "Вы только что почистили устройство? Тогда запустите 14-дневное напоминание заново.",
 "Запустить напоминание заново",
-"Проверка воды",
-"Предупреждение о воде",
 "Нужна чистка",
 "Время до чистки",
 "Устройство и программа",
@@ -4098,14 +4109,14 @@ inline constexpr std::string_view part12[]={R"~~([
 "Неясно, какому прибору принадлежат настройки в этой копии.",
 "Файл повреждён. Скачайте копию ещё раз.",
 "Загрузка прервалась. Попробуйте ещё раз.",
-)~~",
-R"~~("Это не резервная копия с этого прибора.",
+"Это не резервная копия с этого прибора.",
 "Сначала проверьте копию.",
 "Теперь оригинальную прошивку можно перезаписать.",
 "Оригинальная прошивка снова защищена.",
 "Все настройки удалены. Это вступит в силу при следующем запуске.",
 "Чёрный во время работы",
-"В ручном и автоматическом режиме дисплей гаснет через 15 секунд. Касание включает его. Сообщения видны всегда.",
+)~~",
+R"~~("В ручном и автоматическом режиме дисплей гаснет через 15 секунд. Касание включает его. Сообщения видны всегда.",
 "Эта сеть Wi-Fi также сохранена в Venta Original Firmware.",
 "Перенести сохранённый Wi-Fi",
 "Устройство уже знает эту сеть Wi-Fi. Оно подключится одним нажатием, пароль вводить не нужно. Пароль остаётся на устройстве и никогда не показывается.",
@@ -4211,7 +4222,20 @@ R"~~("Это не резервная копия с этого прибора.",
 "Другая модель, на свой страх и риск",
 "На табличке указана другая модель",
 "Управление можно попробовать не дольше 30 минут. Настройки не сохраняются, постоянная работа невозможна.",
-"Инструкция по анализу"
+"Инструкция по анализу",
+"Обновления через ESPHome",
+"Новые версии приходят по Wi-Fi из вашего ESPHome. Первое обновление заменяет Venta Original Firmware на устройстве. После этого вернуться к ней можно только прошивкой по кабелю.",
+"Это нужно перед первым обновлением:",
+"Создать конфигурацию ESPHome",
+"Открывает страницу проекта. Адрес и имя этого устройства там уже заполнены и никуда не отправляются.",
+"Venta Original Firmware на этом устройстве заменена на Venta ESPHome Firmware.",
+"Удержание Power на устройстве 10 секунд теперь восстанавливает предыдущую версию Venta ESPHome Firmware, если она уже обновлялась хотя бы один раз.",
+"Удержание Power 10 секунд работает всегда, даже если все кнопки заблокированы. Это восстанавливает предыдущую версию Venta ESPHome Firmware.",
+"Эта версия проверяется. Пока она не проработает минуту без ошибок, после отключения питания запустится предыдущая версия.",
+"Эта версия останется выбранной, как только вы выключите устройство. До этого после отключения питания запустится предыдущая версия.",
+"Не удалось выбрать эту версию. При следующем запуске включится предыдущая версия.",
+"Устанавливается обновление",
+"Не отключайте устройство от сети. Оно перезапустится само."
 ])~~"};
 inline constexpr std::string_view part13[]={R"~~([
 "Evet",
@@ -4269,10 +4293,6 @@ inline constexpr std::string_view part13[]={R"~~([
 "Manuel moda geçtiğinizde geçerli olur.",
 "Gerçek hız",
 "Duruyor",
-"Fanda ölçüldü",
-"Hesaplanan hız",
-"Yeni yazılımın şu anda ayarlayacağı hız",
-"Fan motoru",
 "Hata",
 "Ekran ne zaman ne kadar parlak",
 "Uyku modunda",
@@ -4280,12 +4300,7 @@ inline constexpr std::string_view part13[]={R"~~([
 "0 çok karanlıktır ama hâlâ görünür.",
 "Kapalıyken siyah",
 "Cihaz kapalıyken ekran karanlıktır. Dokununca 15 saniye açılır.",
-"Ekranın şu anki durumu",
 "Açık",
-"Karanlık",
-"Dokunmatik panel",
-"Ekran verileri",
-"Sorun giderme için",
 "Su",
 "Lütfen su ekleyin.",
 "Su ekleme uyarısı yok.",
@@ -4294,8 +4309,6 @@ inline constexpr std::string_view part13[]={R"~~([
 "Sonraki temizliğe kalan süre:",
 "Cihazı az önce mi temizlediniz? O zaman 14 günlük hatırlatıcıyı yeniden başlatın.",
 "Hatırlatıcıyı yeniden başlat",
-"Su kontrolü",
-"Su ekleme uyarısı",
 "Temizlik gerekli",
 "Temizliğe kalan süre",
 "Cihaz ve yazılım",
@@ -4552,12 +4565,12 @@ inline constexpr std::string_view part13[]={R"~~([
 "Atama",
 "Sabit adres",
 "kullanılmıyor",
-)~~",
-R"~~("Otomatik, yönlendirici tarafından (DHCP)",
+"Otomatik, yönlendirici tarafından (DHCP)",
 "Yönlendiricinin atamasına izin ver (DHCP)",
 "Sabit adresi değiştir",
 "Sabit adres kullan",
-"Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Original Firmware adresini yine yönlendiriciden alır.",
+)~~",
+R"~~("Yönlendiricinizin başka cihazlara vermediği bir adres seçin. Venta Original Firmware adresini yine yönlendiriciden alır.",
 "Denetle ve kullan",
 "Ağ maskesi",
 "DNS sunucusu",
@@ -4642,7 +4655,20 @@ R"~~("Otomatik, yönlendirici tarafından (DHCP)",
 "Başka model, sorumluluk size ait",
 "Etikette başka bir model yazıyor",
 "Kontrolleri en fazla 30 dakika deneyebilirsiniz. Ayarlar kaydedilmez ve kalıcı kullanım mümkün değildir.",
-"Analiz kılavuzu"
+"Analiz kılavuzu",
+"ESPHome ile güncellemeler",
+"Yeni sürümler Wi-Fi üzerinden ESPHome'unuzdan gelir. İlk güncelleme cihazdaki Venta Original Firmware'in yerini alır. Sonrasında ona yalnızca kabloyla yükleyerek dönülebilir.",
+"İlk güncellemeden önce bu gerekli:",
+"ESPHome yapılandırması oluştur",
+"Proje sayfasını açar. Bu cihazın adresi ve adı orada zaten doldurulmuştur ve hiçbir yere gönderilmez.",
+"Bu cihazdaki Venta Original Firmware'in yerini Venta ESPHome Firmware aldı.",
+"Cihazda Power tuşunu 10 saniye basılı tutmak artık Venta ESPHome Firmware'in önceki sürümünü geri yükler; bunun için en az bir kez güncellenmiş olması gerekir.",
+"Power 10 saniye basılı tutulduğunda her zaman çalışır, tüm tuşlar kilitli olsa bile. Venta ESPHome Firmware'in önceki sürümü geri yüklenir.",
+"Bu sürüm denetleniyor. Bir dakika hatasız çalışana kadar, elektrik kesintisinden sonra önceki sürüm başlar.",
+"Cihaz kapatılır kapatılmaz bu sürüm seçili kalır. O zamana kadar elektrik kesintisinden sonra önceki sürüm başlar.",
+"Bu sürüm seçilemedi. Bir sonraki başlatmada önceki sürüm çalışır.",
+"Bir güncelleme yükleniyor",
+"Cihazın fişini çekmeyin. Kendiliğinden yeniden başlar."
 ])~~"};
 inline constexpr std::string_view part14[]={R"~~([
 "Так",
@@ -4700,10 +4726,6 @@ inline constexpr std::string_view part14[]={R"~~([
 "Почне діяти в ручному режимі.",
 "Фактична швидкість",
 "Стоїть",
-"Виміряно на вентиляторі",
-"Розрахована швидкість",
-"Її зараз установила б нова програма",
-"Мотор вентилятора",
 "Помилка",
 "Коли і наскільки яскраво світить дисплей",
 "У нічному режимі",
@@ -4711,12 +4733,7 @@ inline constexpr std::string_view part14[]={R"~~([
 "0 — дуже темно, але ще видно.",
 "Чорний, коли вимкнено",
 "Коли пристрій вимкнено, дисплей темний. Дотик вмикає його на 15 секунд.",
-"Дисплей зараз",
 "Увімкнений",
-"Темний",
-"Сенсорна панель",
-"Дані дисплея",
-"Для пошуку несправностей",
 "Вода",
 "Долийте воду.",
 "Доливати воду не потрібно.",
@@ -4725,8 +4742,6 @@ inline constexpr std::string_view part14[]={R"~~([
 "Час до наступного чищення:",
 "Ви щойно почистили пристрій? Тоді запустіть 14-денне нагадування знову.",
 "Запустити нагадування знову",
-"Перевірка води",
-"Попередження про воду",
 "Потрібне чищення",
 "Час до чищення",
 "Пристрій і програма",
@@ -4963,12 +4978,12 @@ inline constexpr std::string_view part14[]={R"~~([
 "Це не резервна копія з цього приладу.",
 "Спершу перевірте копію.",
 "Тепер оригінальну прошивку можна перезаписати.",
-)~~",
-R"~~("Оригінальна прошивка знову захищена.",
+"Оригінальна прошивка знову захищена.",
 "Усі налаштування видалено. Це діятиме з наступного запуску.",
 "Чорний під час роботи",
 "У ручному й автоматичному режимі дисплей гасне через 15 секунд. Дотик вмикає його. Повідомлення видно завжди.",
-"Ця мережа Wi-Fi також збережена у Venta Original Firmware.",
+)~~",
+R"~~("Ця мережа Wi-Fi також збережена у Venta Original Firmware.",
 "Перенести збережений Wi-Fi",
 "Пристрій уже знає цю мережу Wi-Fi. Він під’єднається одним натисканням, пароль вводити не потрібно. Пароль залишається на пристрої й ніколи не показується.",
 "З Venta Original Firmware",
@@ -5073,7 +5088,20 @@ R"~~("Оригінальна прошивка знову захищена.",
 "Інша модель, на власний ризик",
 "На табличці вказано іншу модель",
 "Керування можна спробувати щонайбільше 30 хвилин. Налаштування не зберігаються, постійна робота неможлива.",
-"Інструкція з аналізу"
+"Інструкція з аналізу",
+"Оновлення через ESPHome",
+"Нові версії надходять через Wi-Fi з вашого ESPHome. Перше оновлення замінює Venta Original Firmware на пристрої. Після цього повернутися до неї можна лише прошиванням через кабель.",
+"Це потрібно перед першим оновленням:",
+"Створити конфігурацію ESPHome",
+"Відкриває сторінку проєкту. Адресу й назву цього пристрою там уже заповнено, і вони нікуди не надсилаються.",
+"Venta Original Firmware на цьому пристрої замінено на Venta ESPHome Firmware.",
+"Утримання Power на пристрої 10 секунд тепер відновлює попередню версію Venta ESPHome Firmware, якщо її вже оновлювали хоча б один раз.",
+"Утримання Power 10 секунд працює завжди, навіть якщо всі кнопки заблоковано. Це відновлює попередню версію Venta ESPHome Firmware.",
+"Ця версія перевіряється. Поки вона не пропрацює хвилину без помилок, після вимкнення живлення запуститься попередня версія.",
+"Ця версія залишиться вибраною, щойно ви вимкнете пристрій. До того після вимкнення живлення запуститься попередня версія.",
+"Не вдалося вибрати цю версію. Наступного разу запуститься попередня версія.",
+"Встановлюється оновлення",
+"Не вимикайте пристрій із розетки. Він перезапуститься сам."
 ])~~"};
 inline constexpr File files[]={
 {"/","text/html; charset=utf-8",part0,1},

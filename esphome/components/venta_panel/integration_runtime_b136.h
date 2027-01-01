@@ -23,6 +23,7 @@
 #include "log_b138.h"
 #include "comfort_b138.h"
 #include "api_key_esp32_b138.h"
+#include "update_esp32_b139.h"
 #include <esp_system.h>
 #include "esphome/core/log.h"
 #include "esphome/components/logger/logger.h"
@@ -85,25 +86,30 @@ inline model_b111::Evidence model_evidence(){
     e.layout_ok=original||settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::OriginalSelectedForReadOnlyReturn);
     e.read_ok=true;return e;
   }
+  // Replaced by an update that the owner of a confirmed AH510 had allowed: the reference was checked
+  // before that, and it is what this firmware was made for. The label question stays.
+  if(alone()){e.layout_ok=settings_nvs::reviewed_table();e.read_ok=true;e.digest=model_b111::reference;return e;}
   e.layout_ok=original&&venta_b125::network_ready();
   if(e.layout_ok)e.read_ok=esp_partition_get_sha256(original,e.digest.data())==ESP_OK;
   return e;
 }
 inline void watch_fan(){if(venta_b127::capture.trace.active){venta_b127::capture.trace.running_ok=true;venta_b137::start();}}
+inline bool update_begin(size_t size);inline void update_failed();
 inline void init(){
   if(initialized||!page_ready())return;
-  initialized=true;
+  initialized=true;venta_b139::connect(update_begin,update_failed);
   if(!is_unknown())venta_b127::init(); // unknown: no pin is touched before the own-risk decision
   bridge().connected_symbol_steady(true);
   bridge().init_sleep_display(integrated_b107::SleepDisplay::Black,ms());
   model_b111::gate().boot(bridge(),model_evidence(),ms());
-  if(!is_unknown()){backup_gate.storage(venta_b125::stable,ms());watch_fan();}
+  if(!is_unknown()){backup_gate.storage(alone()||venta_b125::stable,ms());watch_fan();}
 }
 inline void storage_tick(){
+  if(alone()){backup_gate.storage(true,ms());return;} // nothing left to compare
   if(!is_unknown()&&!venta_b125::guard_start())backup_gate.storage(false,ms());
 }
 inline void storage_slice(){
-  if(is_unknown())return;
+  if(is_unknown()||alone())return;
   if(venta_b125::monitor.status()==storage_b130::Status::Scanning){
     if(venta_b125::guard_slice())backup_gate.storage(true,ms());
     else if(!venta_b125::stable){backup_gate.storage(false,ms());backup_fresh.publish(false,ms());return_fresh.publish(false,ms());}
@@ -273,8 +279,8 @@ inline bool key_keep(uint32_t preference,const uint8_t *data,size_t n){
 }
 // Priority 1001, right after prepare(): the API starts long before the other settings are needed.
 inline void key_offer(){
-  const auto s=keeper.load(boot==Boot::Known&&flash_area.open());
-  if(s&&lasting.given_up()){ // three crashes in a row: back to the original, permanent operation must be chosen again
+  const auto s=keeper.load(settled()&&flash_area.open());
+  if(s&&!alone()&&lasting.given_up()){ // three crashes in a row: back to the original, permanent operation must be chosen again
     auto n=*s;n.stay=0;n.gave_up=true;keeper.now(n,true,ms());shorten(venta_b125::now());
   }
   venta_b138::api_key_offer(s?s->api_key:venta_b138::ApiKey{},key_keep);
@@ -300,8 +306,10 @@ inline void wifi_auto_tick(esphome::wifi::WiFiComponent *w,wifi_b136::Port &radi
 }
 // Before the radio starts: password and own Wi-Fi. Everything else follows after the model check.
 inline void wifi_start(esphome::wifi::WiFiComponent *w){
-  const auto s=keeper.load(boot==Boot::Known&&flash_area.open());
-  if(s){chosen=*s;stay_wish.store(s->stay);address.load(s->address);resume_wish.store(s->resume_power);overwrite_state.store(s->overwrite);
+  const auto s=keeper.load(settled()&&flash_area.open());
+  if(s)chosen=*s;
+  if(alone()){chosen.stay=2;if(!chosen.overwrite)chosen.overwrite=2;stay_wish.store(2);overwrite_state.store(chosen.overwrite);} // the only mode without the Venta Original Firmware
+  if(s){stay_wish.store(chosen.stay);address.load(s->address);resume_wish.store(s->resume_power);overwrite_state.store(chosen.overwrite);
     if(!s->access.empty())web_access_b135::access().change(s->access);}
   if(chosen.wifi_chosen||!chosen.ssid.empty())wifi_import_b136::look();
   else wifi_auto.store(wifi_import_b136::apply(w)==wifi_import_b136::Outcome::Imported);
@@ -311,8 +319,8 @@ inline void wifi_start(esphome::wifi::WiFiComponent *w){
 }
 // Running time chosen by the owner. good: everything needed for control works.
 inline void stay_tick(bool good){
-  if(boot!=Boot::Known||!settings_applied)return;
-  const auto t=ms();const bool still=!fan_moving()&&!venta_b137::shared.want.load()&&!return_pending.load()&&!exit_since&&!wifi_setup_b115::setup().busy();
+  if(!settled()||!settings_applied)return;
+  const auto t=ms();const bool still=!fan_moving()&&!venta_b137::shared.want.load()&&!return_pending.load()&&!exit_since&&!updating.load()&&!wifi_setup_b115::setup().busy();
   const auto want=venta_b138::Stay(stay_wish.load());
   venta_backup::MutationGate::Lease free(lease_gate()); // no download is running
   lasting.choose(want);
@@ -332,7 +340,7 @@ inline const char *word_stay(){
 }
 inline void settings_tick(){
   auto &b=bridge();const auto t=ms();const auto &v=b.state().view;const auto &k=keeper.kept();using M=integrated_b107::Mode;
-  if(boot!=Boot::Known)return;
+  if(!settled())return;
   if(chosen.model_confirmed&&!settings_applied&&model_b111::gate().state()==model_b111::State::AwaitingLabel)model_b111::gate().request("AH510");
   if(model_b111::gate().state()!=model_b111::State::Confirmed)return;
   if(!settings_applied){
@@ -350,14 +358,17 @@ inline void settings_tick(){
       }
     settings_applied=true;chosen.model_confirmed=true;
   }
-  if(erase_request.load()&&!fan_moving()){erase_request.store(false);erased.store(keeper.forget());}
+  if(erase_request.load()&&!fan_moving()){
+    // Without the Venta Original Firmware the next start has to know that this is intended.
+    std::optional<venta_b138::Settings> rest;if(alone()){rest.emplace();rest->overwrite=chosen.overwrite;rest->stay=2;rest->good_build=chosen.good_build;}
+    erase_request.store(false);erased.store(keeper.forget(rest));}
   // Only by explicit choice of the owner, once per start, and only while nobody switched anything.
   if(resume_since){
     if(v.settings.mode!=M::Off||uint32_t(t-*resume_since)>120000)resume_since.reset();
-    else if(fan_free()&&operating()&&venta_b137::shared.get().clean&&uint32_t(t-*resume_since)>=5000&&b.mode(entity_b108::mode_name(M(chosen.remembered)),t))resume_since.reset();
+    else if((!alone()||lasting.on())&&fan_free()&&operating()&&venta_b137::shared.get().clean&&uint32_t(t-*resume_since)>=5000&&b.mode(entity_b108::mode_name(M(chosen.remembered)),t))resume_since.reset();
   }
   // Everything that ends this program switches the fan off itself; that is not the owner's choice.
-  if(return_pending.load()||returning||exit_since||resume_since||remaining()<20000)return;
+  if(return_pending.load()||returning||exit_since||resume_since||updating.load()||remaining()<20000)return;
   auto &c=chosen;const bool on=v.settings.mode!=M::Off;
   c.stage=uint8_t(v.settings.stage);c.target=uint8_t(v.settings.target);c.remembered=uint8_t(on?v.settings.mode:v.settings.standby_mode);
   c.brightness=uint8_t(v.settings.brightness);c.dim=v.auto_dim;c.running_black=v.running_black;c.auto_limit=uint8_t(v.auto_limit);c.key_lock=key_lock;c.stay=uint8_t(stay_wish.load());if(c.stay==2)c.gave_up=false;c.fix_humidity=correction.humidity;c.fix_temperature=correction.temperature;if(v.sleep_display)c.sleep_display=uint8_t(*v.sleep_display);
@@ -369,18 +380,55 @@ inline void settings_tick(){
   if(ask>=0){auto n=c;n.overwrite=uint8_t(ask);if(keeper.now(n,still,t)){c=n;overwrite_state.store(n.overwrite);}overwrite_request.store(-1);}
   keeper.tick(c,still,t);
 }
+// ---- Update over the network (ESPHome "Install"). Called by the hardened OTA backend in the main loop,
+// before the first byte is erased. False: refused, nothing has changed.
+inline bool update_begin(size_t size){
+  venta_b139::Facts f;f.size=size;f.alone=alone();
+  f.confirmed=boot==Boot::Known&&model_b111::gate().state()==model_b111::State::Confirmed;
+  f.allowed=chosen.overwrite&&keeper.usable()&&keeper.kept().overwrite==chosen.overwrite;
+  f.permanent=lasting.on()&&venta_b138::staying;
+  venta_backup::MutationGate::Lease locked(lease_gate());
+  f.busy=!locked()||leaving||updating.load()||return_pending.load()||restart_at||restart_request.load()||exit_since||wifi_setup_b115::setup().busy()||erase_request.load()||keeper.frozen();
+  auto answer=venta_b139::check(f);
+  using U=venta_b139::Update;
+  if(answer==U::Go&&fan_moving()){ // the fan task stops the motor and reports when it stands
+    const auto mode=bridge().state().view.settings.mode;const bool was=chosen.was_on;const auto since=ms();
+    updating.store(true);bridge().off(since); // from here on the owner's choice "was on" is no longer changed
+    while(fan_moving()&&uint32_t(ms()-since)<8000){fan_tick();venta_b139::wait(20);}
+    updating.store(false);chosen.was_on=was;
+    if(fan_moving()){answer=U::FanRuns;bridge().mode(entity_b108::mode_name(mode),ms());}
+  }
+  if(answer==U::Go&&!keeper.now(chosen,true,ms()))answer=U::NotStored;
+  // An interrupted transfer must end in the running version.
+  const auto *own=esp_ota_get_running_partition(),*next=esp_ota_get_boot_partition();
+  if(answer==U::Go&&(!own||!next||(own->address!=next->address&&esp_ota_set_boot_partition(own)!=ESP_OK)))answer=U::Busy;
+  if(answer!=U::Go){ESP_LOGW("venta","Update refused: %s",venta_b139::text(answer));return false;}
+  ESP_LOGW("venta","%s",f.alone?"Update accepted. It replaces the previous version":"Update accepted. It replaces the Venta Original Firmware");
+  updating.store(true);backup_fresh.publish(false,ms());return_fresh.publish(false,ms());setup_fresh.publish(false,ms());
+  if(!alone()){boot=Boot::Alone;stay_wish.store(2);}
+  return true;
+}
+inline void update_failed(){
+  if(updating.exchange(false))ESP_LOGW("venta","Update not completed. This version stays in use");
+}
 inline const char *word_kept(){return erased.load()?"Erased":!keeper.usable()?"Not available":keeper.failed()?"Error":keeper.pending()?"Saving":"Saved";}
 // Power held: warning light after 5 s, original firmware after 10 s. Works with every message
 // on the display; the fan is stopped before the restart.
 inline void power_tick(){
   using P=venta_b138::PowerHold::Phase;const auto t=ms();
   power_phase=power_hold.tick(panel_session.power_held(t),t);
-  if(power_phase==P::Fire&&can_return()&&!exit_since){exit_since=t;resume_since.reset();bridge().off(t);}
+  if(power_phase==P::Fire&&(can_return()||(alone()&&!updating.load()))&&!exit_since){exit_since=t;resume_since.reset();bridge().off(t);}
+  if(exit_since&&alone()){ // previous version, if a complete one is stored; otherwise everything stays as it is
+    if(uint32_t(t-*exit_since)<1500||fan_moving()){if(uint32_t(t-*exit_since)>=8000)exit_since.reset();return;}
+    if(select_other()){leaving=true;esp_restart();}else ESP_LOGW("venta","No previous version to go back to");
+    exit_since.reset();return;
+  }
   if(exit_since&&(!fan_moving()||uint32_t(t-*exit_since)>=8000)&&uint32_t(t-*exit_since)>=1500)shorten(venta_b125::now()+500);
 }
 // Button in Home Assistant: same checks as on the web page, confirmed by the second press.
 inline venta_b138::ReturnAsk return_ask;
 inline const char *word_return(){
+  if(alone())return "Not possible: updates have replaced the Venta Original Firmware";
   if(leaving||return_pending.load())return "Restarting with the Venta Original Firmware";
   if(return_ask.open(ms()))return "Please confirm: press again within 60 s. The device then restarts with the Venta Original Firmware. Web interface and entities of the Venta ESPHome Firmware go offline. The fan may start: device must be assembled and filled.";
   return can_return()&&return_ready()?"Possible. The first press only shows a notice":"Not possible right now. Switch the device off first";
@@ -397,7 +445,7 @@ inline venta_api_b138::State api_now(){
 }
 inline void api_publish(){
   std::string j;
-  if(boot==Boot::Known){ // the interface describes this device family only
+  if(settled()){ // the interface describes this device family only
     const auto &v=bridge().state().view;using E=integrated_b107::Error;venta_api_b138::Info i;
     if(esp_read_mac(i.mac.data(),ESP_MAC_WIFI_STA)!=ESP_OK)return;
     i.version="ESPHome " ESPHOME_VERSION;i.temperature=bridge().state().temperature();i.humidity=bridge().state().humidity();
@@ -439,9 +487,9 @@ inline void web_publish(){
     text("fan",word_fan())+yes("pwm",venta_b137::backlight.active())+text("refill",word_water())+
     text("model",word_model(model))+text("last",word_result(st.result))+yes("visible",!v.display.dark)+text("payload",st.payload_hex())+text("lit",lit.any())+text("steady",lit.all())+text("known",client_b136::escape(known_network))+yes("hotspot_manual",wifi_b135::control().active())+link_json()+
     text("panel",panel_session.state()==PanelState::Active?"Active":"Not active")+text("trial","B138")+text("token",settings_b136::export_token(bridge()))+
-    num("operation_hours",(unsigned long)(operation_blocks()/6))+num("return_minutes",(unsigned long)(remaining()/60000))+yes("can_return",can_return())+yes("hotspot",hotspot_on.load())+
+    num("operation_hours",(unsigned long)(operation_blocks()/6))+num("return_minutes",(unsigned long)(remaining()/60000))+yes("can_return",can_return())+yes("alone",alone())+yes("hotspot",hotspot_on.load())+
     text("identity",is_unknown()?"unknown":"known")+yes("risk",risk.load())+yes("confirm_model",model==model_b111::State::AwaitingLabel)+
-    yes("wifi_choice",!wifi_chosen.load())+address_json()+text("ha_key",word_key())+num("stay",(unsigned long)stay_wish.load())+text("stay_state",word_stay())+yes("gave_up",chosen.gave_up)+yes("can_restart",lasting.on())+",\"timer\":"+number(off_timer.hours())+num("timer_left",off_timer.left_minutes(ms()))+num("auto_limit",v.auto_limit)+num("keys_locked",key_lock)+",\"fix_humidity\":"+std::to_string(correction.humidity)+",\"fix_temperature\":"+number(float(correction.temperature)*0.5f)+num("log_level",esphome::logger::global_logger->get_log_level())+
+    yes("wifi_choice",!wifi_chosen.load())+address_json()+text("ha_key",word_key())+num("stay",(unsigned long)stay_wish.load())+text("stay_state",word_stay())+yes("gave_up",chosen.gave_up&&!alone())+yes("can_restart",lasting.on())+",\"timer\":"+number(off_timer.hours())+num("timer_left",off_timer.left_minutes(ms()))+num("auto_limit",v.auto_limit)+num("keys_locked",key_lock)+",\"fix_humidity\":"+std::to_string(correction.humidity)+",\"fix_temperature\":"+number(float(correction.temperature)*0.5f)+num("log_level",esphome::logger::global_logger->get_log_level())+
     yes("joining",wifi_setup_b115::setup().busy())+yes("join_failed",join_result.load()==2);
   std::lock_guard<std::mutex> l(web_mutex);web_state=std::move(j);
 }

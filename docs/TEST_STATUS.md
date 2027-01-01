@@ -24,7 +24,9 @@ As of 31 December 2026, version 1.0.1 (development version B138). One device: Ve
 | Venta Diagnostic Firmware joins the saved Wi-Fi, confirmed by the owner | ✓ | |
 | Transfer of a file from an `https` address (GitHub) through the update page | ✓ | |
 | Flashing by cable (e.g. using PCBite + USB to TTL serial adapter), confirmed by the owner | ✓ | |
-| Updates from Home Assistant with the test build of 1.1.0, which is not published yet, confirmed by the owner | ✓ | |
+| [Updates from ESPHome](UPDATES.md) with test builds of 1.1.0 (31 December 2026): refused while overwriting is not allowed; first and second update started by the owner; settings, counters and permanent operation kept; back to the previous version with Power held for 10 seconds | ✓ | |
+| Operation without the Venta Original Firmware: since 31 December 2026, not yet for a day | ✓ | |
+| Updates from ESPHome: the other refusals, new version that crashes, power failure while writing | | ✓ |
 | Analysis with Ghidra: tested with the AH510 program and with changed copies of it, not with another model | | ✓ |
 
 **Checked by the owner on the device**, as stated on 27 December 2026, without a separate record for each point:

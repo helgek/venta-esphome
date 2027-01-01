@@ -138,6 +138,7 @@ class Http {
     const bool unknown=venta_b136::is_unknown(),image=what!=File::App;
     const bool layout=settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::OriginalSelectedForReadOnlyReturn)||(unknown&&settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::ReplacementSelected));
     // Without the reviewed layout settings cannot be left out safely: refuse that file.
+    if(venta_b136::alone())return refused(raw); // there is no original left to copy
     if(image&&(!recoverable_chip()||(!layout&&(what==File::Reset||!unknown))))return refused(raw);
     MutationGate::Lease locked(venta_b136::lease_gate());
     if(!locked()||!venta_b136::backup_ready()||(!unknown&&!reviewed_original_partition(BootSelection::original_return)))return refused(raw);
@@ -192,9 +193,10 @@ class Http {
   }
   std::string report(){
     using namespace report_b136;Facts f;const auto m=model_b111::gate().state();
-    f.recognized=!venta_b136::is_unknown();f.confirmed=m==model_b111::State::Confirmed;f.own_risk=venta_b136::risk.load();f.can_return=venta_b136::can_return();
-    f.reference_layout=settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::OriginalSelectedForReadOnlyReturn)||settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::ReplacementSelected);
-    if(f.recognized){f.image_bytes=ah510_reference.bytes;f.sha256=ah510_reference.sha256;}
+    f.recognized=!venta_b136::is_unknown();f.replaced=venta_b136::alone();f.confirmed=m==model_b111::State::Confirmed;f.own_risk=venta_b136::risk.load();f.can_return=venta_b136::can_return();
+    f.reference_layout=f.replaced?settings_nvs::reviewed_table():settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::OriginalSelectedForReadOnlyReturn)||settings_nvs::reviewed_layout(settings_nvs::ProbeBoot::ReplacementSelected);
+    if(f.replaced){}
+    else if(f.recognized){f.image_bytes=ah510_reference.bytes;f.sha256=ah510_reference.sha256;}
     else{
       if(!program_checked_){program_checked_=true;auto always=[](){return true;};uint32_t n=0;const auto *p=unknown_app(n);if(p&&digest(p,n,always,program_sum_))program_bytes_=n;}
       f.sha256=program_sum_;f.image_bytes=program_bytes_;
@@ -260,7 +262,8 @@ class Http {
     std::string j="{"+common+",\"unlocked\":"+(open?"true":"false")+",\"default_password\":"+(access().is_default()?"true":"false")+",\"form\":\""+(open?token_:std::string())+"\",\"clients\":[";
     const auto self=peer(r);bool first=true;
     for(const auto &c:venta_b136::client_snapshot()){if(!first)j+=',';first=false;j+=client_b136::json(c,seen_.find(c.ip),self);}
-    j+=']';j+=std::string(",\"checked\":")+(open&&checked()?"true":"false")+",\"updates\":false";
+    j+=']';j+=std::string(",\"checked\":")+(open&&checked()?"true":"false")+",\"updates\":"+(venta_b139::built()?"true":"false");
+    if(venta_b139::built())j+=",\"updating\":"+std::string(venta_b136::updating.load()?"true":"false")+",\"name\":\""+client_b136::escape(esphome::App.get_name().c_str())+"\"";
     if(open)j+=",\"original_network\":\""+client_b136::escape(wifi_import_b136::saved_name())+"\"";
     if(open&&venta_b136::is_unknown()){
       j+=",\"report\":\"";for(char c:report()){if(c=='\n')j+="\\n";else if(c!='"'&&c!='\\'&&uint8_t(c)>=32)j+=c;}j+='"';
@@ -313,6 +316,7 @@ class Http {
   esp_err_t check_original(httpd_req_t *r,bool ap){
     if(!unlocked(r,ap)||!fresh(venta_b125::now(),issued_,form_ms)||!token_equal(token_,header(r,"X-Token")))return answer(r,false,"Enter the password first.");
     checked_=0;
+    if(venta_b136::alone())return answer(r,false,"Not possible right now. Please try again.");
     if(r->content_len<OriginalImage::image||r->content_len>OriginalImage::image+65536)
       return answer(r,false,r->content_len&&r->content_len<OriginalImage::image?venta_b138::verdict_text(venta_b138::Verdict::ProgramOnly):venta_b138::verdict_text(venta_b138::Verdict::Format));
     MutationGate::Lease locked(venta_b136::lease_gate());
@@ -334,7 +338,7 @@ class Http {
   }
   esp_err_t overwrite(httpd_req_t *r,const std::string &raw,const std::string &token){
     std::string value,extra;
-    if(!field(raw,"value",value,1)||value.size()!=1||value[0]<'0'||value[0]>'2')return answer(r,false,"Please try again.");
+    if(venta_b136::alone()||!field(raw,"value",value,1)||value.size()!=1||value[0]<'0'||value[0]>'2')return answer(r,false,"Please try again.");
     if(value=="1"&&!checked())return answer(r,false,"Please check a backup first.");
     if(value=="2"){
       if(!field(raw,"accept",extra,20)||extra!="without-backup")return answer(r,false,"Please try again.");

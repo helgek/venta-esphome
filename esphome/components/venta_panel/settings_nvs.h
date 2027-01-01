@@ -21,7 +21,8 @@ inline bool exact(const esp_partition_t *p,esp_partition_type_t type,esp_partiti
   return p&&p->type==type&&p->subtype==subtype&&p->address==address&&p->size==size&&!std::strcmp(p->label,label);
 }
 enum class ProbeBoot:uint8_t {ReplacementSelected, OriginalSelectedForReadOnlyReturn};
-inline bool reviewed_layout(ProbeBoot mode=ProbeBoot::ReplacementSelected) {
+// The table alone, whichever of the two programs runs or is selected.
+inline bool reviewed_table() {
   auto *n=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_NVS,partition);
   auto *a=esp_partition_find_first(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_0,"app0");
   auto *o=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_OTA,"otadata");
@@ -32,6 +33,10 @@ inline bool reviewed_layout(ProbeBoot mode=ProbeBoot::ReplacementSelected) {
      exact(e,ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_SPIFFS,0x3d0000,0x8000,"eeprom")&&
      exact(s,ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_SPIFFS,0x3d8000,0x28000,"spiffs")&&
      exact(a,ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_0,0x10000,0x1e0000,"app0")&&
+     exact(esp_partition_find_first(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_1,"app1"),ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_1,0x1f0000,0x1e0000,"app1");
+}
+inline bool reviewed_layout(ProbeBoot mode=ProbeBoot::ReplacementSelected) {
+  return reviewed_table()&&
      exact(esp_ota_get_running_partition(),ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_1,0x1f0000,0x1e0000,"app1")&&
      (mode==ProbeBoot::ReplacementSelected
        ? exact(esp_ota_get_boot_partition(),ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_1,0x1f0000,0x1e0000,"app1")

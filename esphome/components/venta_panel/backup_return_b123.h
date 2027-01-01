@@ -24,10 +24,12 @@ class TrialReturnB123 {
   esp_timer_handle_t timer_=nullptr;
   esp_timer_handle_t early_timer_=nullptr;
   static constexpr uint64_t duration_us=300000000ULL;
+public:
   // Verified native appended image digest, distinct from SHA of raw app bytes.
   static constexpr uint8_t native_digest[32]={
     0xf1,0x43,0x1d,0x5e,0xe5,0x5c,0x0b,0x55,0x87,0x4f,0x2b,0x7e,0x24,0xcb,0x71,0xa0,
     0xac,0xc8,0x15,0xdf,0x41,0x70,0x2a,0x96,0x1c,0x1f,0xbb,0x5f,0xef,0xc6,0x23,0xa3};
+private:
   static void dispatch(void *arg){static_cast<TrialReturnB123*>(arg)->finish();}
   void finish(){
     // No HTTP task, Wi-Fi event, or lease acquisition required for the deadline.
